@@ -11,7 +11,10 @@ SRC = os.path.join(BASE, '예일미술학원_전자_입학원서.html')
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://ss10378-lgtm.github.io/yale-art'
 CARD_URL = SITE + '/card.html'
-OG_IMG = SITE + '/assets/card.jpg'
+# 링크 미리보기(카카오톡·문자)용 가로형 이미지 1200x630 — assets/og-card.jpg
+# (명함 저장 버튼이 쓰는 세로형 assets/card.jpg와는 별개. make_og_card.py 로 생성)
+OG_IMG = SITE + '/assets/og-card.jpg'
+OG_IMG_W, OG_IMG_H = 1200, 630
 
 src = open(SRC, encoding='utf-8').read()
 
@@ -338,8 +341,8 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:image" content="__OG_IMG__">
 <meta property="og:image:secure_url" content="__OG_IMG__">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="__OG_IMG_W__">
+<meta property="og:image:height" content="__OG_IMG_H__">
 <meta property="og:image:alt" content="예일미술학원 모바일 명함">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="예일미술학원 모바일 명함">
@@ -372,6 +375,8 @@ page = (PAGE
         .replace('__CARD_HTML__', card_html)
         .replace('__JS__', JS)
         .replace('__OG_IMG__', OG_IMG)
+        .replace('__OG_IMG_W__', str(OG_IMG_W))
+        .replace('__OG_IMG_H__', str(OG_IMG_H))
         .replace('__CARD_URL__', CARD_URL))
 
 open(os.path.join(OUT, 'card.html'), 'w', encoding='utf-8').write(page)
