@@ -6,9 +6,10 @@
 <title>예일미술학원 모바일 명함</title>
 <meta name="description" content="청라예일미술학원 · 좋은그림 좋은결과 · 원장직강 개인별 밀착케어 수업 · 미대입시 · 예고·예중 · 초등 심화 · 032-561-3501">
 <link rel="canonical" href="https://ss10378-lgtm.github.io/yale-art/card.html">
-<meta name="theme-color" content="#162A45">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1726" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="format-detection" content="telephone=yes">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -51,37 +52,52 @@
   .bc-hero:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#162A45 0%,#162A45 66%,#C29D59 66%,#C29D59 100%);}
   .bc-logo{position:relative;display:block;width:172px;max-width:56%;height:auto;margin:4px auto 0;border-radius:9px;}
 
-  /* ── 다크모드 방어 ── 삼성 인터넷·안드로이드 인앱 브라우저의 강제 다크에서도 명함은 항상 아이보리 톤 그대로 */
-  html{color-scheme:only light;}
+  /* ── 다크모드 ── 삼성 인터넷·안드로이드 인앱 브라우저가 아이보리를 칙칙한 갈색으로 강제 반전하지 않도록,
+       페이지가 다크모드를 지원한다고 정식 선언하고 딥네이비 팔레트를 직접 그린다. */
+  html{color-scheme:light dark;}
+  body:not(.card-mode){color-scheme:only light;} /* 입학원서·안내 화면은 항상 라이트 */
   @media (prefers-color-scheme: dark){
-    html,body,body.card-mode,.bcard,.bc-wrap{background-color:#F6F4EF !important;color:#1F2B3C !important;}
-    .bc-hero{background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F1 62%,#F8F4EA 100%) !important;color:#162A45 !important;border-bottom-color:#E9E3D5 !important;}
-    .bc-name{color:#162A45 !important;}
-    .bc-role{background:#FCF8EF !important;border-color:#E7D8B9 !important;color:#8B6A2E !important;}
-    .bc-courses{color:#5D6675 !important;}
-    .bc-status{background:#ECFDF5 !important;border-color:#A7F3D0 !important;color:#065F46 !important;}
-    .bc-status[data-state="closed"]{background:#FFFBEB !important;border-color:#FDE68A !important;color:#92400E !important;}
-    .bc-btn{background:#FFFFFF !important;border-color:#E6E0D4 !important;color:#1F2B3C !important;}
-    .bc-btn .tx small{color:#8B8578 !important;}
-    .bc-btn .vl{color:#5C6777 !important;}
-    .bc-primary{background:linear-gradient(135deg,#162A45 0%,#20406B 100%) !important;border-color:#162A45 !important;color:#FFFFFF !important;}
-    .bc-primary .tx small{color:rgba(255,255,255,.72) !important;}
-    .bc-grid .bc-btn.bc-img{background:#FFFCF4 !important;border-color:#E7D8B9 !important;}
-    .bc-grid .bc-btn.bc-img .tx{color:#6E5625 !important;}
-    .bc-grid .bc-btn.bc-img .tx small{color:#9C7C42 !important;}
-    .bc-info{border-top-color:#E7E0D2 !important;}
-    .bc-row{border-bottom-color:#EFE9DD !important;color:#4A4741 !important;}
-    .bc-row dt{color:#A9853F !important;}
-    .bc-row dd{color:#5A564F !important;}
-    .bc-row dd b{color:#162A45 !important;}
-    .bc-qrbtn,.bc-qrpanel{background:#FFFFFF !important;color:#162A45 !important;}
-    .bc-qrcap{color:#8B8578 !important;}
-    .bc-foot{color:#A8A296 !important;}
-    .bc-sheet-box{background:#FFFDF9 !important;border-color:#E6E0D4 !important;}
-    .bc-sheet-t{color:#162A45 !important;}
-    .bc-sheet-d{color:#5A564F !important;}
-    .bc-sheet-btn{background:#FCFAF5 !important;border-color:#E6E0D4 !important;color:#1F2B3C !important;}
-    .bc-sheet-btn.bc-solid{background:linear-gradient(135deg,#162A45 0%,#20406B 100%) !important;border-color:#162A45 !important;color:#FFFFFF !important;}
+    body.card-mode,.bcard,.bc-wrap{background-color:#0E1726 !important;color:#E7EDF5 !important;}
+    .bc-hero{background:linear-gradient(180deg,#15243A 0%,#111E31 62%,#0E1726 100%) !important;color:#F8FAFC !important;border-bottom-color:rgba(227,200,139,.20) !important;}
+    .bc-hero:before{background:linear-gradient(90deg,#2B5BA8 0%,#3F7AE0 62%,#C9A45F 62%,#E9D3A1 100%) !important;}
+    .bc-logo{background:#FFFFFF !important;box-shadow:0 12px 28px -14px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.10);}
+    .bc-role{background:rgba(227,200,139,.12) !important;border-color:rgba(227,200,139,.42) !important;color:#E3C88B !important;}
+    .bc-name{color:#F8FAFC !important;}
+    .bc-rule{background:linear-gradient(90deg,rgba(227,200,139,0),#E3C88B 28%,#E3C88B 72%,rgba(227,200,139,0)) !important;}
+    .bc-courses{color:#A9B7CC !important;}
+    .bc-status{background:rgba(16,185,129,.16) !important;border-color:rgba(52,211,153,.45) !important;color:#6EE7B7 !important;box-shadow:none !important;}
+    .bc-status i{background:#34D399 !important;box-shadow:0 0 0 3px rgba(52,211,153,.18) !important;}
+    .bc-status[data-state="closed"]{background:rgba(217,119,6,.16) !important;border-color:rgba(251,191,36,.42) !important;color:#FCD34D !important;}
+    .bc-status[data-state="closed"] i{background:#FBBF24 !important;box-shadow:0 0 0 3px rgba(251,191,36,.18) !important;}
+    .bc-btn{background:#1A273D !important;border-color:rgba(227,200,139,.28) !important;color:#F1F5F9 !important;box-shadow:0 1px 2px rgba(0,0,0,.35) !important;}
+    .bc-btn .tx small{color:#9FB0C6 !important;}
+    .bc-btn .vl{color:#C3D0E2 !important;}
+    .bc-primary{background:linear-gradient(135deg,#1E3A6D 0%,#2563EB 100%) !important;border-color:#2E5FC0 !important;color:#FFFFFF !important;box-shadow:0 12px 26px -10px rgba(37,99,235,.55) !important;}
+    .bc-primary .tx small{color:rgba(255,255,255,.80) !important;}
+    .bc-primary .ico{color:#E9D3A1 !important;}
+    .bc-grid .bc-btn.bc-img{background:rgba(227,200,139,.10) !important;border-color:rgba(227,200,139,.34) !important;}
+    .bc-grid .bc-btn.bc-img .ico{color:#E3C88B !important;}
+    .bc-grid .bc-btn.bc-img .tx{color:#EFE1BF !important;}
+    .bc-grid .bc-btn.bc-img .tx small{color:#C9B183 !important;}
+    .bc-info{border-top-color:rgba(255,255,255,.12) !important;}
+    .bc-row{border-bottom-color:rgba(255,255,255,.09) !important;color:#D5DEEC !important;}
+    .bc-row dt{color:#C8A86A !important;}
+    .bc-row dd{color:#B9C6D8 !important;}
+    .bc-row dd b{color:#F8FAFC !important;}
+    .bc-qrbtn{background:#1A273D !important;border-color:rgba(227,200,139,.38) !important;color:#F8FAFC !important;}
+    .bc-qrpanel{background:#16233A !important;border-color:rgba(227,200,139,.24) !important;}
+    .bc-qrpanel #bcQr{background:#FFFFFF !important;border-radius:10px;}
+    .bc-qrcap{color:#A9B7CC !important;}
+    .bc-foot{color:#7E8FA6 !important;}
+    .bc-sheet{background:linear-gradient(180deg,rgba(14,23,38,0) 0%,rgba(5,9,16,.62) 100%) !important;}
+    .bc-sheet-box{background:#16233A !important;border-color:rgba(227,200,139,.24) !important;box-shadow:0 22px 50px -16px rgba(0,0,0,.80) !important;}
+    .bc-sheet-x{background:#1E2C44 !important;color:#C9D5E5 !important;}
+    .bc-sheet-t{color:#F8FAFC !important;}
+    .bc-sheet-d{color:#B9C6D8 !important;}
+    .bc-sheet-d b{color:#FFFFFF !important;}
+    .bc-sheet-btn{background:#1A273D !important;border-color:rgba(227,200,139,.28) !important;color:#EEF3FA !important;}
+    .bc-sheet-btn.bc-solid{background:linear-gradient(135deg,#1E3A6D 0%,#2563EB 100%) !important;border-color:#2E5FC0 !important;color:#FFFFFF !important;}
+    .bc-sheet-img{background:#FFFFFF !important;}
   }
   .bc-role{position:relative;display:inline-block;margin:20px 0 0;padding:5px 13px 4px;border-radius:999px;background:#FCF8EF;border:1px solid #E7D8B9;
         font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-indent:.16em;color:#8B6A2E;}

@@ -320,9 +320,10 @@ PAGE = """<!DOCTYPE html>
 <title>예일미술학원 모바일 명함</title>
 <meta name="description" content="청라예일미술학원 · 좋은그림 좋은결과 · 원장직강 개인별 밀착케어 수업 · 미대입시 · 예고·예중 · 초등 심화 · 032-561-3501">
 <link rel="canonical" href="__CARD_URL__">
-<meta name="theme-color" content="#162A45">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1726" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="format-detection" content="telephone=yes">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
