@@ -321,6 +321,8 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="청라예일미술학원 · 좋은그림 좋은결과 · 원장직강 개인별 밀착케어 수업 · 미대입시 · 예고·예중 · 초등 심화 · 032-561-3501">
 <link rel="canonical" href="__CARD_URL__">
 <meta name="theme-color" content="#162A45">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta name="format-detection" content="telephone=yes">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -380,7 +382,7 @@ A = os.path.join(OUT, 'assets')
 os.makedirs(A, exist_ok=True)
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, 'card.jpg'))
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, '예일미술학원_모바일명함.jpg'))
-shutil.copyfile(os.path.join(BASE, '예일미술학원_로고_투명_20261203.png'), os.path.join(A, 'logo.png'))
+shutil.copyfile(os.path.join(BASE, '예일미술학원_로고_플레이트_20261204.png'), os.path.join(A, 'logo.png'))
 shutil.copyfile(os.path.join(BASE, '예일미술학원_로고_투명_20261203.png'), os.path.join(A, '예일미술학원_로고_투명_20261203.png'))
 shutil.copyfile(os.path.join(BASE, '.build', 'qrcode.min.js'), os.path.join(A, 'qrcode.min.js'))
 
