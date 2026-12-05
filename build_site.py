@@ -6,7 +6,7 @@
 """
 import os, re, shutil, sys
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 청라예일미술학원-관리
+BASE = os.environ.get('YALE_BASE', '/workspace/청라예일미술학원-관리')   # 청라예일미술학원-관리
 SRC = os.path.join(BASE, '예일미술학원_전자_입학원서.html')
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://ss10378-lgtm.github.io/yale-art'
@@ -388,8 +388,8 @@ A = os.path.join(OUT, 'assets')
 os.makedirs(A, exist_ok=True)
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, 'card.jpg'))
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, '예일미술학원_모바일명함.jpg'))
-shutil.copyfile(os.path.join(BASE, '예일미술학원_로고_플레이트_20261204.png'), os.path.join(A, 'logo.png'))
-shutil.copyfile(os.path.join(BASE, '예일미술학원_로고_투명_20261203.png'), os.path.join(A, '예일미술학원_로고_투명_20261203.png'))
+shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_plate_mark_512.png'), os.path.join(A, 'logo.png'))
+shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_lock_navy_w760.png'), os.path.join(A, 'logo-lockup.png'))
 shutil.copyfile(os.path.join(BASE, '.build', 'qrcode.min.js'), os.path.join(A, 'qrcode.min.js'))
 
 print('card.html / index.html:', len(page), 'chars')

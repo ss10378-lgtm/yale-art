@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 SITE = os.path.dirname(os.path.abspath(__file__))          # github-pages-yale-art
-LOGO = os.path.join(SITE, 'assets', '예일미술학원_로고_투명_20261203.png')
+LOGO = os.path.join(SITE, 'assets', 'logo-lockup.png')
 
 _here = SITE
 while not os.path.isdir(os.path.join(_here, '.fonts')):
@@ -86,7 +86,7 @@ def main():
 
     logo = Image.open(LOGO).convert('RGBA')
     logo = logo.crop(logo.getbbox())
-    lh = 204
+    lh = 96
     lw = round(logo.width * lh / logo.height)
     logo = logo.resize((lw, lh), Image.LANCZOS)
 
