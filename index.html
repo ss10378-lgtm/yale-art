@@ -48,9 +48,9 @@
   .bcard{position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#F6F4EF;}
   body.card-mode .bcard{display:block;}
   .bc-wrap{max-width:440px;margin:0 auto;padding:0 0 36px;}
-  .bc-hero{position:relative;padding:34px 24px 30px;text-align:center;background:linear-gradient(180deg,#1B2A41 0%,#15243A 62%,#101D30 100%);color:#F8FAFC;overflow:hidden;border-bottom:1px solid rgba(227,200,139,.22);}
+  .bc-hero{position:relative;padding:26px 24px 28px;text-align:center;background:linear-gradient(180deg,#132038 0%,#16233A 62%,#101B2C 100%);color:#F8FAFC;overflow:hidden;border-bottom:1px solid rgba(197,155,95,.34);}
   .bc-hero:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#8B6A2E 0%,#E9D3A1 50%,#8B6A2E 100%);}
-  .bc-logo{position:relative;display:block;width:300px;max-width:84%;height:auto;margin:2px auto 0;}
+  .bc-logo{position:relative;display:block;width:210px;max-width:62%;height:auto;margin:2px auto 0;}
 
   /* ── 다크모드 ── 삼성 인터넷·안드로이드 인앱 브라우저가 아이보리를 칙칙한 갈색으로 강제 반전하지 않도록,
        페이지가 다크모드를 지원한다고 정식 선언하고 딥네이비 팔레트를 직접 그린다. */
@@ -58,7 +58,7 @@
   body:not(.card-mode){color-scheme:only light;} /* 입학원서·안내 화면은 항상 라이트 */
   @media (prefers-color-scheme: dark){
     body.card-mode,.bcard,.bc-wrap{background-color:#0E1726 !important;color:#E7EDF5 !important;}
-    .bc-hero{background:linear-gradient(180deg,#15243A 0%,#111E31 62%,#0E1726 100%) !important;color:#F8FAFC !important;border-bottom-color:rgba(227,200,139,.20) !important;}
+    .bc-hero{background:linear-gradient(180deg,#15243A 0%,#111E31 62%,#0E1726 100%) !important;color:#F8FAFC !important;border-bottom-color:rgba(197,155,95,.28) !important;}
     .bc-hero:before{background:linear-gradient(90deg,#8B6A2E 0%,#E9D3A1 50%,#8B6A2E 100%) !important;}
     .bc-role{background:rgba(227,200,139,.12) !important;border-color:rgba(227,200,139,.42) !important;color:#E3C88B !important;}
     .bc-name{color:#F8FAFC !important;}
@@ -98,7 +98,7 @@
     .bc-sheet-btn.bc-solid{background:linear-gradient(135deg,#1E3A6D 0%,#2563EB 100%) !important;border-color:#2E5FC0 !important;color:#FFFFFF !important;}
     .bc-sheet-img{background:#FFFFFF !important;}
   }
-  .bc-role{position:relative;display:inline-block;margin:20px 0 0;padding:5px 13px 4px;border-radius:999px;background:rgba(227,200,139,.12);border:1px solid rgba(227,200,139,.42);
+  .bc-role{position:relative;display:inline-block;margin:18px 0 0;padding:5px 13px 4px;border-radius:999px;background:rgba(227,200,139,.12);border:1px solid rgba(227,200,139,.42);
         font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-indent:.16em;color:#E9D3A1;}
   .bc-name{position:relative;margin:13px 0 0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
         font-weight:800;font-size:clamp(19px,5.7vw,24px);line-height:1.32;letter-spacing:-.035em;color:#F8FAFC;white-space:nowrap;}
@@ -133,7 +133,7 @@
   .bc-qrcap{margin:13px 0 0;font-size:11.5px;line-height:1.65;color:#8B8578;}
   .bc-foot{margin:22px 0 0;text-align:center;font-size:10px;line-height:1.7;letter-spacing:.14em;color:#A8A296;}
   /* 실시간 운영상태 뱃지 — 밝은 톤 */
-  .bc-status{position:relative;display:inline-flex;align-items:center;gap:7px;margin:18px 0 0;padding:7px 13px;border-radius:999px;
+  .bc-status{position:relative;display:inline-flex;align-items:center;gap:7px;margin:16px 0 0;padding:7px 13px;border-radius:999px;
         background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.45);box-shadow:none;
         font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#6EE7B7;white-space:nowrap;}
   .bc-status i{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16);}
