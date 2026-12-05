@@ -86,9 +86,12 @@ def main():
 
     logo = Image.open(LOGO).convert('RGBA')
     logo = logo.crop(logo.getbbox())
-    lh = 96
+    lh = 104
     lw = round(logo.width * lh / logo.height)
     logo = logo.resize((lw, lh), Image.LANCZOS)
+    # 흰 글씨 로고를 원래 색 그대로 쓰기 위한 딥네이비 배지
+    nbx, nby = 46, 30
+    nbw, nbh = lw + nbx * 2, lh + nby * 2
 
     badge_h = 40
     badge_pad = 24
@@ -107,16 +110,21 @@ def main():
     gap_sub_rule = 22
     gap_rule_contact = 24
 
-    total = (lh + gap_logo_badge + badge_h + gap_badge_head + h_ink_h
+    total = (nbh + gap_logo_badge + badge_h + gap_badge_head + h_ink_h
              + gap_head_sub + s_ink_h + gap_sub_rule + 1
              + gap_rule_contact + c_ink_h)
     y = round((H - total) / 2) - 4
     print('total', total, 'top', y, 'bottom', H - (y + total))
 
-    # ── 로고 ──
-    img.paste(logo, ((W - lw) // 2, y), logo)
+    # ── 로고 (딥네이비 배지 위) ──
+    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    nx0 = (W - nbw) / 2
+    ld.rounded_rectangle([nx0, y, nx0 + nbw, y + nbh], radius=22, fill=NAVY + (255,))
+    img = Image.alpha_composite(img.convert('RGBA'), layer).convert('RGB')
+    img.paste(logo, ((W - lw) // 2, y + nby), logo)
     d = ImageDraw.Draw(img)
-    y += lh + gap_logo_badge
+    y += nbh + gap_logo_badge
 
     # ── 골드 배지: 좋은그림 좋은결과 ──
     layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
