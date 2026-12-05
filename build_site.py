@@ -388,7 +388,7 @@ A = os.path.join(OUT, 'assets')
 os.makedirs(A, exist_ok=True)
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, 'card.jpg'))
 shutil.copyfile(os.path.join(BASE, '예일미술학원_모바일명함_전송용.jpg'), os.path.join(A, '예일미술학원_모바일명함.jpg'))
-shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_plate_mark_512.png'), os.path.join(A, 'logo.png'))
+shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_plate_mark_512_opt.png'), os.path.join(A, 'logo.png'))
 shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_lock_navy_w760.png'), os.path.join(A, 'logo-lockup.png'))
 shutil.copyfile(os.path.join(BASE, '.build', 'qrcode.min.js'), os.path.join(A, 'qrcode.min.js'))
 
