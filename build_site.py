@@ -17,7 +17,8 @@ SITE = 'https://ss10378-lgtm.github.io/yale-art'
 CARD_URL = SITE + '/card.html'
 # 링크 미리보기(카카오톡·문자)용 가로형 이미지 1200x630 — assets/og-card.jpg
 # (명함 저장 버튼이 쓰는 세로형 assets/card.jpg와는 별개. make_og_card.py 로 생성)
-OG_IMG = SITE + '/assets/og-card.jpg'
+# ?v= 는 카카오톡·문자 미리보기 캐시 초기화용. 이미지를 새로 올렸을 때만 숫자를 올린다.
+OG_IMG = SITE + '/assets/og-card.jpg?v=5'
 OG_IMG_W, OG_IMG_H = 1200, 630
 
 src = open(SRC, encoding='utf-8').read()
