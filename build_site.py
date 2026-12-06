@@ -2,7 +2,11 @@
 """
 예일미술학원 모바일 전자명함 — GitHub Pages 독립 사이트 빌더
 원본: 청라예일미술학원-관리/예일미술학원_전자_입학원서.html 의 ?card=1 화면(카드 CSS + .bcard 마크업)
-출력: index.html, card.html, assets/* (GitHub Pages 루트)
+출력: card.html, assets/* (GitHub Pages 루트)
+
+주의: index.html 은 이 스크립트가 만들지 않는다. index.html 은 AI 검색·SEO 용
+공식 소개 페이지로 따로 관리한다(2026-12-06 개편). 이 스크립트를 돌리면
+card.html 만 다시 쓴다.
 """
 import os, re, shutil, sys
 
@@ -380,7 +384,7 @@ page = (PAGE
         .replace('__CARD_URL__', CARD_URL))
 
 open(os.path.join(OUT, 'card.html'), 'w', encoding='utf-8').write(page)
-open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+# index.html 은 AI 검색 최적화 공식 소개 페이지로 별도 관리한다 — 덮어쓰지 않는다.
 open(os.path.join(OUT, '.nojekyll'), 'w', encoding='utf-8').write('')
 
 # ---------- assets ----------
@@ -392,7 +396,7 @@ shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_tile_navy_mark_512_o
 shutil.copyfile(os.path.join(BASE, '명함작업/assets/new_lock_white_w760_opt.png'), os.path.join(A, 'logo-lockup.png'))
 shutil.copyfile(os.path.join(BASE, '.build', 'qrcode.min.js'), os.path.join(A, 'qrcode.min.js'))
 
-print('card.html / index.html:', len(page), 'chars')
+print('card.html:', len(page), 'chars (index.html 은 그대로 둠)')
 print('CARD_URL:', CARD_URL)
 for f in ['예일미술학원', '취미반', '기초디자인']:
     print('금지어', f, page.count(f))

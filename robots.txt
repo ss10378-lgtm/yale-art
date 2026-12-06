@@ -1,0 +1,41 @@
+# 청라예일미술학원 (예일미술학원) — https://ss10378-lgtm.github.io/yale-art/
+# 검색엔진·AI 검색 크롤러 모두 공식 소개 페이지 수집을 허용합니다.
+
+User-agent: *
+Allow: /
+
+# AI 검색·학습 크롤러 (명시 허용)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://ss10378-lgtm.github.io/yale-art/sitemap.xml

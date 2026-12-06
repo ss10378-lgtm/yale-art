@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ss10378-lgtm.github.io/yale-art/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ss10378-lgtm.github.io/yale-art/assets/og-home.jpg</image:loc>
+      <image:title>청라예일미술학원 — 청라 미대입시 · 예고·예중 · 초등 심화</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ss10378-lgtm.github.io/yale-art/card.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ss10378-lgtm.github.io/yale-art/assets/card.jpg</image:loc>
+      <image:title>청라예일미술학원 모바일 명함</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -11,7 +11,9 @@ Google Apps Script 안내 띠 없이 열리고, 카카오톡·문자로 링크�
 | 파일 | 내용 |
 |---|---|
 | `card.html` | 명함 화면 (전부 한 파일: CSS·JS 내장) |
-| `index.html` | `card.html`과 같은 내용 (루트 주소용) |
+| `index.html` | **공식 소개 페이지** — 청라 미대입시·예고·예중·초등 심화 (GEO/SEO, 구조화 데이터 `EducationalOrganization`+`FAQPage`). `build_site.py`가 만들지 않으므로 직접 고친다 |
+| `robots.txt` / `sitemap.xml` | 검색·AI 크롤러 허용 및 색인용 (루트·card.html) |
+| `assets/og-home.jpg` | 소개 페이지 링크 미리보기 1200×630 — `make_og_home.py`로 생성 |
 | `assets/card.jpg` | 명함 이미지 960×1200 — `og:image`(카톡 미리보기) + `명함 이미지 저장` 버튼이 내려주는 파일 |
 | `assets/logo.png` | 학원 로고 (파비콘·홈화면 아이콘) — 딥네이비 타일 위 새 `Goodesign 예일미술학원` 마크 |
 | `assets/logo-lockup.png` | 새 로고 가로형 락업(흰 글씨 원본) — 딥네이비 배지 위에서 사용 |
@@ -29,9 +31,11 @@ Google Apps Script 안내 띠 없이 열리고, 카카오톡·문자로 링크�
 ## 고치려면
 
 1. 원본 `청라예일미술학원-관리/예일미술학원_전자_입학원서.html`의 `?card=1` 화면을 수정한다.
-2. `python3 build_site.py` — `card.html`·`index.html`이 다시 만들어진다.
+2. `python3 build_site.py` — `card.html`만 다시 만들어진다 (index.html 은 건드리지 않는다).
 3. `python3 deploy.py` — push하고 라이브를 확인한다.
    (`git add -A && git commit -m "..." && git push` 후 1~2분 뒤 GitHub Pages가 갱신된다.)
+
+소개 페이지(`index.html`)는 따로 고친다. 로고·색은 `assets/logo.png`와 딥네이비 `#132038` / 골드 `#C59B5F`·`#E3C88B` / 아이보리 `#FAF8F3`·`#F6F4EF`를 쓴다.
 
 주소(`card.html`)를 바꾸지 않는 한, 이미 배포한 QR·OG 이미지·데스크 스탠드는 그대로 쓸 수 있다.
 주소를 바꾸면 `build_site.py`의 `SITE`, 데스크 스탠드의 QR(`명함작업/render_stand_ghpages.py`)도 함께 바꿔야 한다.
