@@ -4,7 +4,7 @@
 Google Apps Script 안내 띠 없이 열리고, 카카오톡·문자로 링크를 보내면 미리보기 카드가 뜹니다.
 
 - 주소: https://ss10378-lgtm.github.io/yale-art/card.html
-- 같은 화면: https://ss10378-lgtm.github.io/yale-art/ (index.html)
+- 공식 소개 페이지: https://ss10378-lgtm.github.io/yale-art/ (index.html)
 
 ## 구성
 
@@ -21,6 +21,14 @@ Google Apps Script 안내 띠 없이 열리고, 카카오톡·문자로 링크�
 | `build_site.py` | 원본 `예일미술학원_전자_입학원서.html`의 `?card=1` 화면에서 이 사이트를 다시 만드는 스크립트 |
 | `deploy.py` | 저장소 push → GitHub Pages 활성화 → 라이브 200 확인 |
 | `qa_card.py`, `qa_actions.py` | 라이브/로컬 화면·버튼 검증 (Playwright) |
+| `qa_home.py` | 소개 페이지 검증 — PC 1440·모바일 430 스크린샷, 구조화 데이터·금지어·넘침 점검 |
+
+## 검색·AI 색인 (2026-12-06 신청)
+
+- Google Search Console 속성 `https://ss10378-lgtm.github.io/yale-art/` — 인증 파일 `googlebc4065b369ca2600.html`(2026-12-06 추가, 지우면 소유권 확인이 해제될 수 있음). 소개 페이지·card.html 색인 생성 요청, `sitemap.xml` 제출.
+- Bing Webmaster Tools — Google 계정 로그인 후 Search Console에서 사이트 가져오기(Import)로 등록, 두 URL 색인 요청.
+- IndexNow — 키 파일 `e6d289d3348417cffde2c1a110045a4b.txt`(파일명=키). `api.indexnow.org` 제출 완료.
+- 옛 구글 사이트 소개 페이지(https://sites.google.com/view/cheongna-yale-art/)가 남아 있어, canonical·sameAs는 GitHub Pages 소개 페이지를 기준으로 두었다.
 | `assets/예일미술학원_모바일명함.jpg` | `card.jpg`와 같은 파일의 한글 이름 사본(직접 링크·다운로드용) |
 
 ## 화면에 있는 것
