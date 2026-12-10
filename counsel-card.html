@@ -608,8 +608,17 @@ function esc(s){
 function splitNum(v){
   return (v===null||v===undefined||v==='')? null : Number(v);
 }
-function buildChips(nums){
+function buildChips(nums, mode){
   /* 분석기 supportCard 머리말과 같은 문구를 숫자만으로 만든다. */
+  if(String(mode)==='susi'){
+    /* 수시 카드: 분석기가 이미 만든 칩 문구(내신·범위·최저)를 '|' 로 이어 보낸다. */
+    var sp = String(nums||'').split('|'), so = [];
+    for(var si=0;si<sp.length;si++){
+      var st2 = sp[si].replace(/^\s+|\s+$/g,'');
+      if(st2){ so.push(st2); }
+    }
+    return so;
+  }
   var v = String(nums||'').split('|');
   var pkk = splitNum(v[0]), psu = splitNum(v[1]), pt1 = splitNum(v[2]), pt2 = splitNum(v[3]);
   var gk = v[4], gs = v[5], gt = v[6], eng = v[7], han = v[8];
@@ -637,7 +646,7 @@ function readCard(){
   }
   if(!meta){ return null; }
   return {mode:meta[1]||'jungsi', year:meta[2]||'', name:meta[3]||'', date:meta[4]||'',
-          chips:buildChips(meta[5]), spnote:meta[6]||'', comment:meta[7]||'', rows:rows};
+          chips:buildChips(meta[5], meta[1]), spnote:meta[6]||'', comment:meta[7]||'', rows:rows};
 }
 function cardTitle(c){
   return (c.year? c.year+' ' : '') + (String(c.mode)==='susi'? '수시' : '정시') + ' 지원카드';
@@ -671,16 +680,18 @@ function render(c){
   }
   h += '</div>';
   h += '<div class="body">';
+  var isS = (String(c.mode)==='susi');
   for(var r=0;r<c.rows.length;r++){
     var f = c.rows[r];
     var g = f[1]||'', uni = f[2]||'', unit = f[3]||'', trl = f[4]||'', prac = f[5]||'';
     var ratio = String(f[6]||'').split('|'), rulesum = f[7]||'', nae = f[8]||'', sub = f[9]||'';
     var cut = f[10]||'', judge = f[11]||'', jc = judgeClass(f[12]), prev = f[13]||'', q = f[15]||'';
+    var stx = f[16]||'', chj = f[17]||'';
     var sched = schedList(f[14]);
     var gcls = (g==='나')?' b':((g==='다')?' c':'');
     var un = splitUni(uni);
     h += '<section class="uc">';
-    h += '<div class="uc-top"><span class="gb'+gcls+'">'+esc(g)+'</span>';
+    h += '<div class="uc-top">'+(g? '<span class="gb'+gcls+'">'+esc(g)+'</span>' : '');
     h += '<div class="uc-nm"><b>'+esc(un.u)+'</b>'+(un.cp? '<span class="cp">'+esc(un.cp)+' 캠퍼스</span>':'')+'</div>';
     h += '<span class="jd '+jc+'">'+esc(judge||'기준 입력')+'</span></div>';
     h += '<div class="unit">'+esc(unit)+'</div>';
@@ -690,8 +701,10 @@ function render(c){
     if(meta.length){ h += '<div class="umeta">'+esc(meta.join(' · '))+'</div>'; }
     h += '<div class="kv">';
     h += '<div><span class="k">실기</span><span class="v">'+esc(prac)+'</span></div>';
-    h += '<div><span class="k">반영비</span><span class="v">수능 '+esc(ratio[0]||'0')+' / 실기 '+esc(ratio[1]||'0')+
+    h += '<div><span class="k">반영비</span><span class="v">'+(isS?'교과 ':'수능 ')+esc(ratio[0]||'0')+' / 실기 '+esc(ratio[1]||'0')+
          (rulesum? '<small>'+esc(rulesum)+'</small>':'')+'</span></div>';
+    if(isS && stx){ h += '<div><span class="k">전형구조</span><span class="v">'+esc(stx)+'</span></div>'; }
+    if(isS && chj){ h += '<div><span class="k">수능최저</span><span class="v">'+esc(chj)+'</span></div>'; }
     if(prev){ h += '<div><span class="k">전년 경쟁</span><span class="v">'+esc(prev)+'</span></div>'; }
     h += '</div>';
     if(nae){
@@ -702,7 +715,7 @@ function render(c){
       if(sub){ h += '<div class="sub">'+esc(sub)+'</div>'; }
       h += '</div>';
     }
-    if(cut){ h += '<div class="cut"><b>2026 입결</b>'+esc(cut)+'</div>'; }
+    if(cut){ h += '<div class="cut"><b>'+(isS?'2026 수시 입결':'2026 입결')+'</b>'+esc(cut)+'</div>'; }
     if(sched.length){
       h += '<div class="sched">';
       for(var k=0;k<sched.length;k++){ h += '<span>'+esc(sched[k])+'</span>'; }
@@ -851,16 +864,18 @@ function saveImage(){
   }
 
   /* ── 대학 카드 ── */
+  var isS = (String(CARD.mode)==='susi');
   for(var ri=0;ri<CARD.rows.length;ri++){
     var f = CARD.rows[ri];
     var g = f[1]||'', uni = f[2]||'', unit = f[3]||'', trl = f[4]||'', prac = f[5]||'';
     var ratio = String(f[6]||'').split('|'), rulesum = f[7]||'', nae = f[8]||'', sub = f[9]||'';
     var cut = f[10]||'', judge = f[11]||'', jc = judgeClass(f[12]), prev = f[13]||'', q = f[15]||'';
+    var stx = f[16]||'', chj = f[17]||'';
     var sched = schedList(f[14]);
     var un = splitUni(uni);
 
     ctx.font = '800 22px '+FONT;
-    var uniLines = wrap(ctx, un.u + (un.cp? ' ('+un.cp+')':''), inner - 130);
+    var uniLines = wrap(ctx, un.u + (un.cp? ' ('+un.cp+')':''), inner - (g? 130 : 40));
     ctx.font = '700 18px '+FONT;
     var unitLines = wrap(ctx, unit, inner - 40);
     var metaTxt = [];
@@ -869,14 +884,19 @@ function saveImage(){
     ctx.font = '500 14px '+FONT;
     var trlLines = metaTxt.length? wrap(ctx, metaTxt.join(' · '), inner - 40) : [];
     ctx.font = '700 14px '+FONT;
-    var ratioTxt = '수능 '+(ratio[0]||'0')+' / 실기 '+(ratio[1]||'0') + (rulesum? '   '+rulesum : '');
+    var ratioTxt = (isS?'교과 ':'수능 ')+(ratio[0]||'0')+' / 실기 '+(ratio[1]||'0') + (rulesum? '   '+rulesum : '');
     var ratioLines = wrap(ctx, ratioTxt, inner - 150);
+    var stxLines = [], chjLines = [];
+    if(isS && stx){ stxLines = wrap(ctx, stx, inner - 150); }
+    if(isS && chj){ chjLines = wrap(ctx, chj, inner - 150); }
 
     var ch = 20;
     ch += Math.max(uniLines.length*27, 30) + 8;
     ch += unitLines.length*24;
     if(trlLines.length){ ch += 4 + trlLines.length*20; }
     ch += 14 + 44;
+    if(stxLines.length){ ch += stxLines.length*20; }
+    if(chjLines.length){ ch += chjLines.length*20; }
     if(prev){ ch += 24; }
     if(nae){ ch += 16 + (sub? 62 : 44) + 6; }
     if(cut){ ch += 8 + 22; }
@@ -889,11 +909,14 @@ function saveImage(){
     ctx.fillStyle = gold; ctx.fillRect(x, cy2+12, 4, ch-24);
 
     var tx = x + 22, ty = cy2 + 20;
-    ctx.fillStyle = (g==='나')? '#2a4a78' : ((g==='다')? '#41628f' : navy);
-    rr(ctx, tx, ty+2, 30, 30, 15); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = '800 15px '+FONT; ctx.textAlign = 'center';
-    ctx.fillText(g, tx+15, ty+9);
-    ctx.textAlign = 'left';
+    var priorG = !!g;
+    if(priorG){
+      ctx.fillStyle = (g==='나')? '#2a4a78' : ((g==='다')? '#41628f' : navy);
+      rr(ctx, tx, ty+2, 30, 30, 15); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 15px '+FONT; ctx.textAlign = 'center';
+      ctx.fillText(g, tx+15, ty+9);
+      ctx.textAlign = 'left';
+    }
 
     var jText = judge || '기준 입력';
     ctx.font = '800 14px '+FONT;
@@ -905,8 +928,8 @@ function saveImage(){
     ctx.fillStyle = jCol[1]; ctx.fillText(jText, jx+12, ty+11);
 
     ctx.fillStyle = '#12233d'; ctx.font = '800 22px '+FONT;
-    var uy = ty + 3;
-    for(var ul=0; ul<uniLines.length; ul++){ ctx.fillText(uniLines[ul], tx+40, uy); uy += 27; }
+    var uy = ty + 3, unix = priorG? (tx+40) : tx;
+    for(var ul=0; ul<uniLines.length; ul++){ ctx.fillText(uniLines[ul], unix, uy); uy += 27; }
     ctx.font = '700 18px '+FONT; ctx.fillStyle = '#1c2f4d';
     for(var nl=0; nl<unitLines.length; nl++){ ctx.fillText(unitLines[nl], tx, uy+4); uy += 24; }
     if(trlLines.length){
@@ -926,6 +949,18 @@ function saveImage(){
     ctx.fillText('반영비', tx, uy+1);
     ctx.font = '700 15px '+FONT; ctx.fillStyle = '#22334f';
     for(var rl=0; rl<ratioLines.length; rl++){ ctx.fillText(ratioLines[rl], tx+58, uy); uy += 20; }
+    if(stxLines.length){
+      ctx.font = '700 12px '+FONT; ctx.fillStyle = '#8492a6';
+      ctx.fillText('전형구조', tx, uy+1);
+      ctx.font = '700 15px '+FONT; ctx.fillStyle = '#22334f';
+      for(var sl=0; sl<stxLines.length; sl++){ ctx.fillText(stxLines[sl], tx+58, uy); uy += 20; }
+    }
+    if(chjLines.length){
+      ctx.font = '700 12px '+FONT; ctx.fillStyle = '#8492a6';
+      ctx.fillText('수능최저', tx, uy+1);
+      ctx.font = '700 15px '+FONT; ctx.fillStyle = '#22334f';
+      for(var cj=0; cj<chjLines.length; cj++){ ctx.fillText(chjLines[cj], tx+58, uy); uy += 20; }
+    }
     if(prev){
       ctx.font = '700 12px '+FONT; ctx.fillStyle = '#8492a6';
       ctx.fillText('전년 경쟁', tx, uy+1);
@@ -955,10 +990,10 @@ function saveImage(){
     }
     if(cut){
       ctx.font = '800 12px '+FONT; ctx.fillStyle = '#0f223d';
-      ctx.fillText('2026 입결', tx, uy+2);
+      ctx.fillText(isS? '2026 수시 입결' : '2026 입결', tx, uy+2);
       ctx.font = '500 14px '+FONT; ctx.fillStyle = '#4a5b73';
-      var cutLines = wrap(ctx, cut, inner - 130);
-      for(var cl=0; cl<Math.min(cutLines.length, 2); cl++){ ctx.fillText(cutLines[cl], tx+76, uy+1+cl*18); }
+      var cutLines = wrap(ctx, cut, inner - (isS? 150 : 130));
+      for(var cl=0; cl<Math.min(cutLines.length, 2); cl++){ ctx.fillText(cutLines[cl], tx+ (isS? 96 : 76), uy+1+cl*18); }
       uy += 18 + Math.min(cutLines.length,2)*18;
     }
     if(sched.length){
