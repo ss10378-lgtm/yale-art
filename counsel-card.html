@@ -806,6 +806,9 @@ function saveImage(){
   var ctx = cv.getContext('2d');
   ctx.scale(DPR, DPR);
   ctx.textBaseline = 'top';
+  /* 페이지 바탕(연회색)을 먼저 깔아 둔다 — PNG 로 저장했을 때 카드 사이가 투명(검정)으로 남지 않게 */
+  ctx.fillStyle = '#f4f6fa';
+  ctx.fillRect(0, 0, W, 4200);
   var y = 0, x = PAD, inner = W - PAD*2;
   var gold = '#c8a24a', navy = '#0f223d';
 
@@ -994,7 +997,7 @@ function saveImage(){
 
   /* ── 꼬리말 ── */
   y += 8;
-  var ftH = 210;
+  var ftH = 224;
   ctx.fillStyle = navy; ctx.fillRect(0, y, W, ftH);
   if(logo.complete && logo.naturalWidth){ ctx.drawImage(logo, PAD, y+26, 150, 32); }
   ctx.fillStyle = '#ffffff'; ctx.font = '800 17px '+FONT;
