@@ -621,12 +621,16 @@ function buildChips(nums, mode){
   }
   var v = String(nums||'').split('|');
   var pkk = splitNum(v[0]), psu = splitNum(v[1]), pt1 = splitNum(v[2]), pt2 = splitNum(v[3]);
-  var gk = v[4], gs = v[5], gt = v[6], eng = v[7], han = v[8];
+  /* 35판: 탐구 등급이 탐구1·탐구2 두 칸(10칸, v[9]=탐구2). 예전 9칸 카드는 v[9] 가 없어 '탐 gt' 한 칸으로 나온다. */
+  var gk = v[4], gs = v[5], gt1 = v[6], eng = v[7], han = v[8], gt2 = v[9];
   var out = [], parts = [], i;
   var pk = [['국', pkk], ['수', psu], ['탐1', pt1], ['탐2', pt2]];
   for(i=0;i<pk.length;i++){ if(pk[i][1]!==null){ parts.push(pk[i][0]+' '+Math.round(pk[i][1])); } }
   if(parts.length){ out.push('백분위 '+parts.join('·')); }
-  if(gk||gt||eng||han){ out.push('등급 국'+gk+'·영'+eng+'·탐'+gt+'·한'+han); }
+  if(gk||gt1||eng||han){
+    var gtxt = (gt2!==undefined && gt2!=='' && String(gt2)!==String(gt1)) ? ('탐1 '+gt1+'·탐2 '+gt2) : ('탐 '+gt1);
+    out.push('등급 국'+gk+'·영'+eng+'·'+gtxt+'·한'+han);
+  }
   if(pkk!==null && pt1!==null){ out.push('국+탐1 '+(Math.round((pkk+pt1)/2*10)/10)); }
   if(pkk!==null && pt2!==null){ out.push('국+탐2 '+(Math.round((pkk+pt2)/2*10)/10)); }
   return out;
