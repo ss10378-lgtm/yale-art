@@ -330,7 +330,7 @@ table.t tr:last-child td{border-bottom:0}
   /* ---------- API ---------- */
   function getJSON(params){
     var url = API + '?' + new URLSearchParams(params).toString() + '&_=' + Date.now();
-    return fetch(url, {cache:'no-store'}).then(function(r){ return r.json(); });
+    return fetch(url).then(function(r){ return r.json(); });
   }
   function postJSON(body){
     body.att = 1;
