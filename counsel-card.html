@@ -47,6 +47,8 @@ body{font-family:'Pretendard','Apple SD Gothic Neo','AppleGothic','Malgun Gothic
 .sc .tot{font-size:12.5px;color:#6b7891;font-weight:700;margin-left:3px}
 .sc .sub{font-size:11.5px;color:#4a5b73;margin-top:3px;line-height:1.45}
 .sc .eq{font-size:12px;font-weight:800;color:#1f5fa8;margin-top:5px;padding-top:5px;border-top:1px dashed #d8e2f0;letter-spacing:-.2px;line-height:1.4}
+/* 45판: 실기 전형 행의 '필요 실기 96.3점 (공식 평균 94.2)' — 판정 식 아래 한 줄 */
+.sc .sil{font-size:12.5px;font-weight:800;color:#a4501c;margin-top:4px;letter-spacing:-.2px;line-height:1.4}
 .cut{margin-top:8px;font-size:11.5px;color:#4a5b73;line-height:1.55}
 .cut b{color:#0f223d;font-size:10.5px;letter-spacing:.02em;margin-right:4px}
 .sched{margin-top:7px}
@@ -691,7 +693,7 @@ function render(c){
     var g = f[1]||'', uni = f[2]||'', unit = f[3]||'', trl = f[4]||'', prac = f[5]||'';
     var ratio = String(f[6]||'').split('|'), rulesum = f[7]||'', nae = f[8]||'', sub = f[9]||'';
     var cut = f[10]||'', judge = f[11]||'', jc = judgeClass(f[12]), prev = f[13]||'', q = f[15]||'';
-    var stx = f[16]||'', chj = f[17]||'', eq = f[18]||'';
+    var stx = f[16]||'', chj = f[17]||'', eq = f[18]||'', sil = f[19]||'';
     var sched = schedList(f[14]);
     var gcls = (g==='나')?' b':((g==='다')?' c':'');
     var un = splitUni(uni);
@@ -720,6 +722,8 @@ function render(c){
       if(sub){ h += '<div class="sub">'+esc(sub)+'</div>'; }
       /* 42판: '내 환산 − 기준 312 = +10.80 유리' — PC 지원카드와 같은 식 (기준점수 비면 '= 기준점수 미입력') */
       if(eq){ h += '<div class="eq">'+esc(eq)+'</div>'; }
+      /* 45판: 필요 실기점수 + 그 기준 — PC 지원카드와 같은 문구 */
+      if(sil){ h += '<div class="sil">'+esc(sil)+'</div>'; }
       h += '</div>';
     }
     if(cut){ h += '<div class="cut"><b>'+(isS?'2026 수시 입결':'2026 입결')+'</b>'+esc(cut)+'</div>'; }
@@ -877,7 +881,7 @@ function saveImage(){
     var g = f[1]||'', uni = f[2]||'', unit = f[3]||'', trl = f[4]||'', prac = f[5]||'';
     var ratio = String(f[6]||'').split('|'), rulesum = f[7]||'', nae = f[8]||'', sub = f[9]||'';
     var cut = f[10]||'', judge = f[11]||'', jc = judgeClass(f[12]), prev = f[13]||'', q = f[15]||'';
-    var stx = f[16]||'', chj = f[17]||'', eq = f[18]||'';
+    var stx = f[16]||'', chj = f[17]||'', eq = f[18]||'', sil = f[19]||'';
     var sched = schedList(f[14]);
     var un = splitUni(uni);
 
@@ -896,12 +900,14 @@ function saveImage(){
     var stxLines = [], chjLines = [];
     if(isS && stx){ stxLines = wrap(ctx, stx, inner - 150); }
     if(isS && chj){ chjLines = wrap(ctx, chj, inner - 150); }
-    /* 42판: 점수 박스 안 줄 — 보조(백분위) 줄과 '내 환산 − 기준 = 차이·판정' 식 줄을 먼저 접어 높이를 잡는다 */
-    var subLines = [], eqLines = [], nbh = 44;
+    /* 42판: 점수 박스 안 줄 — 보조(백분위) 줄과 '내 환산 − 기준 = 차이·판정' 식 줄을 먼저 접어 높이를 잡는다
+       45판: 그 아래 '필요 실기 96.3점 (공식 평균 94.2)' 줄도 같은 방식으로 접어 넣는다 */
+    var subLines = [], eqLines = [], silLines = [], nbh = 44;
     if(nae){
       if(sub){ ctx.font = '500 13px '+FONT; subLines = wrap(ctx, sub, inner - 70).slice(0, 2); }
       if(eq){ ctx.font = '800 14px '+FONT; eqLines = wrap(ctx, eq, inner - 70).slice(0, 2); }
-      nbh = 44 + (subLines.length + eqLines.length)*19;
+      if(sil){ ctx.font = '800 13.5px '+FONT; silLines = wrap(ctx, sil, inner - 70).slice(0, 2); }
+      nbh = 44 + (subLines.length + eqLines.length + silLines.length)*19;
     }
 
     var ch = 20;
@@ -1003,6 +1009,10 @@ function saveImage(){
       if(eqLines.length){
         ctx.fillStyle = '#1f5fa8'; ctx.font = '800 14px '+FONT;
         for(var eqL=0; eqL<eqLines.length; eqL++){ ctx.fillText(eqLines[eqL], tx+14, lyN); lyN += 19; }
+      }
+      if(silLines.length){
+        ctx.fillStyle = '#a4501c'; ctx.font = '800 13.5px '+FONT;
+        for(var sl2=0; sl2<silLines.length; sl2++){ ctx.fillText(silLines[sl2], tx+14, lyN); lyN += 19; }
       }
       uy += nbh + 6;
     }
