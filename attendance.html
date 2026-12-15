@@ -657,7 +657,7 @@ table.t tr:last-child td{border-bottom:0}
     var sched = rows.filter(function(r){ return r.scheduled; });
     var others = rows.filter(function(r){ return !r.scheduled; });
     var attended = rows.filter(function(r){ return r.main || r.special; }).length;
-    var absentN = rows.filter(function(r){ return r.absent && !r.main && !r.special; }).length;
+    var absentN = rows.filter(function(r){ return r.absent; }).length;
     var missing = sched.filter(function(r){ return !r.main && !r.special && !r.absent; }).length;
 
     $('todaySum').innerHTML =
@@ -671,7 +671,7 @@ table.t tr:last-child td{border-bottom:0}
       var badge = '';
       if(r.main) badge += '<span class="badge ' + (r.main.type === '정규' ? 'ok' : 'blue') + '">' + r.main.type + ' ' + r.main.time + '</span> ';
       if(r.special) badge += '<span class="badge violet">특강 ' + r.special.time + '</span> ';
-      if(r.absent && !r.main && !r.special) badge += '<span class="badge bad">결석</span> ';
+      if(r.absent) badge += '<span class="badge bad">결석</span> ';
       if(!badge) badge = '<span class="badge gray">' + (r.scheduled ? '미등원' : '등원 요일 아님') + '</span>';
       var mainType = r.main ? r.main.type : '';
       return '<div class="stu ' + (r.main || r.special ? 'done' : (r.absent ? 'absent' : '')) + '">' +
@@ -682,7 +682,7 @@ table.t tr:last-child td{border-bottom:0}
           '<button data-t="정규" class="' + (mainType === '정규' ? 'on-ok' : '') + '">출석</button>' +
           '<button data-t="보강" class="' + (mainType === '보강' ? 'on-blue' : '') + '">보강</button>' +
           '<button data-t="특강" class="' + (r.special ? 'on-violet' : '') + '">특강</button>' +
-          '<button data-t="결석" class="' + (r.absent && !r.main && !r.special ? 'on-bad' : '') + '">결석</button>' +
+          '<button data-t="결석" class="' + (r.absent ? 'on-bad' : '') + '">결석</button>' +
         '</div></div>';
     }
 
