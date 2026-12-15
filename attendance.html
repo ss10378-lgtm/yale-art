@@ -452,7 +452,7 @@ table.t tr:last-child td{border-bottom:0}
 
   function refreshMe(){
     if(!stu) return;
-    return getJSON({att:'me', k:TOKEN, sid:stu.id}).then(function(r){
+    return postJSON({action:'me', k:TOKEN, sid:stu.id}).then(function(r){
       if(r && r.ok){
         stu = Object.assign({}, stu, r.student);
         store({id:stu.id, name:stu.name, weekly:stu.weekly, days:stu.days});
