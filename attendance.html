@@ -6,8 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>고등부 등원 출석체크 · 청라예일미술학원</title>
 <meta name="theme-color" content="#0d1b33">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/logo-mark.png">
 <style>
+@media(min-width:960px){
+  #todayList{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #todayList .card{margin-top:0}
+  #rosterList>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sum{grid-template-columns:repeat(4,1fr)}
+}
 :root{
   --navy:#0d1b33; --navy2:#14294a; --gold:#c9a24a; --gold-soft:#e8d4a5;
   --ivory:#f7f3ea; --line:#e3ddd0; --ink:#16233b; --muted:#7b8494;
@@ -26,6 +32,7 @@ body{
 header.top{background:var(--navy);color:#fff;padding:18px 0 16px;margin-bottom:18px}
 header.top .inner{max-width:520px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px}
 header.top.wide .inner{max-width:1120px}
+header.top img.mk{height:32px;width:auto;border-radius:5px;display:block}
 header.top img{height:30px;width:auto;filter:none}
 header.top .t1{font-size:12px;letter-spacing:.14em;color:var(--gold-soft);font-weight:700}
 header.top .t2{font-size:17px;font-weight:800;margin-top:2px}
@@ -107,8 +114,8 @@ table.t th{background:#faf7f0;font-size:12px;color:#5b6472;font-weight:800}
 table.t td.l{text-align:left;font-weight:700}
 table.t tr:last-child td{border-bottom:0}
 .tbl-wrap{overflow:auto}
-.seg{display:flex;gap:6px;margin-bottom:10px}
-.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;color:#5b6472;cursor:pointer}
+.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;color:#5b6472;cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--gold);border-color:var(--gold);color:#231a06}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,26,44,.94);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.show{opacity:1}
@@ -119,7 +126,7 @@ table.t tr:last-child td{border-bottom:0}
 
 <header class="top" id="hdr">
   <div class="inner">
-    <img src="assets/logo.png" alt="예일미술학원">
+    <img src="assets/logo-mark.png" alt="예일미술학원" class="mk">
     <div>
       <div class="t1">청라예일미술학원</div>
       <div class="t2" id="hdrTitle">고등부 등원 체크</div>
