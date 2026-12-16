@@ -87,6 +87,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4a5466;margin:14px 0
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{background:var(--bad-bg);color:#8f2b21;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:12px}
 /* admin */
+.adm-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.adm-bar .who{font-size:12px;color:var(--muted);font-weight:700;margin-right:auto}
+.lock-btn{border:1.5px solid var(--line);background:#fff;color:#5b6472;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lock-btn:active{transform:translateY(1px)}
 .tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;overflow:auto}
 .tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 8px;font-size:14px;font-weight:800;color:#5b6472;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:var(--navy);color:#fff}
@@ -225,6 +229,10 @@ table.t tr:last-child td{border-bottom:0}
   </section>
 
   <div class="hidden" id="aMain">
+    <div class="adm-bar">
+      <span class="who">이 기기에서 자동 로그인 중</span>
+      <button type="button" class="lock-btn" id="admLock" title="이 기기의 비밀번호 기억을 지웁니다">🔒 잠금</button>
+    </div>
     <div class="tabs">
       <button class="on" data-tab="today">오늘의 출석부</button>
       <button data-tab="stats">주·월 집계</button>
@@ -290,6 +298,9 @@ table.t tr:last-child td{border-bottom:0}
   var PIN = '8931';
   var LS_STU = 'yeil.att.student.v1';
   var SS_PIN = 'yeil.att.pin.v1';
+  var LS_PIN = 'yeil.att.pin.v1';
+  // 비밀번호 원문 대신 기억용 토큰만 저장
+  function pinToken(s){ var h = 5381; for(var i=0;i<s.length;i++){ h = ((h<<5) + h + s.charCodeAt(i)) >>> 0; } return 't' + h.toString(36); }
   var WD = ['일','월','화','수','목','금','토'];
 
   var qs = new URLSearchParams(location.search);
@@ -846,20 +857,41 @@ table.t tr:last-child td{border-bottom:0}
     $('stuView').classList.add('hidden');
     $('admView').classList.remove('hidden');
     $('hdr').classList.add('wide');
-    $('pin').focus();
 
-    var saved = '';
-    try{ saved = sessionStorage.getItem(SS_PIN) || ''; }catch(e){}
+    var TOKEN = pinToken(PIN);
+    function savedToken(){
+      var v = '';
+      try{ v = localStorage.getItem(LS_PIN) || ''; }catch(e){}
+      if(v) return v;
+      // 예전 방식(탭 닫으면 풀리던 sessionStorage)으로 기억된 경우 이전
+      try{
+        var old = sessionStorage.getItem(SS_PIN) || '';
+        if(old === PIN) v = TOKEN;
+      }catch(e){}
+      if(v === TOKEN){ try{ localStorage.setItem(LS_PIN, TOKEN); }catch(e){} }
+      return v;
+    }
     function enter(){
       $('aPin').classList.add('hidden');
       $('aMain').classList.remove('hidden');
       loadAdmin();
     }
-    if(saved === PIN){ enter(); }
+    function lock(){
+      try{ localStorage.removeItem(LS_PIN); }catch(e){}
+      try{ sessionStorage.removeItem(SS_PIN); }catch(e){}
+      $('aMain').classList.add('hidden');
+      $('aPin').classList.remove('hidden');
+      $('pinErr').classList.add('hidden');
+      $('pin').value = '';
+      $('pin').focus();
+      toast('이 기기에서 잠갔어요.');
+    }
+    if(savedToken() === TOKEN){ enter(); } else { $('pin').focus(); }
 
     $('pinOk').addEventListener('click', function(){
       if($('pin').value === PIN){
-        try{ sessionStorage.setItem(SS_PIN, PIN); }catch(e){}
+        try{ localStorage.setItem(LS_PIN, TOKEN); }catch(e){}
+        try{ sessionStorage.removeItem(SS_PIN); }catch(e){}
         $('pinErr').classList.add('hidden');
         enter();
       } else {
@@ -867,6 +899,10 @@ table.t tr:last-child td{border-bottom:0}
         $('pin').value = '';
         $('pin').focus();
       }
+    });
+    $('admLock').addEventListener('click', function(){
+      if(!confirm('이 기기의 비밀번호 기억을 지울까요? 다음에는 비밀번호를 다시 입력해야 합니다.')) return;
+      lock();
     });
     $('pin').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('pinOk').click(); });
 
@@ -908,7 +944,7 @@ table.t tr:last-child td{border-bottom:0}
     });
 
     // 1분마다 자동 새로고침 (화면이 보일 때만)
-    setInterval(function(){ if(!document.hidden && !$('aMain').classList.contains('hidden')) loadAdmin(); }, 60000);
+    setInterval(function(){ if(!document.hidden && !$('aMain').classList.contains('hidden') && $('aPin').classList.contains('hidden')) loadAdmin(); }, 60000);
   }
 
   /* ---------- 시작 ---------- */
