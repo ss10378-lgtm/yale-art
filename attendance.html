@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>고등부 등원 출석체크 · 청라예일미술학원</title>
+<title>출석부 · 청라예일미술학원</title>
 <meta name="theme-color" content="#0d1b33">
 <link rel="icon" href="assets/logo-mark.png">
 <style>
@@ -47,6 +47,7 @@ p.help{color:var(--muted);font-size:13px;margin:0 0 14px}
   display:block;width:100%;border:0;border-radius:16px;padding:22px 16px;
   font-size:20px;font-weight:800;color:#fff;background:linear-gradient(180deg,#17305a,#0d1b33);
   box-shadow:0 8px 20px rgba(13,27,51,.22);cursor:pointer;transition:transform .06s ease;
+  font-family:inherit;
 }
 .big-btn:active{transform:translateY(1px)}
 .big-btn.gold{background:linear-gradient(180deg,#d4ae59,#b98f36);color:#231a06;box-shadow:0 8px 20px rgba(185,143,54,.28)}
@@ -55,24 +56,30 @@ p.help{color:var(--muted);font-size:13px;margin:0 0 14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .chip{
   border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
-  padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;
+  padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;font-family:inherit;
 }
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chip.on.gold{background:var(--gold);border-color:var(--gold);color:#231a06}
 .chip.on.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.on.violet{background:var(--violet);border-color:var(--violet);color:#fff}
 .chip.sm{padding:7px 12px;font-size:13px;min-height:34px}
-.badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}
 .badge.bad{background:var(--bad-bg);color:var(--bad)}
 .badge.blue{background:var(--blue-bg);color:var(--blue)}
 .badge.violet{background:var(--violet-bg);color:var(--violet)}
 .badge.gray{background:#eef0f3;color:#5b6472}
-input[type=text],input[type=password],input[type=date],select{
+.db{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:7px;font-size:11px;font-weight:800;vertical-align:1px;line-height:1}
+.db.e{background:var(--ok-bg);color:var(--ok)}
+.db.m{background:var(--blue-bg);color:var(--blue)}
+.db.h{background:var(--navy);color:var(--gold-soft)}
+input[type=text],input[type=password],input[type=date],input[type=number],input[type=month],select{
   width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;background:#fff;color:var(--ink);
-  font-family:inherit;
+  font-family:inherit;min-height:46px;
 }
 input:focus,select:focus{outline:none;border-color:var(--gold)}
+input[readonly]{background:#f5f3ee;color:#4a5466}
+input:disabled,select:disabled{background:#f1efe9;color:#9aa1ad}
 label.f{display:block;font-size:13px;font-weight:700;color:#4a5466;margin:14px 0 6px}
 .row{display:flex;gap:8px}
 .row > *{flex:1}
@@ -81,7 +88,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4a5466;margin:14px 0
 .today-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px dashed var(--line)}
 .today-item:first-child{border-top:0}
 .today-item .t{font-size:14px;font-weight:700}
-.link{color:var(--blue);font-weight:700;text-decoration:none;background:none;border:0;padding:0;font-size:14px;cursor:pointer}
+.link{color:var(--blue);font-weight:700;text-decoration:none;background:none;border:0;padding:0;font-size:14px;cursor:pointer;font-family:inherit}
 .footnote{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.7}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -89,10 +96,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4a5466;margin:14px 0
 /* admin */
 .adm-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .adm-bar .who{font-size:12px;color:var(--muted);font-weight:700;margin-right:auto}
-.lock-btn{border:1.5px solid var(--line);background:#fff;color:#5b6472;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lock-btn{border:1.5px solid var(--line);background:#fff;color:#5b6472;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
 .lock-btn:active{transform:translateY(1px)}
-.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;overflow:auto}
-.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 8px;font-size:14px;font-weight:800;color:#5b6472;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:12px;overflow:auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 6px;font-size:13.5px;font-weight:800;color:#5b6472;cursor:pointer;white-space:nowrap;font-family:inherit}
 .tabs button.on{background:var(--navy);color:#fff}
 .sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 @media(min-width:720px){.sum{grid-template-columns:repeat(4,1fr)}}
@@ -100,18 +107,26 @@ label.f{display:block;font-size:13px;font-weight:700;color:#4a5466;margin:14px 0
 .sum .b .k{font-size:12px;color:var(--muted);font-weight:700}
 .sum .b .v{font-size:22px;font-weight:800;margin-top:2px}
 .sum .b .v small{font-size:13px;color:var(--muted);font-weight:700}
+.lsum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:720px){.lsum{grid-template-columns:repeat(4,1fr)}}
+.lsum .b{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.lsum .b .k{font-size:12px;color:var(--muted);font-weight:700}
+.lsum .b .v{font-size:19px;font-weight:800;margin-top:2px;white-space:nowrap}
+.lsum .b .v small{font-size:12px;color:var(--muted);font-weight:700}
+.lsum .b.hot{border-color:#f0c9c5;background:#fffafa}
 .stu{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
 .stu .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .stu .nm{font-size:16px;font-weight:800}
 .stu .meta{font-size:12px;color:var(--muted);font-weight:700}
 .stu .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.stu .acts button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;color:#4a5466;cursor:pointer;min-height:38px}
+.stu .acts button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;color:#4a5466;cursor:pointer;min-height:38px;font-family:inherit}
 .stu .acts button.on-ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .stu .acts button.on-blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .stu .acts button.on-violet{background:var(--violet);border-color:var(--violet);color:#fff}
 .stu .acts button.on-bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .stu.done{border-color:#bfe3cd;background:#fbfffc}
 .stu.absent{border-color:#f0c9c5;background:#fffbfb}
+#rosterList .stu{margin-bottom:0}
 table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
 table.t th,table.t td{padding:10px 8px;text-align:center;border-bottom:1px solid #f0ece2}
 table.t th{background:#faf7f0;font-size:12px;color:#5b6472;font-weight:800}
@@ -119,11 +134,60 @@ table.t td.l{text-align:left;font-weight:700}
 table.t tr:last-child td{border-bottom:0}
 .tbl-wrap{overflow:auto}
 .seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
-.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;color:#5b6472;cursor:pointer;white-space:nowrap}
+.seg .lbl{font-size:12px;font-weight:800;color:#5b6472;margin-right:1px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;color:#5b6472;cursor:pointer;white-space:nowrap;font-family:inherit}
 .seg button.on{background:var(--gold);border-color:var(--gold);color:#231a06}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,26,44,.94);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,26,44,.94);color:#fff;border-radius:18px;padding:11px 18px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;max-width:calc(100vw - 28px);text-align:center;line-height:1.45}
 .toast.show{opacity:1}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:26px 10px}
+.help-inline{font-size:12.5px;color:#4a5466;font-weight:700;margin-top:8px;line-height:1.55;word-break:break-word}
+.help-inline.bad{color:var(--bad)}
+/* ledger */
+.led-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.led-nav .mon{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.led-nav .mon button{border:0;background:#f5f1e6;border-radius:10px;width:38px;height:38px;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit}
+.led-nav .mon .ym{font-size:19px;font-weight:800;min-width:104px;text-align:center;letter-spacing:.01em}
+.led-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.led-tools .cnt{font-size:13px;font-weight:800;color:#4a5466;margin-right:auto}
+table.lt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+table.lt th,table.lt td{padding:9px 6px;text-align:center;border-bottom:1px solid #f0ece2;vertical-align:middle}
+table.lt th{background:#faf7f0;font-size:11.5px;color:#5b6472;font-weight:800;white-space:nowrap}
+table.lt td.l{text-align:left}
+table.lt tr:last-child td{border-bottom:0}
+table.lt .meta{font-size:11px;color:var(--muted);font-weight:700;line-height:1.35}
+table.lt .amt{font-weight:800;white-space:nowrap}
+table.lt .muted{color:#b3b9c4}
+.lt-btns{display:flex;gap:4px;justify-content:center}
+.lt-btns .chip{padding:6px 8px;font-size:11.5px;min-height:30px}
+.led-tablewrap{display:none}
+.led-cards{display:block}
+@media(min-width:900px){ .led-tablewrap{display:block} .led-cards{display:none} }
+.lcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.lcard .lhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lcard .lhd .who{font-size:15px;font-weight:800}
+.lcard .lrow{display:flex;gap:8px;font-size:13px;margin-top:7px;align-items:flex-start}
+.lcard .lrow .k{flex:0 0 38px;font-size:11px;font-weight:800;color:var(--muted);padding-top:2px}
+.lcard .lrow .val{flex:1;min-width:0;word-break:break-word}
+.lcard .lacts{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}
+.lcard .lacts .chip{padding:6px 10px;font-size:12px;min-height:32px}
+.gencard{margin-bottom:12px}
+.gencard .help{margin-bottom:8px}
+.gencard .row{align-items:stretch}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(13,27,51,.55);z-index:60;overflow:auto;padding:16px 12px 30px;display:flex;align-items:flex-start;justify-content:center}
+.modal.hidden{display:none !important}
+.mbox{background:#fff;border-radius:18px;width:100%;max-width:720px;box-shadow:0 20px 50px rgba(13,27,51,.35);overflow:hidden;margin:auto 0}
+.mhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:2}
+.mhd h2{margin:0;font-size:17px}
+.mhd .lock-btn{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.mbody{padding:6px 16px 4px}
+.msec{border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin-top:12px;background:#fcfbf8}
+.msec h3{font-size:14px;margin:10px 0 0}
+.msec h3 .sub{font-weight:600;font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media(max-width:540px){.g2{grid-template-columns:1fr}}
+.mft{display:flex;gap:8px;align-items:center;padding:12px 16px 16px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}
+.statbox{padding:8px 0;min-height:42px}
 </style>
 </head>
 <body>
@@ -138,7 +202,7 @@ table.t tr:last-child td{border-bottom:0}
   </div>
 </header>
 
-<!-- ================= 학생 화면 ================= -->
+<!-- ================= 학생 화면 (고등부 QR 전용) ================= -->
 <main class="wrap" id="stuView">
 
   <!-- 1) QR 토큰 없음 -->
@@ -150,7 +214,7 @@ table.t tr:last-child td{border-bottom:0}
   <!-- 2) 이름 찾기 -->
   <section class="card hidden" id="sFind">
     <h1>이름을 찾아 주세요</h1>
-    <p class="help">처음 한 번만 선택하면, 다음부터는 QR만 찍으면 1초 만에 체크됩니다.</p>
+    <p class="help">처음 한 번만 선택하면, 다음부터는 QR만 찍으면 1초 만에 체크됩니다.<br>고등부 학생 이름만 검색됩니다.</p>
     <input type="text" id="q" placeholder="이름 입력 (예: 김하늘)" autocomplete="off" enterkeyhint="search">
     <div id="qList" style="margin-top:10px"></div>
     <div style="margin-top:16px;text-align:center">
@@ -161,7 +225,7 @@ table.t tr:last-child td{border-bottom:0}
   <!-- 3) 신규 등록 -->
   <section class="card hidden" id="sReg">
     <h1>신규(재원생) 등록</h1>
-    <p class="help">이름·주 횟수·등원 요일만 고르면 바로 등원 체크됩니다.</p>
+    <p class="help">이름·주 횟수·등원 요일만 고르면 바로 등원 체크됩니다. (고등부)</p>
     <label class="f" for="rName">이름</label>
     <input type="text" id="rName" placeholder="예: 김하늘" autocomplete="off">
     <label class="f">주 몇 회 수업인가요?</label>
@@ -221,7 +285,7 @@ table.t tr:last-child td{border-bottom:0}
 
   <!-- PIN -->
   <section class="card" id="aPin">
-    <h1>원장님 출결관리</h1>
+    <h1>원장님 통합 출결관리</h1>
     <p class="help">비밀번호 4자리를 입력해 주세요.</p>
     <input type="password" id="pin" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:.4em;text-align:center;font-size:22px">
     <div id="pinErr" class="err hidden">비밀번호가 맞지 않습니다.</div>
@@ -237,6 +301,16 @@ table.t tr:last-child td{border-bottom:0}
       <button class="on" data-tab="today">오늘의 출석부</button>
       <button data-tab="stats">주·월 집계</button>
       <button data-tab="roster">학생 명단</button>
+      <button data-tab="ledger">교육비 장부</button>
+    </div>
+
+    <!-- 출석부 공통 부서 필터 -->
+    <div class="seg" id="attDeptFilter">
+      <span class="lbl">부서</span>
+      <button class="on" data-dept="">전체</button>
+      <button data-dept="초등">초등</button>
+      <button data-dept="중등">중등</button>
+      <button data-dept="고등">고등</button>
     </div>
 
     <!-- 오늘 -->
@@ -261,14 +335,30 @@ table.t tr:last-child td{border-bottom:0}
     <!-- 명단 -->
     <section id="tab-roster" class="hidden">
       <div class="card" style="margin-bottom:12px">
-        <h2>빠른 추가</h2>
+        <h2>학생 추가</h2>
         <div class="row" style="gap:8px;flex-wrap:wrap">
-          <input type="text" id="nName" placeholder="이름" style="flex:2;min-width:130px">
-          <select id="nWeekly" style="flex:1;min-width:100px">
-            <option value="2">주2회</option><option value="3" selected>주3회</option>
+          <input type="text" id="nName" placeholder="이름" style="flex:2;min-width:130px" autocomplete="off">
+          <select id="nDept" style="flex:1;min-width:90px">
+            <option value="초등">초등부</option>
+            <option value="중등">중등부</option>
+            <option value="고등" selected>고등부</option>
+          </select>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+          <select id="nCourse" style="flex:2;min-width:170px"></select>
+          <select id="nWeekly" style="flex:1;min-width:90px">
+            <option value="1">주1회</option><option value="2">주2회</option><option value="3" selected>주3회</option>
             <option value="4">주4회</option><option value="5">주5회</option>
           </select>
+        </div>
+        <div id="nFeeHint" class="help-inline"></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
           <input type="text" id="nPhone" inputmode="numeric" maxlength="4" placeholder="전화 뒤4" style="flex:1;min-width:100px">
+          <select id="nDiscount" style="flex:1;min-width:120px">
+            <option value="없음" selected>할인 없음</option>
+            <option value="형제10%">형제 10%</option>
+            <option value="친구첫달10%">친구 첫달 10%</option>
+          </select>
         </div>
         <div class="chips" id="nDays" style="margin-top:10px">
           <button class="chip sm" data-v="월">월</button><button class="chip sm" data-v="화">화</button>
@@ -279,13 +369,162 @@ table.t tr:last-child td{border-bottom:0}
           <button class="big-btn gold" id="nAdd" style="padding:14px;font-size:16px">명단에 추가</button>
         </div>
         <div style="margin-top:10px;text-align:center">
-          <button class="link" id="doImport">전자 입학원서에서 고등부 학생 불러오기</button>
+          <button class="link" id="doImport">전자 입학원서에서 초·중·고 전체 불러오기</button>
         </div>
       </div>
       <div id="rosterList"></div>
     </section>
+
+    <!-- 교육비 장부 -->
+    <section id="tab-ledger" class="hidden">
+      <div class="led-nav">
+        <div class="mon">
+          <button type="button" id="ledPrev" aria-label="이전 달">◀</button>
+          <div class="ym" id="ledYmText">2027-01</div>
+          <button type="button" id="ledNext" aria-label="다음 달">▶</button>
+        </div>
+        <span class="sub" style="font-weight:700">월별 교육비 · 중·고등 특강비 납부 장부</span>
+      </div>
+      <div class="seg" id="ledDeptSeg">
+        <span class="lbl">부서</span>
+        <button class="on" data-dept="">전체</button>
+        <button data-dept="초등">초등</button>
+        <button data-dept="중등">중등</button>
+        <button data-dept="고등">고등</button>
+      </div>
+      <div class="seg" id="ledStateSeg">
+        <span class="lbl">납부상태</span>
+        <button class="on" data-state="">전체</button>
+        <button data-state="미납">미납</button>
+        <button data-state="부분납부">부분납부</button>
+        <button data-state="완료">완료</button>
+      </div>
+
+      <div class="lsum" id="ledSum"></div>
+
+      <div class="card gencard">
+        <h2>이번 달 장부 일괄 생성 <span class="sub" id="ledGenYm"></span></h2>
+        <p class="help">현재 재원생(상태=재원) 기준으로 그 달의 장부 행을 만듭니다. 이미 만든 학생·월은 덮어쓰지 않습니다.<br>수강료는 <b>2027-02-01부터 인상 금액</b>이 자동 적용되고, 초등부는 동결 금액 그대로입니다.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <input type="text" id="genSpName" placeholder="특강명 (선택) 예: 2027 겨울특강 1월" style="flex:2;min-width:190px" autocomplete="off">
+          <input type="number" id="genSpDue" placeholder="특강 청구액 (선택)" min="0" step="1000" style="flex:1;min-width:150px" inputmode="numeric">
+        </div>
+        <div class="help-inline">특강비는 <b>중·고등부에만</b> 적용되고 <b>할인은 적용하지 않습니다</b>(전 재원생 동일 원칙). 초등부는 해당없음.</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="big-btn gold" id="ledGenBtn" style="padding:13px 12px;font-size:15px;flex:2;min-width:190px;border-radius:14px">이번 달 장부 일괄 생성</button>
+          <button class="chip" id="ledSpApplyBtn" style="flex:1;min-width:150px">이 달 특강비 일괄 반영</button>
+        </div>
+        <div id="ledGenMsg" class="help-inline"></div>
+      </div>
+
+      <div class="led-tools">
+        <span class="cnt" id="ledCount"></span>
+        <button class="chip sm" id="ledAddRow" type="button">＋ 행 추가</button>
+        <button class="chip sm" id="ledCsv" type="button">CSV(엑셀) 내보내기</button>
+      </div>
+
+      <div class="led-tablewrap tbl-wrap"><table class="lt" id="ledTable"></table></div>
+      <div class="led-cards" id="ledCards"></div>
+    </section>
   </div>
 </main>
+
+<!-- ================= 교육비 행 수정/추가 모달 ================= -->
+<div class="modal hidden" id="ledModal">
+  <div class="mbox">
+    <div class="mhd">
+      <h2 id="lmTitle">교육비 행 수정</h2>
+      <button type="button" class="lock-btn" id="lmClose">닫기</button>
+    </div>
+    <div class="mbody">
+      <div id="lmPickRow">
+        <label class="f" for="lmStudent">학생 불러오기</label>
+        <select id="lmStudent"></select>
+      </div>
+      <div class="g2">
+        <div>
+          <label class="f" for="lmName">이름</label>
+          <input type="text" id="lmName" autocomplete="off">
+        </div>
+        <div>
+          <label class="f" for="lmDept">부서</label>
+          <select id="lmDept">
+            <option value="초등">초등</option>
+            <option value="중등">중등</option>
+            <option value="고등">고등</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="lmCourse">과정(수강료 자동)</label>
+          <select id="lmCourse"></select>
+        </div>
+        <div>
+          <label class="f" for="lmYm">연월</label>
+          <input type="text" id="lmYm" readonly>
+        </div>
+      </div>
+
+      <div class="msec">
+        <h3>정규 교육비</h3>
+        <div class="g2">
+          <div><label class="f" for="lmPrice">정가</label><input type="number" id="lmPrice" min="0" step="1000" inputmode="numeric"></div>
+          <div><label class="f" for="lmDiscType">할인유형</label>
+            <select id="lmDiscType">
+              <option value="없음">없음</option>
+              <option value="형제10%">형제10%</option>
+              <option value="친구첫달10%">친구첫달10%</option>
+              <option value="직접입력">직접입력</option>
+            </select>
+          </div>
+          <div><label class="f" for="lmDisc">할인액</label><input type="number" id="lmDisc" min="0" step="1000" inputmode="numeric"></div>
+          <div><label class="f" for="lmDue">정규 청구액 <span class="sub">(정가 − 할인)</span></label><input type="number" id="lmDue" readonly></div>
+          <div><label class="f" for="lmPaid">정규 납부액</label><input type="number" id="lmPaid" min="0" step="1000" inputmode="numeric"></div>
+          <div><label class="f" for="lmPaidDate">정규 납부일</label><input type="date" id="lmPaidDate"></div>
+          <div><label class="f" for="lmMethod">정규 결제수단</label>
+            <select id="lmMethod">
+              <option value="">-</option>
+              <option value="계좌">계좌</option>
+              <option value="카드">카드</option>
+              <option value="현금">현금</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div><label class="f">정규 상태</label><div id="lmStatus" class="statbox"></div></div>
+        </div>
+      </div>
+
+      <div class="msec" id="lmSpSec">
+        <h3>특강비 <span class="sub">중·고등 전용 · 할인 미적용(전 재원생 동일)</span></h3>
+        <div class="g2">
+          <div><label class="f" for="lmSpName">특강명</label><input type="text" id="lmSpName" placeholder="예: 2027 겨울특강 1월" autocomplete="off"></div>
+          <div><label class="f" for="lmSpDue">특강 청구액</label><input type="number" id="lmSpDue" min="0" step="1000" inputmode="numeric"></div>
+          <div><label class="f" for="lmSpPaid">특강 납부액</label><input type="number" id="lmSpPaid" min="0" step="1000" inputmode="numeric"></div>
+          <div><label class="f" for="lmSpDate">특강 납부일</label><input type="date" id="lmSpDate"></div>
+          <div><label class="f" for="lmSpMethod">특강 결제수단</label>
+            <select id="lmSpMethod">
+              <option value="">-</option>
+              <option value="계좌">계좌</option>
+              <option value="카드">카드</option>
+              <option value="현금">현금</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div><label class="f">특강 상태</label><div id="lmSpStatus" class="statbox"></div></div>
+        </div>
+        <div class="help-inline" id="lmSpNote" style="display:none;color:var(--muted)">초등부는 특강비 해당없음으로 저장됩니다.</div>
+      </div>
+
+      <label class="f" for="lmMemo">메모</label>
+      <input type="text" id="lmMemo" placeholder="비고 (선택)" autocomplete="off">
+    </div>
+    <div class="mft">
+      <button class="chip sm" id="lmDelete" type="button" style="color:var(--bad);border-color:#f0c9c5">삭제</button>
+      <span style="flex:1"></span>
+      <button class="chip" id="lmCancel" type="button">취소</button>
+      <button class="big-btn gold" id="lmSave" type="button" style="width:auto;padding:12px 22px;font-size:16px;border-radius:14px">저장</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -299,22 +538,28 @@ table.t tr:last-child td{border-bottom:0}
   var LS_STU = 'yeil.att.student.v1';
   var SS_PIN = 'yeil.att.pin.v1';
   var LS_PIN = 'yeil.att.pin.v1';
-  // 비밀번호 원문 대신 기억용 토큰만 저장
   function pinToken(s){ var h = 5381; for(var i=0;i<s.length;i++){ h = ((h<<5) + h + s.charCodeAt(i)) >>> 0; } return 't' + h.toString(36); }
   var WD = ['일','월','화','수','목','금','토'];
+
+  /* 2027학년도 수강료표 — 전자 입학원서 COURSES 에서 생성 (초등부 4개 과정 동결 금액 포함) */
+  var COURSES = [{"id":"e1","dept":"초등","groupKey":"elem","groupName":"초등부","label":"주1회 1시간 30분","freq":"주1회","dur":"1시간 30분","freqN":1,"fee":125000,"fee2027":125000},{"id":"e2","dept":"초등","groupKey":"elem","groupName":"초등부","label":"주2회 1시간","freq":"주2회","dur":"1시간","freqN":2,"fee":150000,"fee2027":150000},{"id":"e3","dept":"초등","groupKey":"elem","groupName":"초등부","label":"주2회 1시간 30분","freq":"주2회","dur":"1시간 30분","freqN":2,"fee":190000,"fee2027":190000},{"id":"e4","dept":"초등","groupKey":"elem","groupName":"초등부","label":"주3회 1시간","freq":"주3회","dur":"1시간","freqN":3,"fee":190000,"fee2027":190000},{"id":"m1","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주2회 2시간","freq":"주2회","dur":"2시간","freqN":2,"fee":240000,"fee2027":270000},{"id":"m2","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주3회 2시간","freq":"주3회","dur":"2시간","freqN":3,"fee":300000,"fee2027":340000},{"id":"m3","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주1회 3시간","freq":"주1회","dur":"3시간","freqN":1,"fee":200000,"fee2027":230000},{"id":"m4","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주2회 3시간","freq":"주2회","dur":"3시간","freqN":2,"fee":300000,"fee2027":340000},{"id":"m5","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주3회 3시간","freq":"주3회","dur":"3시간","freqN":3,"fee":390000,"fee2027":450000},{"id":"m6","dept":"중등","groupKey":"mid","groupName":"중등부 / 예고입시반","label":"주5회 3시간","freq":"주5회","dur":"3시간","freqN":5,"fee":540000,"fee2027":620000},{"id":"h1","dept":"고등","groupKey":"high","groupName":"고등부 / 미대진학반","label":"주3회 3시간","freq":"주3회","dur":"3시간","freqN":3,"fee":410000,"fee2027":470000},{"id":"h2","dept":"고등","groupKey":"high","groupName":"고등부 / 미대진학반","label":"주4회 3시간","freq":"주4회","dur":"3시간","freqN":4,"fee":490000,"fee2027":560000},{"id":"h3","dept":"고등","groupKey":"high","groupName":"고등부 / 미대진학반","label":"주5회 3시간","freq":"주5회","dur":"3시간","freqN":5,"fee":560000,"fee2027":640000}];
+  var TUITION_FROM = '2027-02-01';
+  var DEPTS = ['초등','중등','고등'];
 
   var qs = new URLSearchParams(location.search);
   var TOKEN = qs.get('k') || '';
   var MODE = qs.get('mode') === 'admin' ? 'admin' : 'student';
 
   var $ = function(id){ return document.getElementById(id); };
-  function el(tag, cls, html){ var d = document.createElement(tag); if(cls) d.className = cls; if(html!=null) d.innerHTML = html; return d; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function won(n){ return Math.round(Number(n)||0).toLocaleString('ko-KR'); }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function numVal(id){ var v = Math.round(Number($(id).value)); return isFinite(v) && v > 0 ? v : 0; }
 
   var toastTimer;
   function toast(msg){
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
   }
 
   /* ---------- 날짜 ---------- */
@@ -335,6 +580,12 @@ table.t tr:last-child td{border-bottom:0}
     var d = new Date(dateStr + 'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d);
   }
   function monthStartOf(dateStr){ return dateStr.slice(0,7) + '-01'; }
+  function shiftYm(ym, n){
+    var y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7)) + n;
+    while(m < 1){ m += 12; y--; }
+    while(m > 12){ m -= 12; y++; }
+    return y + '-' + pad2(m);
+  }
   function pretty(dateStr){
     var w = WD[dowOf(dateStr)];
     return dateStr.replace(/-/g,'.') + ' (' + w + ')';
@@ -344,6 +595,58 @@ table.t tr:last-child td{border-bottom:0}
     return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
   }
   function minutesNow(){ var d = kstNow(); return d.getHours()*60 + d.getMinutes(); }
+
+  /* ---------- 수강료표 ---------- */
+  function normKey(s){ return String(s==null?'':s).replace(/\s+/g,'').replace(/[·\/]/g,'').toLowerCase(); }
+  function coursesOf(dept){
+    var out = [];
+    for(var i=0;i<COURSES.length;i++) if(COURSES[i].dept === dept) out.push(COURSES[i]);
+    return out;
+  }
+  function findCourse(dept, v){
+    var raw = String(v||'').trim();
+    if(!raw) return null;
+    var i, c;
+    for(i=0;i<COURSES.length;i++){ c = COURSES[i]; if(c.id === raw && (!dept || c.dept === dept)) return c; }
+    var key = normKey(raw);
+    for(i=0;i<COURSES.length;i++){ c = COURSES[i]; if(dept && c.dept !== dept) continue; if(normKey(c.label) === key) return c; }
+    return null;
+  }
+  function feeFor(course, ym){
+    if(!course) return 0;
+    var raised = (String(ym||'') + '-01') >= TUITION_FROM;
+    return Number(raised ? (course.fee2027 || course.fee) : course.fee) || 0;
+  }
+  function feeShort(c){
+    if(!c) return '';
+    if(c.fee2027 && c.fee2027 !== c.fee) return won(c.fee) + '원 (2027-02~ ' + won(c.fee2027) + '원)';
+    return won(c.fee) + '원';
+  }
+  function courseOptionsHtml(dept, selected){
+    var out = '<option value="">과정 미지정</option>';
+    var list = coursesOf(dept);
+    for(var i=0;i<list.length;i++){
+      var c = list[i];
+      var t = c.label + ' — ' + feeShort(c);
+      out += '<option value="' + esc(c.label) + '"' + (c.label === selected ? ' selected' : '') + '>' + esc(t) + '</option>';
+    }
+    return out;
+  }
+  function deptOptionsHtml(sel){
+    var out = '';
+    for(var i=0;i<DEPTS.length;i++) out += '<option value="' + DEPTS[i] + '"' + (DEPTS[i] === sel ? ' selected' : '') + '>' + DEPTS[i] + '</option>';
+    return out;
+  }
+  function deptOrder(d){ return d === '초등' ? 1 : (d === '중등' ? 2 : 3); }
+  function deptBadge(d){
+    var dd = d || '고등';
+    var c = dd === '초등' ? 'e' : (dd === '중등' ? 'm' : 'h');
+    return '<span class="db ' + c + '">' + esc(dd.slice(0,1)) + '</span>';
+  }
+  function badgeOf(status){
+    var cls = (status === '완납' || status === '완료') ? 'ok' : ((status === '부분' || status === '부분납부') ? 'blue' : (status === '해당없음' ? 'gray' : 'bad'));
+    return '<span class="badge ' + cls + '">' + esc(status) + '</span>';
+  }
 
   /* ---------- API ---------- */
   function getJSON(params){
@@ -360,12 +663,12 @@ table.t tr:last-child td{border-bottom:0}
   }
 
   /* ============================================================
-     학생 화면
+     학생 화면 (고등부 QR 전용)
   ============================================================ */
-  var stu = null;          // {id,name,weekly,days}
-  var stuToday = [];       // today logs
+  var stu = null;
+  var stuToday = [];
   var stuType = '정규';
-  var stuSuggestion = '';  // auto suggested type
+  var stuSuggestion = '';
   var stuBusy = false;
 
   function show(id){
@@ -393,7 +696,6 @@ table.t tr:last-child td{border-bottom:0}
     $('cDate').textContent = pretty(t) + ' · ' + nowHM();
     $('cName').textContent = stu.name + ' 학생';
 
-    // 오늘 상태
     var main = stuToday.filter(function(l){ return l.type === '정규' || l.type === '보강'; })[0];
     var special = stuToday.filter(function(l){ return l.type === '특강'; })[0];
     var absent = stuToday.filter(function(l){ return l.type === '결석'; })[0];
@@ -407,14 +709,12 @@ table.t tr:last-child td{border-bottom:0}
     }
     $('cToday').innerHTML = html;
 
-    // 자동 제안
     stuSuggestion = suggestType(stu, minutesNow(), dow);
     var why = stuSuggestion === '특강' ? '지금은 특강 시간(오후 1시~5시 20분)이라 특강으로 체크됩니다.'
             : (stuSuggestion === '정규' ? '오늘은 등원 요일이라 정규로 체크됩니다.'
             : '오늘은 등원 요일이 아니라 보강으로 체크됩니다.');
     $('cSuggest').textContent = why + ' 필요하면 아래에서 바꿀 수 있어요.';
 
-    // 두 슬롯(정규/보강 + 특강) 관리
     var mainDone = !!main, specialDone = !!special, absentDone = !!absent;
     var types = document.querySelectorAll('#cTypes .chip');
     Array.prototype.forEach.call(types, function(b){
@@ -423,7 +723,6 @@ table.t tr:last-child td{border-bottom:0}
       b.classList.toggle('gold', b.getAttribute('data-v') === '특강' && b.classList.contains('on'));
     });
 
-    // 이미 한 슬롯은 버튼 문구를 바꿔준다
     var btn = $('cBtn');
     if(absentDone){
       btn.textContent = '결석으로 표시되어 있어요';
@@ -443,7 +742,6 @@ table.t tr:last-child td{border-bottom:0}
       btn.disabled = false; btn.className = 'big-btn' + (stuType === '특강' ? ' gold' : '');
     }
 
-    // 오늘 기록 + 취소
     var logBox = $('cLog');
     if(stuToday.length){
       logBox.innerHTML = stuToday.map(function(l){
@@ -549,6 +847,7 @@ table.t tr:last-child td{border-bottom:0}
   }
 
   function initStudent(){
+    document.title = '고등부 등원 체크 · 청라예일미술학원';
     if(!TOKEN){ show('sNoToken'); return; }
     bindChipGroup('rWeekly', false);
     bindChipGroup('rDays', true);
@@ -610,12 +909,20 @@ table.t tr:last-child td{border-bottom:0}
   /* ============================================================
      원장님 화면
   ============================================================ */
-  var ADM = {roster:[], logs:[], today:'', day:''};
-  var ADM_DATE = '';           // 보고 있는 날짜
-  var STAT_SCOPE = 'week';
+  var ADM = {roster:[], logs:[], ledger:[], today:'', day:''};
+  var ADM_DATE = '';
+  var ADM_DEPT = '';
+  var ACTIVE_TAB = 'today';
+  var LED = {ym:'', dept:'', state:''};
+  var LM = {open:false, mode:'edit', id:'', sid:'', ym:''};
+
+  function defaultLedgerYm(){
+    var cur = todayStr().slice(0,7);
+    return cur < '2027-01' ? '2027-01' : cur;
+  }
 
   function weekCount(sid, weekStart){
-    var c = {정규:0, 보강:0, 특강:0}, out = {main:0, special:0};
+    var out = {main:0, special:0};
     ADM.logs.forEach(function(l){
       if(l.sid !== sid) return;
       if(l.date < weekStart) return;
@@ -635,6 +942,11 @@ table.t tr:last-child td{border-bottom:0}
   function logsOn(sid, date){
     return ADM.logs.filter(function(l){ return l.sid === sid && l.date === date; });
   }
+  function rosterByDept(){
+    var list = ADM.roster.filter(function(s){ return s.status !== '퇴원'; });
+    if(ADM_DEPT) list = list.filter(function(s){ return s.dept === ADM_DEPT; });
+    return list;
+  }
 
   function loadAdmin(){
     var to = todayStr(), from = addDays(to, -62);
@@ -642,20 +954,24 @@ table.t tr:last-child td{border-bottom:0}
       if(r && r.ok){
         ADM.roster = r.roster || [];
         ADM.logs = r.logs || [];
+        ADM.ledger = r.ledger || [];
         ADM.today = r.today;
         if(!ADM_DATE) ADM_DATE = r.today;
-        renderToday(); renderStats(); renderRoster();
+        renderToday(); renderStats(); renderRoster(); renderLedger();
       } else {
         toast('자료를 불러오지 못했어요.');
       }
     }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
   }
 
+  /* ---------- 오늘의 출석부 ---------- */
   function renderToday(){
     var date = ADM_DATE || todayStr();
     var dow = WD[dowOf(date)];
     var ws = weekStartOf(date);
-    var roster = ADM.roster.filter(function(s){ return s.status !== '퇴원'; });
+    var roster = rosterByDept().slice().sort(function(a,b){
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
     var rows = roster.map(function(s){
       var logs = logsOn(s.id, date);
       var main = logs.filter(function(l){ return l.type === '정규' || l.type === '보강'; })[0] || null;
@@ -678,15 +994,15 @@ table.t tr:last-child td{border-bottom:0}
       '<div class="b"><div class="k">결석</div><div class="v">' + absentN + '<small>명</small></div></div>';
 
     function rowHtml(r){
-      var cls = (r.absennt ? '' : '') + (r.main || r.special ? 'stu done' : (r.absent ? 'stu absent' : 'stu'));
       var badge = '';
       if(r.main) badge += '<span class="badge ' + (r.main.type === '정규' ? 'ok' : 'blue') + '">' + r.main.type + ' ' + r.main.time + '</span> ';
       if(r.special) badge += '<span class="badge violet">특강 ' + r.special.time + '</span> ';
       if(r.absent) badge += '<span class="badge bad">결석</span> ';
       if(!badge) badge = '<span class="badge gray">' + (r.scheduled ? '미등원' : '등원 요일 아님') + '</span>';
       var mainType = r.main ? r.main.type : '';
-      return '<div class="stu ' + (r.main || r.special ? 'done' : (r.absent ? 'absent' : '')) + '">' +
-        '<div class="hd"><div><span class="nm">' + esc(r.s.name) + '</span> ' +
+      var cls = 'stu' + ((r.main || r.special) ? ' done' : (r.absent ? ' absent' : ''));
+      return '<div class="' + cls + '">' +
+        '<div class="hd"><div>' + deptBadge(r.s.dept) + ' <span class="nm">' + esc(r.s.name) + '</span> ' +
         '<span class="meta">주' + r.s.weekly + ' · ' + esc(r.s.days || '-') + '</span></div>' +
         '<div style="text-align:right">' + badge + '<div class="meta" style="margin-top:4px">이번 주 ' + r.w.main + '/' + r.s.weekly + '회' + (r.w.special ? ' · 특강 ' + r.w.special : '') + '</div></div></div>' +
         '<div class="acts" data-sid="' + esc(r.s.id) + '">' +
@@ -699,7 +1015,7 @@ table.t tr:last-child td{border-bottom:0}
 
     var html = '';
     if(!rows.length){
-      html = '<div class="card"><div class="empty">아직 학생 명단이 없어요.<br>“학생 명단” 탭에서 추가하거나 QR로 학생이 직접 등록하게 해 주세요.</div></div>';
+      html = '<div class="card"><div class="empty">' + (ADM_DEPT ? '선택한 부서에 학생이 없어요.<br>부서 필터를 “전체”로 바꿔 보세요.' : '아직 학생 명단이 없어요.<br>“학생 명단” 탭에서 추가하거나 QR로 학생이 직접 등록하게 해 주세요.') + '</div></div>';
     } else {
       html += '<div class="card"><h2>' + esc(pretty(date)) + ' 등원 예정 <span class="sub">' + sched.length + '명</span></h2>' +
               (sched.length ? sched.map(rowHtml).join('') : '<div class="empty">오늘 등원 예정인 학생이 없어요.</div>') + '</div>';
@@ -713,21 +1029,15 @@ table.t tr:last-child td{border-bottom:0}
     Array.prototype.forEach.call($('todayList').querySelectorAll('.acts'), function(box){
       box.addEventListener('click', function(e){
         var b = e.target.closest('button'); if(!b) return;
-        var sid = box.getAttribute('data-sid');
-        var type = b.getAttribute('data-t');
-        doMark(sid, date, type, b);
+        doMark(box.getAttribute('data-sid'), date, b.getAttribute('data-t'), b);
       });
     });
   }
 
   function doMark(sid, date, type, btn){
-    // 이미 같은 상태면 해제
     var logs = logsOn(sid, date);
     var has = logs.some(function(l){ return l.type === type; });
     var on = !has;
-    if(type === '결석' && on){
-      // 결석으로 바꾸면 정규/보강 기록은 지워진다 (서버가 처리)
-    }
     btn.disabled = true;
     postJSON({action:'mark', key:ADM_KEY, sid:sid, date:date, type:type, on:on}).then(function(r){
       btn.disabled = false;
@@ -740,11 +1050,14 @@ table.t tr:last-child td{border-bottom:0}
     }).catch(function(){ btn.disabled = false; toast('연결이 잠시 불안정해요.'); });
   }
 
+  /* ---------- 주·월 집계 ---------- */
   function renderStats(){
     var base = ADM.today || todayStr();
     var ws = weekStartOf(base);
     var ms = monthStartOf(base);
-    var roster = ADM.roster.filter(function(s){ return s.status !== '퇴원'; });
+    var roster = rosterByDept().slice().sort(function(a,b){
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
 
     var totalMain = 0, totalSp = 0, goal = 0;
     var rows = roster.map(function(s){
@@ -764,7 +1077,7 @@ table.t tr:last-child td{border-bottom:0}
                '<th>이번 달<br>정규</th><th>보강</th><th>특강</th><th>결석</th></tr>';
     var body = rows.map(function(r){
       var okCls = r.w.main >= r.s.weekly ? 'style="color:var(--ok);font-weight:800"' : '';
-      return '<tr><td class="l">' + esc(r.s.name) + '<div class="meta" style="font-weight:600;color:var(--muted);font-size:11px">' + esc(r.s.days||'') + '</div></td>' +
+      return '<tr><td class="l">' + deptBadge(r.s.dept) + ' ' + esc(r.s.name) + '<div class="meta" style="font-weight:600;color:var(--muted);font-size:11px">' + esc(r.s.course || '') + (r.s.course && r.s.days ? ' · ' : '') + esc(r.s.days||'') + '</div></td>' +
         '<td>주' + r.s.weekly + '회</td>' +
         '<td ' + okCls + '>' + r.w.main + ' / ' + r.s.weekly + '</td>' +
         '<td>' + (r.w.special || '-') + '</td>' +
@@ -773,66 +1086,103 @@ table.t tr:last-child td{border-bottom:0}
     $('statTable').innerHTML = head + (body || '<tr><td colspan="8" class="empty">학생이 없습니다.</td></tr>');
   }
 
+  /* ---------- 학생 명단 ---------- */
+  function discountOptionsHtml(sel){
+    var opts = ['없음','형제10%','친구첫달10%'];
+    var out = '';
+    for(var i=0;i<opts.length;i++) out += '<option value="' + opts[i] + '"' + (opts[i] === sel ? ' selected' : '') + '>' + (opts[i] === '없음' ? '할인 없음' : opts[i]) + '</option>';
+    return out;
+  }
   function renderRoster(){
-    var list = ADM.roster.slice().sort(function(a,b){ return a.name.localeCompare(b.name, 'ko'); });
+    var list = ADM.roster.filter(function(s){ return !ADM_DEPT || s.dept === ADM_DEPT; });
+    list.sort(function(a,b){
+      var ao = a.status === '퇴원' ? 1 : 0, bo = b.status === '퇴원' ? 1 : 0;
+      if(ao !== bo) return ao - bo;
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
     if(!list.length){
-      $('rosterList').innerHTML = '<div class="card"><div class="empty">명단이 비어 있어요. 위에서 추가하거나, 학생이 QR로 직접 등록하면 자동으로 들어옵니다.</div></div>';
+      $('rosterList').innerHTML = '<div class="card"><div class="empty">' + (ADM_DEPT ? '선택한 부서에 학생이 없어요.' : '명단이 비어 있어요. 위에서 추가하거나, 학생이 QR로 직접 등록하면 자동으로 들어옵니다.') + '</div></div>';
       return;
     }
-    $('rosterList').innerHTML = '<div class="card">' + list.map(function(s){
+    $('rosterList').innerHTML = list.map(function(s){
       var off = s.status === '퇴원';
-      return '<div class="stu" data-rid="' + esc(s.id) + '" style="' + (off ? 'opacity:.55' : '') + '">' +
-        '<div class="hd"><div><span class="nm">' + esc(s.name) + '</span> ' +
-        '<span class="meta">' + (off ? '퇴원' : '주' + s.weekly + '회 · ' + esc(s.days||'-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + '</span></div>' +
+      var co = findCourse(s.dept, s.course);
+      var feeTxt = co ? feeShort(co) : '';
+      var courseLine = s.course
+        ? '과정 ' + esc(s.course) + (feeTxt ? ' · 수강료 ' + esc(feeTxt) : '') + ' · 할인 ' + esc(s.discount)
+        : '<span style="color:var(--bad)">과정 미지정 — [수정]에서 과정을 골라 주세요</span>';
+      var weeklyOpts = [1,2,3,4,5].map(function(n){ return '<option value="' + n + '"' + (n === s.weekly ? ' selected' : '') + '>주' + n + '회</option>'; }).join('');
+      var dayChips = ['월','화','수','목','금','토'].map(function(d){
+        return '<button class="chip sm' + (String(s.days||'').indexOf(d) >= 0 ? ' on' : '') + '" data-d="' + d + '">' + d + '</button>';
+      }).join('');
+      return '<div class="stu" data-rid="' + esc(s.id) + '" style="' + (off ? 'opacity:.6' : '') + '">' +
+        '<div class="hd"><div>' + deptBadge(s.dept) + ' <span class="nm">' + esc(s.name) + '</span> ' +
+        '<span class="meta">' + (off ? '퇴원' : '주' + s.weekly + '회 · ' + esc(s.days || '-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + '</span>' +
+        '<div class="meta" style="margin-top:3px">' + courseLine + '</div></div>' +
         '<div class="acts" style="margin:0">' +
           '<button data-edit="1">수정</button>' +
           '<button data-toggle="1">' + (off ? '복원' : '퇴원') + '</button>' +
         '</div></div>' +
         '<div class="editbox hidden" style="margin-top:10px">' +
-          '<div class="row" style="flex-wrap:wrap"><input type="text" class="e-name" value="' + esc(s.name) + '" style="flex:2;min-width:120px">' +
-          '<select class="e-weekly" style="flex:1;min-width:90px">' +
-            [2,3,4,5].map(function(n){ return '<option value="' + n + '"' + (n===s.weekly?' selected':'') + '>주' + n + '회</option>'; }).join('') +
-          '</select>' +
-          '<input type="text" class="e-phone" inputmode="numeric" maxlength="4" value="' + esc(s.phone4||'') + '" placeholder="전화 뒤4" style="flex:1;min-width:90px"></div>' +
-          '<div class="chips e-days" style="margin-top:8px">' +
-            ['월','화','수','목','금','토'].map(function(d){
-              return '<button class="chip sm' + (String(s.days||'').indexOf(d)>=0?' on':'') + '" data-d="' + d + '">' + d + '</button>';
-            }).join('') +
+          '<div class="row" style="flex-wrap:wrap;gap:8px">' +
+            '<input type="text" class="e-name" value="' + esc(s.name) + '" style="flex:2;min-width:120px" autocomplete="off">' +
+            '<select class="e-dept" style="flex:1;min-width:84px">' + deptOptionsHtml(s.dept) + '</select>' +
           '</div>' +
-          '<div class="row" style="margin-top:10px"><button class="chip sm" data-save="1">저장</button><button class="chip sm" data-cancel="1">닫기</button></div>' +
+          '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">' +
+            '<select class="e-course" style="flex:2;min-width:150px">' + courseOptionsHtml(s.dept, s.course) + '</select>' +
+            '<select class="e-weekly" style="flex:1;min-width:84px">' + weeklyOpts + '</select>' +
+          '</div>' +
+          '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">' +
+            '<input type="text" class="e-phone" inputmode="numeric" maxlength="4" value="' + esc(s.phone4||'') + '" placeholder="전화 뒤4" style="flex:1;min-width:90px">' +
+            '<select class="e-disc" style="flex:1;min-width:110px">' + discountOptionsHtml(s.discount) + '</select>' +
+          '</div>' +
+          '<div class="chips e-days" style="margin-top:8px">' + dayChips + '</div>' +
+          '<input type="text" class="e-memo" value="' + esc(s.memo||'') + '" placeholder="메모 (선택)" style="margin-top:8px" autocomplete="off">' +
+          '<div class="row" style="margin-top:10px;gap:8px"><button class="chip sm" data-save="1">저장</button><button class="chip sm" data-cancel="1">닫기</button></div>' +
         '</div>' +
       '</div>';
-    }).join('') + '</div>';
+    }).join('');
+  }
 
-    Array.prototype.forEach.call($('rosterList').querySelectorAll('[data-rid]'), function(box){
-      var sid = box.getAttribute('data-rid');
-      var edit = box.querySelector('.editbox');
-      box.querySelector('[data-edit]').addEventListener('click', function(){ edit.classList.toggle('hidden'); });
-      box.querySelector('[data-cancel]').addEventListener('click', function(){ edit.classList.add('hidden'); });
-      Array.prototype.forEach.call(edit.querySelectorAll('.e-days .chip'), function(b){
-        b.addEventListener('click', function(){ b.classList.toggle('on'); });
-      });
-      box.querySelector('[data-save]').addEventListener('click', function(){
-        var name = edit.querySelector('.e-name').value.trim();
-        var weekly = Number(edit.querySelector('.e-weekly').value);
-        var phone4 = edit.querySelector('.e-phone').value.replace(/\D/g,'').slice(-4);
-        var days = Array.prototype.map.call(edit.querySelectorAll('.e-days .chip.on'), function(b){ return b.getAttribute('data-d'); }).join('');
-        if(name.length < 2){ toast('이름을 입력해 주세요.'); return; }
-        postJSON({action:'roster_save', key:ADM_KEY, student:{id:sid, name:name, weekly:weekly, days:days, phone4:phone4}}).then(function(r){
-          if(r && r.ok){ toast('수정했어요.'); loadAdmin(); } else { toast((r && r.error) || '수정하지 못했어요.'); }
-        });
-      });
-      box.querySelector('[data-toggle]').addEventListener('click', function(){
-        var off = box.textContent.indexOf('퇴원') >= 0 && box.getAttribute('data-off') === '1';
-        var cur = ADM.roster.filter(function(s){ return s.id === sid; })[0];
-        var nextStatus = cur && cur.status === '퇴원' ? '재원' : '퇴원';
-        if(nextStatus === '퇴원' && !confirm('퇴원으로 바꿀까요? 기록은 그대로 남습니다.')) return;
-        postJSON({action:'roster_save', key:ADM_KEY, student:{id:sid, name:cur.name, weekly:cur.weekly, days:cur.days, phone4:cur.phone4, status:nextStatus, memo:cur.memo}}).then(function(r){
-          if(r && r.ok){ toast(nextStatus === '퇴원' ? '퇴원 처리했어요.' : '복원했어요.'); loadAdmin(); }
-          else { toast((r && r.error) || '변경하지 못했어요.'); }
-        });
-      });
-    });
+  function saveRosterEdit(box, sid){
+    var cur = ADM.roster.filter(function(s){ return s.id === sid; })[0];
+    var name = box.querySelector('.e-name').value.trim();
+    if(name.length < 2){ toast('이름을 입력해 주세요.'); return; }
+    var days = Array.prototype.map.call(box.querySelectorAll('.e-days .chip.on'), function(b){ return b.getAttribute('data-d'); }).join('');
+    var st = {
+      id: sid, name: name,
+      dept: box.querySelector('.e-dept').value,
+      course: box.querySelector('.e-course').value,
+      weekly: Number(box.querySelector('.e-weekly').value),
+      days: days,
+      phone4: box.querySelector('.e-phone').value.replace(/\D/g,'').slice(-4),
+      discount: box.querySelector('.e-disc').value,
+      memo: box.querySelector('.e-memo').value.trim(),
+      status: cur ? cur.status : '재원'
+    };
+    postJSON({action:'roster_save', key:ADM_KEY, student: st}).then(function(r){
+      if(r && r.ok){ toast('수정했어요.'); loadAdmin(); }
+      else { toast((r && r.error) || '수정하지 못했어요.'); }
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  function toggleRoster(sid){
+    var cur = ADM.roster.filter(function(s){ return s.id === sid; })[0];
+    if(!cur) return;
+    var nextStatus = cur.status === '퇴원' ? '재원' : '퇴원';
+    if(nextStatus === '퇴원' && !confirm(cur.name + ' 학생을 퇴원으로 바꿀까요? 기록은 그대로 남습니다.')) return;
+    postJSON({action:'roster_save', key:ADM_KEY, student:{
+      id: sid, name: cur.name, dept: cur.dept, course: cur.course, weekly: cur.weekly, days: cur.days,
+      phone4: cur.phone4, discount: cur.discount, memo: cur.memo, status: nextStatus
+    }}).then(function(r){
+      if(r && r.ok){ toast(nextStatus === '퇴원' ? '퇴원 처리했어요.' : '복원했어요.'); loadAdmin(); }
+      else { toast((r && r.error) || '변경하지 못했어요.'); }
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  function updateQuickFeeHint(){
+    var c = findCourse($('nDept').value, $('nCourse').value);
+    $('nFeeHint').innerHTML = c ? ('수강료: <b>' + esc(feeShort(c)) + '</b>') : '과정을 고르면 수강료가 자동으로 표시됩니다.';
   }
 
   function addStudent(){
@@ -842,7 +1192,11 @@ table.t tr:last-child td{border-bottom:0}
     var days = Array.prototype.map.call($('nDays').querySelectorAll('.chip.on'), function(b){ return b.getAttribute('data-v'); }).join('');
     if(name.length < 2){ toast('이름을 입력해 주세요.'); return; }
     if(!days){ toast('등원 요일을 골라 주세요.'); return; }
-    postJSON({action:'roster_save', key:ADM_KEY, student:{name:name, weekly:weekly, days:days, phone4:phone4}}).then(function(r){
+    var st = {
+      name: name, dept: $('nDept').value, course: $('nCourse').value, weekly: weekly,
+      days: days, phone4: phone4, discount: $('nDiscount').value, memo: ''
+    };
+    postJSON({action:'roster_save', key:ADM_KEY, student: st}).then(function(r){
       if(r && r.ok){
         toast(name + ' 학생을 추가했어요.');
         $('nName').value = ''; $('nPhone').value = '';
@@ -852,23 +1206,384 @@ table.t tr:last-child td{border-bottom:0}
     }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
   }
 
+  function doImport(){
+    postJSON({action:'import', key:ADM_KEY, dry:true}).then(function(r){
+      if(!r || !r.ok){ toast((r && r.error) || '불러오지 못했어요.'); return; }
+      if(!r.added){
+        toast(r.skipped ? ('모두 이미 명단에 있어요 · 이미 있음 ' + r.skipped + '명') : '불러올 원서가 없어요.');
+        return;
+      }
+      var names = (r.preview || []).map(function(x){ return x.name + '(' + x.dept + '·' + (x.course || '과정 미지정') + ')'; }).join(', ');
+      if(!confirm('전자 입학원서(접수대장)에서 초·중·고 전체 ' + r.added + '명을 명단에 추가할까요?\n\n' + names + '\n\n이미 명단에 있음: ' + r.skipped + '명')) return;
+      postJSON({action:'import', key:ADM_KEY}).then(function(r2){
+        if(r2 && r2.ok){ toast('추가 ' + r2.added + '명 · 이미 있음 ' + r2.skipped + '명'); loadAdmin(); }
+        else { toast((r2 && r2.error) || '불러오지 못했어요.'); }
+      }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  /* ---------- 교육비 장부 ---------- */
+  function ledgerCombined(r){
+    var due = r.due + r.spDue, paid = r.paid + r.spPaid;
+    if(due > 0 && paid >= due) return '완료';
+    if(paid > 0) return '부분납부';
+    return '미납';
+  }
+  function ledgerMonth(){
+    return ADM.ledger.filter(function(r){
+      if(r.ym !== LED.ym) return false;
+      if(LED.dept && r.dept !== LED.dept) return false;
+      return true;
+    });
+  }
+  function ledgerVisible(){
+    var list = ledgerMonth().filter(function(r){ return !LED.state || ledgerCombined(r) === LED.state; });
+    list.sort(function(a,b){ return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko'); });
+    return list;
+  }
+  function paySub(r, isSp){
+    var d = isSp ? r.spDate : r.paidDate;
+    var m = isSp ? r.spMethod : r.method;
+    var parts = [];
+    if(d) parts.push(d.slice(5));
+    if(m) parts.push(m);
+    return parts.join(' · ');
+  }
+
+  function ledTableHtml(rows){
+    var head = '<thead><tr><th style="text-align:left">학생</th><th>정가 · 할인</th><th>정규 청구</th><th>정규 납부</th><th>정규 상태</th><th>특강비</th><th>특강 납부</th><th>특강 상태</th><th>관리</th></tr></thead>';
+    var body = rows.map(function(r){
+      var discTxt = r.discount > 0 ? ('−' + won(r.discount) + (r.discountType !== '없음' ? ' (' + esc(r.discountType) + ')' : '')) : (r.discountType !== '없음' ? esc(r.discountType) : '없음');
+      var paidTxt = r.paid > 0 ? ('<span class="amt">' + won(r.paid) + '</span>' + (paySub(r,false) ? '<div class="meta">' + esc(paySub(r,false)) + '</div>' : '')) : '<span class="muted">0</span>';
+      var spCell;
+      if(r.spName || r.spDue > 0) spCell = '<div>' + esc(r.spName || '특강') + '</div><div class="meta">청구 ' + won(r.spDue) + '</div>';
+      else spCell = '<span class="muted">해당없음</span>';
+      var spPaidTxt = r.spPaid > 0 ? ('<span class="amt">' + won(r.spPaid) + '</span>' + (paySub(r,true) ? '<div class="meta">' + esc(paySub(r,true)) + '</div>' : '')) : (r.spDue > 0 ? '<span class="amt">0</span>' : '<span class="muted">—</span>');
+      var comb = ledgerCombined(r);
+      return '<tr>' +
+        '<td class="l">' + deptBadge(r.dept) + ' <b>' + esc(r.name) + '</b> ' + badgeOf(comb) + '<div class="meta">' + esc(r.course || '과정 미지정') + '</div></td>' +
+        '<td>' + won(r.price) + '<div class="meta">' + discTxt + '</div></td>' +
+        '<td><span class="amt">' + won(r.due) + '</span></td>' +
+        '<td>' + paidTxt + '</td>' +
+        '<td>' + badgeOf(r.status || '미납') + '</td>' +
+        '<td>' + spCell + '</td>' +
+        '<td>' + spPaidTxt + '</td>' +
+        '<td>' + badgeOf(r.spStatus || '해당없음') + '</td>' +
+        '<td><div class="lt-btns"><button type="button" class="chip sm" data-led-edit="' + esc(r.id) + '">수정</button><button type="button" class="chip sm" data-led-del="' + esc(r.id) + '">삭제</button></div></td>' +
+      '</tr>';
+    }).join('');
+    return head + '<tbody>' + (body || '<tr><td colspan="9" class="empty">조건에 맞는 장부 행이 없어요.</td></tr>') + '</tbody>';
+  }
+
+  function ledCardHtml(r){
+    var comb = ledgerCombined(r);
+    var discTxt = r.discount > 0 ? (' · 할인 −' + won(r.discount) + (r.discountType !== '없음' ? ' (' + esc(r.discountType) + ')' : '')) : (r.discountType !== '없음' ? ' · 할인 ' + esc(r.discountType) : '');
+    var regPay = r.paid > 0 ? ('납부 ' + won(r.paid) + (paySub(r,false) ? ' · ' + esc(paySub(r,false)) : '') + ' ' + badgeOf(r.status || '미납')) : ('납부 0 ' + badgeOf(r.status || '미납'));
+    var spTxt = (r.spName || r.spDue > 0)
+      ? (esc(r.spName || '특강') + ' · 청구 ' + won(r.spDue) + ' · ' + (r.spPaid > 0 ? ('납부 ' + won(r.spPaid) + (paySub(r,true) ? ' · ' + esc(paySub(r,true)) : '')) : '납부 0') + ' ' + badgeOf(r.spStatus || '해당없음'))
+      : (badgeOf('해당없음'));
+    return '<div class="lcard">' +
+      '<div class="lhd"><div><span class="who">' + deptBadge(r.dept) + ' ' + esc(r.name) + '</span> <span class="sub">' + esc(r.course || '과정 미지정') + '</span></div><div>' + badgeOf(comb) + '</div></div>' +
+      '<div class="lrow"><span class="k">정규</span><div class="val">정가 ' + won(r.price) + discTxt + ' → <b>청구 ' + won(r.due) + '</b></div></div>' +
+      '<div class="lrow"><span class="k"></span><div class="val">' + regPay + '</div></div>' +
+      '<div class="lrow"><span class="k">특강</span><div class="val">' + spTxt + '</div></div>' +
+      (r.memo ? '<div class="lrow"><span class="k">메모</span><div class="val">' + esc(r.memo) + '</div></div>' : '') +
+      '<div class="lacts"><button type="button" class="chip sm" data-led-edit="' + esc(r.id) + '">수정</button><button type="button" class="chip sm" data-led-del="' + esc(r.id) + '">삭제</button></div>' +
+    '</div>';
+  }
+
+  function renderLedger(){
+    $('ledYmText').textContent = LED.ym;
+    $('ledGenYm').textContent = '(' + LED.ym + ')';
+
+    var month = ledgerMonth();
+    var regDue=0, regPaid=0, regUn=0, spDue=0, spPaid=0, spUn=0;
+    month.forEach(function(r){
+      regDue += r.due; regPaid += r.paid; regUn += Math.max(0, r.due - r.paid);
+      spDue += r.spDue; spPaid += r.spPaid; spUn += Math.max(0, r.spDue - r.spPaid);
+    });
+    var rate = regDue ? Math.round(regPaid / regDue * 100) : 0;
+    var totalUn = regUn + spUn;
+
+    $('ledSum').innerHTML =
+      '<div class="b"><div class="k">이달 정규 청구</div><div class="v">' + won(regDue) + '<small>원</small></div></div>' +
+      '<div class="b"><div class="k">이달 정규 수납</div><div class="v" style="color:var(--ok)">' + won(regPaid) + '<small>원</small></div></div>' +
+      '<div class="b"><div class="k">이달 정규 미납</div><div class="v" style="color:' + (regUn ? 'var(--bad)' : 'var(--muted)') + '">' + won(regUn) + '<small>원</small></div></div>' +
+      '<div class="b"><div class="k">정규 수납률</div><div class="v">' + rate + '<small>%</small></div></div>' +
+      '<div class="b"><div class="k">이달 특강 청구</div><div class="v">' + won(spDue) + '<small>원</small></div></div>' +
+      '<div class="b"><div class="k">이달 특강 수납</div><div class="v" style="color:var(--ok)">' + won(spPaid) + '<small>원</small></div></div>' +
+      '<div class="b"><div class="k">이달 특강 미납</div><div class="v" style="color:' + (spUn ? 'var(--bad)' : 'var(--muted)') + '">' + won(spUn) + '<small>원</small></div></div>' +
+      '<div class="b' + (totalUn ? ' hot' : '') + '"><div class="k">총 미납 합계</div><div class="v" style="color:' + (totalUn ? 'var(--bad)' : 'var(--muted)') + '">' + won(totalUn) + '<small>원</small></div></div>';
+
+    var rows = ledgerVisible();
+    $('ledCount').textContent = LED.ym + ' · ' + rows.length + '명';
+
+    var emptyMsg = '';
+    if(!month.length){
+      emptyMsg = '<div class="card"><div class="empty">' + esc(LED.ym) + ' 장부가 아직 없어요.<br>위의 <b>“이번 달 장부 일괄 생성”</b>을 누르면 재원생 기준으로 장부 행이 만들어집니다.</div></div>';
+      $('ledTable').innerHTML = '';
+      $('ledCards').innerHTML = emptyMsg;
+      return;
+    }
+    $('ledTable').innerHTML = ledTableHtml(rows);
+    $('ledCards').innerHTML = rows.length ? rows.map(ledCardHtml).join('') : '<div class="card"><div class="empty">조건에 맞는 장부 행이 없어요.</div></div>';
+  }
+
+  function ledgerRowById(id){
+    for(var i=0;i<ADM.ledger.length;i++) if(ADM.ledger[i].id === id) return ADM.ledger[i];
+    return null;
+  }
+
+  function doLedgerGenerate(){
+    var spName = $('genSpName').value.trim();
+    var spDue = Math.round(Number($('genSpDue').value)) || 0;
+    if(spDue < 0) spDue = 0;
+    var msg = LED.ym + ' 장부를 현재 재원생(상태=재원) 기준으로 만들까요?\n· 이미 있는 학생·월은 덮어쓰지 않습니다.';
+    if(spName || spDue > 0) msg += '\n· 특강비(중·고등 공통, 할인 미적용): ' + (spName || '특강') + ' ' + won(spDue) + '원';
+    if(!confirm(msg)) return;
+    var btn = $('ledGenBtn'); btn.disabled = true;
+    $('ledGenMsg').className = 'help-inline'; $('ledGenMsg').textContent = '생성 중...';
+    postJSON({action:'ledger_generate', key:ADM_KEY, ym:LED.ym, spName:spName, spDue:spDue}).then(function(r){
+      btn.disabled = false;
+      if(r && r.ok){
+        var m = LED.ym + ' 생성 완료 · 새로 ' + r.added + '명 · 이미 있음 ' + r.existing + '명';
+        if(r.skipped && r.skipped.length) m += ' · 과정 미지정으로 건너뜀 ' + r.skipped.length + '명(' + r.skipped.join(', ') + ')';
+        $('ledGenMsg').className = 'help-inline' + (r.skipped && r.skipped.length ? ' bad' : '');
+        $('ledGenMsg').textContent = m;
+        toast('생성 ' + r.added + '명 · 이미 있음 ' + r.existing + '명');
+        loadAdmin();
+      } else {
+        $('ledGenMsg').textContent = (r && r.error) || '생성하지 못했어요.';
+        toast('생성하지 못했어요.');
+      }
+    }).catch(function(){ btn.disabled = false; $('ledGenMsg').textContent = '연결이 잠시 불안정해요.'; });
+  }
+
+  function doSpApply(){
+    var spName = $('genSpName').value.trim();
+    var spDue = Math.round(Number($('genSpDue').value)) || 0;
+    if(spDue < 0) spDue = 0;
+    if(!spName && spDue <= 0){ toast('특강명 또는 특강 청구액을 먼저 입력해 주세요.'); return; }
+    if(!confirm(LED.ym + ' 기존 장부의 중·고등 행 중 특강비가 비어 있는 행에\n' + (spName || '특강') + ' ' + won(spDue) + '원을 일괄 반영할까요?\n(할인 미적용 · 이미 특강비가 적힌 행은 그대로 둡니다)')) return;
+    postJSON({action:'ledger_special_apply', key:ADM_KEY, ym:LED.ym, spName:spName, spDue:spDue}).then(function(r){
+      if(r && r.ok){
+        $('ledGenMsg').className = 'help-inline';
+        $('ledGenMsg').textContent = LED.ym + ' 특강비 일괄 반영 · ' + r.changed + '개 행';
+        toast('특강비 ' + r.changed + '개 행 반영');
+        loadAdmin();
+      } else toast((r && r.error) || '반영하지 못했어요.');
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  function deleteLedger(id){
+    if(!confirm('이 장부 행을 삭제할까요? 되돌릴 수 없습니다.')) return;
+    postJSON({action:'ledger_remove', key:ADM_KEY, id:id}).then(function(r){
+      if(r && r.ok){ toast('삭제했어요.'); loadAdmin(); }
+      else toast((r && r.error) || '삭제하지 못했어요.');
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\r\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function exportLedgerCsv(){
+    var rows = ledgerVisible();
+    if(!rows.length){ toast('내보낼 장부 행이 없어요.'); return; }
+    var head = ['연월','이름','부서','과정','정가','할인유형','할인액','정규청구액','정규납부액','정규납부일','정규결제수단','정규상태','특강명','특강청구액','특강납부액','특강납부일','특강결제수단','특강상태','총청구액','총납부액','납부상태','메모'];
+    var lines = [head];
+    rows.forEach(function(r){
+      lines.push([r.ym, r.name, r.dept, r.course, r.price, r.discountType, r.discount, r.due, r.paid, r.paidDate, r.method, r.status,
+        r.spName, r.spDue, r.spPaid, r.spDate, r.spMethod, r.spStatus, r.due + r.spDue, r.paid + r.spPaid, ledgerCombined(r), r.memo]);
+    });
+    var csv = '\uFEFF' + lines.map(function(l){ return l.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '예일미술학원_교육비장부_' + LED.ym + (LED.dept ? '_' + LED.dept : '') + (LED.state ? '_' + LED.state : '') + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+    toast('CSV를 내려받았어요.');
+  }
+
+  /* ---------- 장부 모달 ---------- */
+  function rosterOptionsHtml(){
+    var out = '<option value="">— 학생 선택 —</option>';
+    var list = ADM.roster.slice().sort(function(a,b){
+      var ao = a.status === '퇴원' ? 1 : 0, bo = b.status === '퇴원' ? 1 : 0;
+      if(ao !== bo) return ao - bo;
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    list.forEach(function(s){
+      out += '<option value="' + esc(s.id) + '">' + esc(s.name + ' (' + s.dept + (s.status === '퇴원' ? '·퇴원' : '') + ')') + '</option>';
+    });
+    out += '<option value="__manual">— 명단 외 직접 입력 —</option>';
+    return out;
+  }
+
+  function regStatusCalc(due, paid){
+    if(due > 0 && paid >= due) return '완납';
+    if(paid > 0) return '부분';
+    return '미납';
+  }
+  function spStatusCalc(due, paid, dept){
+    if(dept === '초등') return '해당없음';
+    if(due <= 0 && paid <= 0) return '해당없음';
+    if(due > 0 && paid >= due) return '완납';
+    if(paid > 0) return '부분';
+    return '미납';
+  }
+
+  function updateLmDeptUI(clear){
+    var isElem = $('lmDept').value === '초등';
+    ['lmSpName','lmSpDue','lmSpPaid','lmSpDate','lmSpMethod'].forEach(function(id){ $(id).disabled = isElem; });
+    $('lmSpNote').style.display = isElem ? '' : 'none';
+    if(isElem && clear){
+      $('lmSpName').value = ''; $('lmSpDue').value = 0; $('lmSpPaid').value = 0; $('lmSpDate').value = ''; $('lmSpMethod').value = '';
+    }
+  }
+  function lmRecalcDue(){
+    var price = Math.max(0, Math.round(Number($('lmPrice').value)) || 0);
+    var disc = Math.max(0, Math.round(Number($('lmDisc').value)) || 0);
+    if(disc > price) disc = price;
+    $('lmDisc').value = disc;
+    var due = Math.max(0, price - disc);
+    $('lmDue').value = due;
+    var paid = Math.max(0, Math.round(Number($('lmPaid').value)) || 0);
+    $('lmStatus').innerHTML = badgeOf(regStatusCalc(due, paid));
+    var dept = $('lmDept').value;
+    var spDue = Math.max(0, Math.round(Number($('lmSpDue').value)) || 0);
+    var spPaid = Math.max(0, Math.round(Number($('lmSpPaid').value)) || 0);
+    $('lmSpStatus').innerHTML = badgeOf(spStatusCalc(spDue, spPaid, dept));
+  }
+  function lmApplyDiscountFromType(){
+    var price = Math.max(0, Math.round(Number($('lmPrice').value)) || 0);
+    var t = $('lmDiscType').value;
+    if(t === '형제10%' || t === '친구첫달10%') $('lmDisc').value = Math.round(price * 0.10);
+    else if(t === '없음') $('lmDisc').value = 0;
+    lmRecalcDue();
+  }
+
+  function openLedgerModal(row){
+    LM.open = true; LM.mode = row ? 'edit' : 'new'; LM.id = row ? row.id : ''; LM.sid = row ? (row.sid || '') : ''; LM.ym = LED.ym;
+    $('lmTitle').textContent = row ? '교육비 행 수정' : '교육비 행 추가';
+    $('lmPickRow').classList.toggle('hidden', !!row);
+    $('lmYm').value = LED.ym;
+    $('lmStudent').innerHTML = rosterOptionsHtml();
+    if(row){
+      $('lmName').value = row.name;
+      $('lmDept').value = row.dept;
+      $('lmCourse').innerHTML = courseOptionsHtml(row.dept, row.course);
+      $('lmCourse').value = row.course || '';
+      $('lmPrice').value = row.price;
+      $('lmDiscType').value = row.discountType || '없음';
+      $('lmDisc').value = row.discount;
+      $('lmPaid').value = row.paid;
+      $('lmPaidDate').value = row.paidDate || '';
+      $('lmMethod').value = row.method || '';
+      $('lmSpName').value = row.spName || '';
+      $('lmSpDue').value = row.spDue;
+      $('lmSpPaid').value = row.spPaid;
+      $('lmSpDate').value = row.spDate || '';
+      $('lmSpMethod').value = row.spMethod || '';
+      $('lmMemo').value = row.memo || '';
+      $('lmDelete').style.display = '';
+    } else {
+      $('lmStudent').value = '';
+      $('lmName').value = '';
+      $('lmDept').value = '고등';
+      $('lmCourse').innerHTML = courseOptionsHtml('고등', '');
+      $('lmCourse').value = '';
+      $('lmPrice').value = 0;
+      $('lmDiscType').value = '없음';
+      $('lmDisc').value = 0;
+      $('lmPaid').value = 0;
+      $('lmPaidDate').value = '';
+      $('lmMethod').value = '';
+      $('lmSpName').value = '';
+      $('lmSpDue').value = 0;
+      $('lmSpPaid').value = 0;
+      $('lmSpDate').value = '';
+      $('lmSpMethod').value = '';
+      $('lmMemo').value = '';
+      $('lmDelete').style.display = 'none';
+    }
+    updateLmDeptUI(true);
+    lmRecalcDue();
+    $('ledModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLedgerModal(){
+    LM.open = false;
+    $('ledModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function saveLedgerModal(){
+    var name = $('lmName').value.trim();
+    if(name.length < 1){ toast('학생 이름을 입력해 주세요.'); return; }
+    var row = {
+      id: LM.id || undefined,
+      ym: LM.ym,
+      sid: LM.sid || '',
+      name: name,
+      dept: $('lmDept').value,
+      course: $('lmCourse').value,
+      price: numVal('lmPrice'),
+      discountType: $('lmDiscType').value,
+      discount: numVal('lmDisc'),
+      paid: numVal('lmPaid'),
+      paidDate: $('lmPaidDate').value || '',
+      method: $('lmMethod').value,
+      spName: $('lmSpName').value.trim(),
+      spDue: numVal('lmSpDue'),
+      spPaid: numVal('lmSpPaid'),
+      spDate: $('lmSpDate').value || '',
+      spMethod: $('lmSpMethod').value,
+      memo: $('lmMemo').value.trim()
+    };
+    var btn = $('lmSave'); if(btn.disabled) return; btn.disabled = true;
+    postJSON({action:'ledger_save', key:ADM_KEY, row: row}).then(function(r){
+      btn.disabled = false;
+      if(r && r.ok){
+        var wasEdit = LM.mode === 'edit';
+        closeLedgerModal();
+        toast(wasEdit ? '저장했어요.' : '행을 추가했어요.');
+        loadAdmin();
+      } else toast((r && r.error) || '저장하지 못했어요.');
+    }).catch(function(){ btn.disabled = false; toast('연결이 잠시 불안정해요.'); });
+  }
+
+  /* ---------- 시작 (원장) ---------- */
+  function bindSegOn(rootId, attr, cb){
+    var root = $(rootId);
+    root.addEventListener('click', function(e){
+      var b = e.target.closest('button[' + attr + ']'); if(!b) return;
+      Array.prototype.forEach.call(root.querySelectorAll('button[' + attr + ']'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      cb(b.getAttribute(attr));
+    });
+  }
+
   function initAdmin(){
-    $('hdrTitle').textContent = '고등부 출결관리';
+    document.title = '통합 출석부 · 교육비 장부 — 청라예일미술학원';
+    $('hdrTitle').textContent = '초·중·고 통합 출결관리';
     $('stuView').classList.add('hidden');
     $('admView').classList.remove('hidden');
     $('hdr').classList.add('wide');
 
-    var TOKEN = pinToken(PIN);
+    LED.ym = defaultLedgerYm();
+
+    var TOKEN_PIN = pinToken(PIN);
     function savedToken(){
       var v = '';
       try{ v = localStorage.getItem(LS_PIN) || ''; }catch(e){}
       if(v) return v;
-      // 예전 방식(탭 닫으면 풀리던 sessionStorage)으로 기억된 경우 이전
       try{
         var old = sessionStorage.getItem(SS_PIN) || '';
-        if(old === PIN) v = TOKEN;
+        if(old === PIN) v = TOKEN_PIN;
       }catch(e){}
-      if(v === TOKEN){ try{ localStorage.setItem(LS_PIN, TOKEN); }catch(e){} }
+      if(v === TOKEN_PIN){ try{ localStorage.setItem(LS_PIN, TOKEN_PIN); }catch(e){} }
       return v;
     }
     function enter(){
@@ -886,11 +1601,11 @@ table.t tr:last-child td{border-bottom:0}
       $('pin').focus();
       toast('이 기기에서 잠갔어요.');
     }
-    if(savedToken() === TOKEN){ enter(); } else { $('pin').focus(); }
+    if(savedToken() === TOKEN_PIN){ enter(); } else { $('pin').focus(); }
 
     $('pinOk').addEventListener('click', function(){
       if($('pin').value === PIN){
-        try{ localStorage.setItem(LS_PIN, TOKEN); }catch(e){}
+        try{ localStorage.setItem(LS_PIN, TOKEN_PIN); }catch(e){}
         try{ sessionStorage.removeItem(SS_PIN); }catch(e){}
         $('pinErr').classList.add('hidden');
         enter();
@@ -906,18 +1621,29 @@ table.t tr:last-child td{border-bottom:0}
     });
     $('pin').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('pinOk').click(); });
 
+    /* 탭 */
     Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
       b.addEventListener('click', function(){
         Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('on'); });
         b.classList.add('on');
-        ['today','stats','roster'].forEach(function(t){ $('tab-'+t).classList.add('hidden'); });
-        $('tab-' + b.getAttribute('data-tab')).classList.remove('hidden');
+        ACTIVE_TAB = b.getAttribute('data-tab');
+        ['today','stats','roster','ledger'].forEach(function(t){ $('tab-' + t).classList.add('hidden'); });
+        $('tab-' + ACTIVE_TAB).classList.remove('hidden');
+        $('attDeptFilter').classList.toggle('hidden', ACTIVE_TAB === 'ledger');
+        if(ACTIVE_TAB === 'ledger') renderLedger();
       });
     });
 
-    Array.prototype.forEach.call(document.querySelectorAll('.seg [data-date]'), function(b){
+    /* 출석부 공통 부서 필터 */
+    bindSegOn('attDeptFilter', 'data-dept', function(v){
+      ADM_DEPT = v || '';
+      renderToday(); renderStats(); renderRoster();
+    });
+
+    /* 오늘 날짜 */
+    Array.prototype.forEach.call(document.querySelectorAll('#tab-today [data-date]'), function(b){
       b.addEventListener('click', function(){
-        Array.prototype.forEach.call(document.querySelectorAll('.seg [data-date]'), function(x){ x.classList.remove('on'); });
+        Array.prototype.forEach.call(document.querySelectorAll('#tab-today [data-date]'), function(x){ x.classList.remove('on'); });
         b.classList.add('on');
         ADM_DATE = b.getAttribute('data-date') === 'prev' ? addDays(todayStr(), -1) : todayStr();
         $('pickDate').value = ADM_DATE;
@@ -927,24 +1653,133 @@ table.t tr:last-child td{border-bottom:0}
     $('pickDate').value = todayStr();
     $('pickDate').addEventListener('change', function(){
       ADM_DATE = $('pickDate').value || todayStr();
-      Array.prototype.forEach.call(document.querySelectorAll('.seg [data-date]'), function(x){ x.classList.remove('on'); });
+      Array.prototype.forEach.call(document.querySelectorAll('#tab-today [data-date]'), function(x){ x.classList.remove('on'); });
       renderToday();
     });
     $('reload').addEventListener('click', function(){ loadAdmin().then(function(){ toast('새로고침 완료'); }); });
-    $('nAdd').addEventListener('click', addStudent);
+
+    /* 명단 추가 */
+    $('nDept').addEventListener('change', function(){
+      $('nCourse').innerHTML = courseOptionsHtml($('nDept').value, '');
+      updateQuickFeeHint();
+    });
+    $('nCourse').addEventListener('change', function(){
+      var c = findCourse($('nDept').value, $('nCourse').value);
+      if(c) $('nWeekly').value = String(c.freqN);
+      updateQuickFeeHint();
+    });
+    $('nCourse').innerHTML = courseOptionsHtml('고등', '');
+    updateQuickFeeHint();
     Array.prototype.forEach.call($('nDays').querySelectorAll('.chip'), function(b){
       b.addEventListener('click', function(){ b.classList.toggle('on'); });
     });
-    $('doImport').addEventListener('click', function(){
-      if(!confirm('전자 입학원서(접수대장)의 고등부·입시반 학생을 명단에 추가할까요?')) return;
-      postJSON({action:'import', key:ADM_KEY}).then(function(r){
-        if(r && r.ok){ toast('추가 ' + r.added + '명 · 이미 있음 ' + r.skipped + '명'); loadAdmin(); }
-        else { toast((r && r.error) || '불러오지 못했어요.'); }
-      });
+    $('nAdd').addEventListener('click', addStudent);
+    $('doImport').addEventListener('click', doImport);
+
+    $('rosterList').addEventListener('click', function(e){
+      var box = e.target.closest('[data-rid]'); if(!box) return;
+      var sid = box.getAttribute('data-rid');
+      var edit = box.querySelector('.editbox');
+      if(e.target.closest('[data-edit]')){ edit.classList.toggle('hidden'); return; }
+      if(e.target.closest('[data-cancel]')){ edit.classList.add('hidden'); return; }
+      var chip = e.target.closest('.e-days .chip');
+      if(chip){ chip.classList.toggle('on'); return; }
+      if(e.target.closest('[data-save]')){ saveRosterEdit(box, sid); return; }
+      if(e.target.closest('[data-toggle]')){ toggleRoster(sid); return; }
+    });
+    $('rosterList').addEventListener('change', function(e){
+      if(e.target.classList.contains('e-dept')){
+        var box = e.target.closest('[data-rid]');
+        var cs = box.querySelector('.e-course');
+        cs.innerHTML = courseOptionsHtml(e.target.value, '');
+        cs.value = '';
+      }
     });
 
-    // 1분마다 자동 새로고침 (화면이 보일 때만)
-    setInterval(function(){ if(!document.hidden && !$('aMain').classList.contains('hidden') && $('aPin').classList.contains('hidden')) loadAdmin(); }, 60000);
+    /* 교육비 장부 */
+    $('ledPrev').addEventListener('click', function(){ LED.ym = shiftYm(LED.ym, -1); renderLedger(); });
+    $('ledNext').addEventListener('click', function(){ LED.ym = shiftYm(LED.ym, 1); renderLedger(); });
+    bindSegOn('ledDeptSeg', 'data-dept', function(v){ LED.dept = v || ''; renderLedger(); });
+    bindSegOn('ledStateSeg', 'data-state', function(v){ LED.state = v || ''; renderLedger(); });
+    $('ledGenBtn').addEventListener('click', doLedgerGenerate);
+    $('ledSpApplyBtn').addEventListener('click', doSpApply);
+    $('ledAddRow').addEventListener('click', function(){ openLedgerModal(null); });
+    $('ledCsv').addEventListener('click', exportLedgerCsv);
+    $('tab-ledger').addEventListener('click', function(e){
+      var eb = e.target.closest('[data-led-edit]');
+      if(eb){
+        var row = ledgerRowById(eb.getAttribute('data-led-edit'));
+        if(row) openLedgerModal(row);
+        return;
+      }
+      var db = e.target.closest('[data-led-del]');
+      if(db){ deleteLedger(db.getAttribute('data-led-del')); return; }
+    });
+
+    /* 모달 */
+    $('lmClose').addEventListener('click', closeLedgerModal);
+    $('lmCancel').addEventListener('click', closeLedgerModal);
+    $('lmSave').addEventListener('click', saveLedgerModal);
+    $('lmDelete').addEventListener('click', function(){
+      if(!LM.id) return;
+      if(!confirm('이 장부 행을 삭제할까요? 되돌릴 수 없습니다.')) return;
+      postJSON({action:'ledger_remove', key:ADM_KEY, id:LM.id}).then(function(r){
+        if(r && r.ok){ closeLedgerModal(); toast('삭제했어요.'); loadAdmin(); }
+        else toast((r && r.error) || '삭제하지 못했어요.');
+      }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+    });
+    $('ledModal').addEventListener('click', function(e){ if(e.target === $('ledModal')) closeLedgerModal(); });
+    document.addEventListener('keydown', function(e){ if(LM.open && e.key === 'Escape') closeLedgerModal(); });
+
+    $('lmStudent').addEventListener('change', function(){
+      var v = $('lmStudent').value;
+      if(v === '__manual'){ LM.sid = ''; $('lmName').value = ''; $('lmName').focus(); return; }
+      if(!v){ LM.sid = ''; return; }
+      var s = null;
+      for(var i=0;i<ADM.roster.length;i++) if(ADM.roster[i].id === v) s = ADM.roster[i];
+      if(!s) return;
+      LM.sid = s.id;
+      $('lmName').value = s.name;
+      $('lmDept').value = s.dept;
+      $('lmCourse').innerHTML = courseOptionsHtml(s.dept, s.course);
+      $('lmCourse').value = s.course || '';
+      $('lmDiscType').value = (s.discount === '형제10%' || s.discount === '친구첫달10%') ? s.discount : '없음';
+      var co = findCourse(s.dept, s.course);
+      $('lmPrice').value = co ? feeFor(co, LED.ym) : 0;
+      updateLmDeptUI(true);
+      lmApplyDiscountFromType();
+    });
+    $('lmDept').addEventListener('change', function(){
+      $('lmCourse').innerHTML = courseOptionsHtml($('lmDept').value, '');
+      $('lmCourse').value = '';
+      updateLmDeptUI(true);
+      lmRecalcDue();
+    });
+    $('lmCourse').addEventListener('change', function(){
+      var co = findCourse($('lmDept').value, $('lmCourse').value);
+      if(co){ $('lmPrice').value = feeFor(co, LED.ym); lmApplyDiscountFromType(); }
+    });
+    $('lmPrice').addEventListener('input', function(){
+      var t = $('lmDiscType').value;
+      if(t === '형제10%' || t === '친구첫달10%'){
+        var price = Math.max(0, Math.round(Number($('lmPrice').value)) || 0);
+        $('lmDisc').value = Math.round(price * 0.10);
+      }
+      lmRecalcDue();
+    });
+    $('lmDiscType').addEventListener('change', lmApplyDiscountFromType);
+    $('lmDisc').addEventListener('input', lmRecalcDue);
+    $('lmPaid').addEventListener('input', lmRecalcDue);
+    $('lmSpDue').addEventListener('input', lmRecalcDue);
+    $('lmSpPaid').addEventListener('input', lmRecalcDue);
+
+    /* 1분마다 자동 새로고침 (화면이 보일 때만 · 모달 편집 중엔 쉼) */
+    setInterval(function(){
+      if(document.hidden) return;
+      if($('aMain').classList.contains('hidden') || !$('aPin').classList.contains('hidden')) return;
+      if(LM.open) return;
+      loadAdmin();
+    }, 60000);
   }
 
   /* ---------- 시작 ---------- */
