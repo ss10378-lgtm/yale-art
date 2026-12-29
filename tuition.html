@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>2027 교육비 납입 장부 · 청라예일미술학원</title>
+<meta name="theme-color" content="#0d1b33">
+<link rel="icon" href="assets/logo-mark.png">
+<style>
+:root{
+  --navy:#0d1b33; --navy2:#17305a; --gold:#c9a24a; --gold-soft:#e8d4a5;
+  --ivory:#f7f3ea; --cream:#fbf8f1; --line:#e3ddd0; --line2:#efe9dc;
+  --ink:#16233b; --muted:#6f7887; --muted2:#8b93a0;
+  --ok:#1e8f5b; --ok-bg:#e8f6ee; --ok-line:#b9e2cc;
+  --warn:#b26a00; --warn-bg:#fff2dc; --warn-line:#f0d49a;
+  --bad:#c0392b; --bad-bg:#fbeceb; --bad-line:#f0c4bf;
+  --blue:#2a63c4; --blue-bg:#eaf0fb; --violet:#6b46c1; --violet-bg:#f1ecfb;
+  --shadow:0 2px 10px rgba(20,30,50,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  background:var(--ivory); color:var(--ink); line-height:1.5; -webkit-text-size-adjust:100%;
+  font-size:16px;
+}
+button,input,select,textarea{font-family:inherit}
+.hidden{display:none !important}
+.wrap{max-width:1220px;margin:0 auto;padding:0 18px 56px}
+.sub{color:var(--muted);font-size:13px}
+
+/* ---------- header ---------- */
+header.top{background:var(--navy);color:#fff;padding:14px 0;box-shadow:0 2px 10px rgba(13,27,51,.18)}
+header.top .inner{max-width:1220px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top img.mk{height:40px;width:auto;object-fit:contain;display:block;flex:0 0 auto;border-radius:6px}
+header.top .brand{min-width:0;flex:1 1 220px}
+header.top .t1{font-size:12px;letter-spacing:.1em;color:var(--gold-soft);font-weight:800}
+header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01em;white-space:nowrap}
+.hdr-btns{display:flex;gap:8px;align-items:center}
+.hbtn{
+  border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.hbtn.gold{background:var(--gold);border-color:var(--gold);color:#231a06}
+.hbtn:active{transform:translateY(1px)}
+
+/* ---------- cards / month bar ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.monthbar{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:16px 0 12px;flex-wrap:wrap}
+.month-pick{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.mbtn{
+  width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
+  color:var(--navy);font-size:19px;font-weight:900;cursor:pointer;line-height:1;
+}
+.mbtn:active{transform:translateY(1px)}
+.month-select{
+  border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;font-size:18px;font-weight:900;
+  color:var(--navy);background:#fff;min-height:46px;min-width:158px;cursor:pointer;
+}
+.month-note{font-size:13px;color:var(--muted);font-weight:700}
+.month-spacer{flex:1 1 auto}
+.syncbox{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700;margin-left:auto}
+.refresh-btn{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+
+/* ---------- summary ---------- */
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sumcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.sumcard .k{font-size:13px;color:var(--muted);font-weight:800}
+.sumcard .v{font-size:26px;font-weight:900;margin-top:2px;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
+.sumcard .v small{font-size:14px;font-weight:800;color:var(--muted);margin-left:2px}
+.sumcard .v.ok{color:var(--ok)} .sumcard .v.bad{color:var(--bad)} .sumcard .v.navy{color:var(--navy)}
+.sumcard .s{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.sumcard.hot{border-color:var(--bad-line);background:#fffbfa}
+.pbar{height:7px;background:#eef0f3;border-radius:999px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+
+/* ---------- filters ---------- */
+.tools{padding:14px;margin-bottom:12px}
+.searchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.searchbox{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;min-height:50px}
+.searchbox:focus-within{border-color:var(--gold)}
+.searchbox span{font-size:18px;line-height:1}
+.searchbox input{flex:1;border:0;outline:none;font-size:17px;padding:12px 0;background:transparent;min-width:0;color:var(--ink)}
+.qclear{border:0;background:#eef0f3;color:#5b6472;width:30px;height:30px;border-radius:50%;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+.filter-lines{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tabs-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;-ms-overflow-style:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:1.5px solid var(--line);background:#fff;color:#4d5768;border-radius:999px;padding:9px 14px;
+  font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:42px;
+}
+.tab .cnt{font-size:12px;font-weight:800;opacity:.72;margin-left:3px}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.on[data-status="미납"]{background:var(--bad);border-color:var(--bad)}
+.tab.on[data-status="부분납"]{background:var(--warn);border-color:var(--warn)}
+.tab.on[data-status="완납"]{background:var(--ok);border-color:var(--ok)}
+.tab.on[data-status="영수증미발행"]{background:#b45309;border-color:#b45309;color:#fff}
+.receipt-note{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:7px;line-height:1.5}
+.receipt-note b{color:var(--navy)}
+.chkline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap;cursor:pointer}
+.chkline input{width:17px;height:17px;accent-color:var(--navy)}
+
+/* ---------- list ---------- */
+.list-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 8px;font-size:13.5px;color:var(--muted);font-weight:700;min-height:22px}
+.list-info b{color:var(--ink)}
+.mini-action{border:1.5px solid var(--gold);background:#fffaf0;color:#6b4b0c;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.list-head{display:none}
+#list{display:flex;flex-direction:column;gap:10px}
+.row{
+  display:grid;grid-template-columns:minmax(220px,1.08fr) minmax(250px,1.05fr) minmax(180px,.92fr) 206px;
+  gap:14px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.row.st-미납{border-left:5px solid var(--bad)}
+.row.st-부분납{border-left:5px solid var(--gold)}
+.row.st-완납{border-left:5px solid var(--ok)}
+.c-main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.c-topline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ban{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;padding:4px 9px;font-size:13px;font-weight:900;white-space:nowrap;line-height:1.2}
+.ban.b-초등{background:var(--ok-bg);color:var(--ok)}
+.ban.b-중등{background:var(--blue-bg);color:var(--blue)}
+.ban.b-입시{background:var(--navy);color:var(--gold-soft)}
+.ban.b-특강{background:var(--violet-bg);color:var(--violet)}
+.nm{font-size:22px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
+.nm:hover{text-decoration:underline}
+.stbadge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:900;white-space:nowrap}
+.stbadge.미납{background:var(--bad-bg);color:var(--bad)}
+.stbadge.부분납{background:var(--warn-bg);color:var(--warn)}
+.stbadge.완납{background:var(--ok-bg);color:var(--ok)}
+.stbadge.없음{background:#eef0f3;color:#5b6472}
+.c-dueline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:#4d5768;font-weight:700}
+.dueday{white-space:nowrap}
+.dday{display:inline-block;border-radius:7px;padding:3px 7px;font-size:12.5px;font-weight:900;white-space:nowrap;line-height:1.3}
+.dday.today{background:var(--bad);color:#fff}
+.dday.dn{background:var(--blue-bg);color:var(--blue)}
+.dday.over{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.tag-dep{display:inline-block;background:#fffaf0;border:1px solid var(--gold);color:#6b4b0c;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.tag-receipt{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;line-height:1.35}
+.tag-receipt.pending{background:#fff4e5;border:1px solid #efb765;color:#a85b00}
+.tag-receipt.done{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok)}
+.tag-inactive{display:inline-block;background:#eef0f3;color:#5b6472;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800}
+.c-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;min-width:0}
+.m{min-width:0}
+.m .k{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+.m .v{font-size:20px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;line-height:1.3}
+.m .v.paid{color:var(--ok)}
+.m .v.bal{color:var(--bad)}
+.row.st-완납 .m .v.bal{color:var(--ok)}
+.m .sub2{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+.m .sub2.over{color:var(--blue)}
+.money-break{font-size:11px;color:var(--muted2);font-weight:700;line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+.memo-cell{
+  width:100%;min-width:0;border:1.5px dashed #d8d2c4;background:var(--cream);border-radius:13px;padding:10px 11px;
+  text-align:left;cursor:pointer;color:var(--ink);font-size:14px;font-weight:700;line-height:1.45;
+  display:flex;gap:8px;align-items:flex-start;min-height:54px;transition:border-color .1s,background .1s;
+}
+.memo-cell:hover{border-color:var(--gold);background:#fffdf8}
+.memo-cell.empty{color:var(--muted2);font-weight:700;align-items:center}
+.memo-cell .memo-icon{flex:0 0 auto;font-size:15px;color:var(--gold);line-height:1.35}
+.memo-cell .memo-text{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.memo-cell .memo-edit-hint{display:block;font-size:10.5px;color:var(--muted2);font-weight:700;margin-top:2px}
+.c-acts{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.btn{
+  border:0;border-radius:12px;padding:11px 10px;font-size:14.5px;font-weight:900;cursor:pointer;
+  min-height:44px;line-height:1.2;font-family:inherit;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.pay{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(13,27,51,.18)}
+.btn.pay.done{background:var(--ok);box-shadow:none}
+.btn.sp{background:#fffaf0;border:1.5px solid var(--gold);color:#6b4b0c}
+.btn.primary{background:linear-gradient(180deg,#d4ae59,#b98f36);color:#231a06;box-shadow:0 4px 12px rgba(185,143,54,.22)}
+.btn.green{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:#fff;border:1.5px solid var(--bad-line);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{font-size:17px;padding:15px 14px;min-height:54px;border-radius:15px}
+.btn.jumbo{font-size:19px;padding:18px 14px;min-height:64px;border-radius:16px;white-space:normal}
+.mini-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1px}
+.linkbtn{border:0;background:transparent;padding:5px 2px;color:var(--blue);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.linkbtn:hover{text-decoration:underline}
+.list-empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--muted);font-weight:700}
+.list-empty h3{margin:0 0 6px;color:var(--ink);font-size:19px}
+.list-empty .btn{margin:14px auto 0;display:inline-block}
+
+/* ---------- admin ---------- */
+.admin{margin-top:20px;padding:0 16px}
+.admin details{font-size:14px}
+.admin summary{cursor:pointer;font-weight:900;color:var(--navy);padding:15px 0;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.admin summary::-webkit-details-marker{display:none}
+.admin summary::after{content:'▾';margin-left:auto;color:var(--muted);font-size:13px}
+.admin details[open] summary::after{content:'▴'}
+.admin-grid{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px}
+.admin-note{font-size:12.5px;color:var(--muted);line-height:1.65;padding:0 0 15px;border-top:1px solid var(--line2);padding-top:10px}
+.footnote{color:var(--muted);font-size:12px;text-align:center;margin-top:20px;line-height:1.7}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0d1b33 0%,#14294a 65%,#1c355d 100%);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{width:min(94vw,400px);background:#fff;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gate-card img{height:56px;width:auto;object-fit:contain;margin:0 auto 10px;display:block}
+.gate-card h1{font-size:21px;margin:0 0 4px;color:var(--navy);letter-spacing:-.02em}
+.gate-card .g-sub{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:18px}
+.gate-pin{width:100%;border:1.5px solid var(--line);border-radius:15px;padding:14px 12px;font-size:26px;font-weight:900;text-align:center;letter-spacing:.35em;color:var(--navy);background:#fff;outline:none;min-height:58px}
+.gate-pin:focus{border-color:var(--gold)}
+.gate-btn{width:100%;margin-top:12px;border:0;border-radius:15px;padding:15px;font-size:18px;font-weight:900;background:var(--navy);color:#fff;cursor:pointer;min-height:54px}
+.gate-err{color:var(--bad);font-size:13.5px;font-weight:800;margin-top:10px;min-height:20px}
+.shake{animation:shk .28s}
+@keyframes shk{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+
+/* ---------- modal ---------- */
+.modal-back{position:fixed;inset:0;z-index:9000;background:rgba(13,27,51,.58);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal{width:min(96vw,600px);max-height:92vh;overflow-y:auto;background:#fff;border-radius:22px;padding:20px 20px 18px;box-shadow:0 24px 70px rgba(0,0,0,.32);margin:auto}
+.modal.narrow{width:min(95vw,480px)}
+.modal.wide{width:min(96vw,760px)}
+.modal.parentcard{width:min(96vw,580px);background:var(--cream);border:2px solid var(--gold)}
+.modal-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.modal-head .mt{flex:1;min-width:0}
+.modal-head h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
+.modal-head .ms{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.xbtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:#4d5768;font-size:18px;font-weight:800;cursor:pointer;line-height:1}
+.xbtn:active{transform:translateY(1px)}
+.modal label.f{display:block;font-size:13px;font-weight:800;color:#4d5768;margin:12px 0 5px}
+.modal input[type=text],.modal input[type=number],.modal input[type=date],.modal select,.modal textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:#fff;color:var(--ink);outline:none;min-height:48px;
+}
+.modal textarea{min-height:92px;resize:vertical;line-height:1.5}
+.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--gold)}
+.modal .row2{display:flex;gap:10px;flex-wrap:wrap}
+.modal .row2 > *{flex:1 1 140px;min-width:0}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.modal-actions > *{flex:1 1 120px}
+.modal-foot-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.pay-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:12px}
+.pay-sum .k{font-size:12px;color:var(--muted);font-weight:800}
+.pay-sum .v{font-size:18px;font-weight:900;white-space:nowrap;letter-spacing:-.02em}
+.pay-sum .v.bad{color:var(--bad)} .pay-sum .v.ok{color:var(--ok)}
+.existing-line{font-size:12.5px;color:var(--muted);font-weight:700;margin:-4px 0 10px;line-height:1.5}
+.big-full{width:100%;margin-bottom:4px}
+.subhead{font-size:13px;font-weight:900;color:var(--navy);margin:14px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
+.methods{display:flex;gap:7px;flex-wrap:wrap}
+.mchip{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 15px;font-size:15px;font-weight:800;color:#4d5768;cursor:pointer;min-height:44px}
+.mchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.quickchips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.qchip{border:1.5px solid var(--gold);background:#fffaf0;color:#6b4b0c;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:800;cursor:pointer;min-height:38px}
+.qchip.on{background:var(--gold);color:#231a06}
+.qchip:active{transform:translateY(1px)}
+.memo-modal .modal-actions{margin-top:12px}
+.guide-box{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.65;background:var(--cream);color:var(--ink)}
+.parent-summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.parent-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.parent-head .pname{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.parent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:12px 0}
+.parent-grid .pg{border-bottom:1px solid var(--line2);padding-bottom:8px}
+.parent-grid .pk{font-size:12.5px;color:var(--muted);font-weight:800}
+.parent-grid .pv{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.parent-grid .pv.bad{color:var(--bad)} .parent-grid .pv.ok{color:var(--ok)}
+.parent-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.parent-sec h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:900;letter-spacing:.02em}
+.prev-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:800}
+.parent-memo{font-size:14.5px;font-weight:700;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.inc-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.inc-table th{text-align:left;color:var(--muted);font-size:12px;padding:6px 5px;border-bottom:1px solid var(--line)}
+.inc-table td{padding:8px 5px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.inc-table tr.freeze td{color:var(--muted)}
+.inc-table tr.unknown td{background:#fffbfa}
+.inc-tag{display:inline-block;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.inc-tag.change{background:var(--ok-bg);color:var(--ok)}
+.inc-tag.freeze{background:#eef0f3;color:#5b6472}
+.inc-tag.unknown{background:var(--bad-bg);color:var(--bad)}
+.inc-tag.na{background:#eef0f3;color:#5b6472}
+.roster-row{display:flex;align-items:center;gap:8px;padding:10px 2px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.roster-row .rr-main{flex:1 1 150px;min-width:0}
+.roster-row .rr-name{font-size:16px;font-weight:900}
+.roster-row .rr-sub{font-size:12px;color:var(--muted);font-weight:700}
+.roster-row .rr-fee{font-size:14px;font-weight:900;white-space:nowrap}
+.ri-badge{display:inline-block;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900}
+.ri-badge.재원{background:var(--ok-bg);color:var(--ok)}
+.ri-badge.보류{background:var(--warn-bg);color:var(--warn)}
+.ri-badge.퇴원{background:#eef0f3;color:#5b6472}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14.5px;font-weight:800;z-index:10000;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.errbar{background:var(--bad-bg);border:1px solid var(--bad-line);color:#8f2b21;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:800;margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.errbar button{margin-left:auto}
+
+/* ---------- responsive ---------- */
+@media(min-width:820px){
+  .sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .sumcard .v{font-size:29px}
+  .filter-lines{flex-direction:row;align-items:center;justify-content:space-between}
+  .tabs-row{flex-wrap:nowrap}
+}
+@media(min-width:1040px){
+  .list-head{
+    display:grid;grid-template-columns:minmax(220px,1.08fr) minmax(250px,1.05fr) minmax(180px,.92fr) 206px;
+    gap:14px;padding:0 22px 0 21px;margin:2px 0 4px;font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.02em;
+  }
+  .list-head span{white-space:nowrap}
+  .list-head .lh-memo small{font-weight:700;color:var(--muted2);letter-spacing:0}
+}
+@media(max-width:1039px) and (min-width:761px){
+  .row{grid-template-columns:1fr 1fr}
+  .c-main{grid-column:1 / -1}
+  .c-money{grid-column:1 / 2}
+  .memo-cell{grid-column:2 / 3}
+  .c-acts{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .c-acts .btn{flex:1 1 180px}
+  .mini-links{flex:1 1 100%;justify-content:flex-start}
+}
+@media(max-width:760px){
+  body{font-size:15px}
+  .wrap{padding:0 12px 44px}
+  header.top{padding:11px 0}
+  header.top .inner{padding:0 12px;gap:8px 10px}
+  header.top img.mk{height:34px}
+  header.top .t1{font-size:10.5px}
+  header.top .t2{font-size:17.5px}
+  .hdr-btns{gap:6px}
+  .hbtn{padding:7px 10px;font-size:12.5px}
+  .monthbar{padding:10px 11px;gap:7px;margin:12px 0 10px}
+  .month-select{font-size:16.5px;min-width:132px;padding:9px 8px}
+  .mbtn{width:42px;height:42px}
+  .syncbox{width:100%;margin-left:0;justify-content:space-between;font-size:12px}
+  .sum{gap:8px}
+  .sumcard{padding:12px 12px;border-radius:15px}
+  .sumcard .k{font-size:12px}
+  .sumcard .v{font-size:21px}
+  .sumcard .v small{font-size:12px}
+  .sumcard .s{font-size:11.5px}
+  .tools{padding:11px;border-radius:15px}
+  .searchbox{min-height:48px}
+  .searchbox input{font-size:16px}
+  .tabs{flex-wrap:wrap;overflow-x:visible;gap:6px}
+  .tab{padding:8px 11px;font-size:13.5px;min-height:38px}
+  .row{grid-template-columns:1fr;gap:10px;padding:13px 13px 12px;border-radius:16px}
+  .c-main{gap:5px}
+  .nm{font-size:23px}
+  .c-money{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--cream);border-radius:12px;padding:9px 10px}
+  .m .v{font-size:18px}
+  .m .k{font-size:11px}
+  .memo-cell{min-height:48px;padding:10px 11px;font-size:14.5px}
+  .c-acts{flex-direction:row;flex-wrap:wrap;gap:7px}
+  .c-acts .btn.pay{flex:1.15 1 150px}
+  .c-acts .btn.sp{flex:1 1 150px}
+  .mini-links{flex:1 1 100%;justify-content:center;gap:14px;margin-top:2px}
+  .linkbtn{font-size:13.5px;padding:6px 3px}
+  .admin{padding:0 12px;margin-top:14px}
+  .modal{padding:17px 15px 15px;border-radius:19px;max-height:94vh}
+  .modal-head h2{font-size:19px}
+  .pay-sum .v{font-size:16px}
+  .parent-head .pname{font-size:25px}
+  .parent-grid .pv{font-size:17px}
+  .inc-table{font-size:12.5px}
+}
+@media(max-width:370px){
+  .sumcard .v{font-size:19px}
+  .m .v{font-size:16.5px}
+  header.top .t2{font-size:16px}
+}
+</style>
+</head>
+<body class="gated">
+
+<div id="gate">
+  <div class="gate-card">
+    <img src="assets/logo-mark.png" alt="예일미술학원">
+    <h1>2027 교육비 납입 장부</h1>
+    <div class="g-sub">청라예일미술학원 · 선생님 전용</div>
+    <input id="gatePin" class="gate-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="비밀번호 4자리">
+    <button id="gateBtn" class="gate-btn" type="button">열기</button>
+    <div id="gateErr" class="gate-err"></div>
+  </div>
+</div>
+
+<header class="top hidden" id="topBar">
+  <div class="inner">
+    <img src="assets/logo-mark.png" alt="예일미술학원" class="mk">
+    <div class="brand">
+      <div class="t1">청라예일미술학원 · 예일미술학원</div>
+      <div class="t2">2027 교육비 납입 장부</div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="hbtn gold" id="btnParentLookup">학부모 응대</button>
+      <button type="button" class="hbtn" id="btnLock">잠금</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap hidden" id="app">
+  <section class="card monthbar">
+    <div class="month-pick">
+      <button type="button" class="mbtn" id="prevMonth" aria-label="이전 달">◀</button>
+      <select id="monthSelect" class="month-select" aria-label="월 선택"></select>
+      <button type="button" class="mbtn" id="nextMonth" aria-label="다음 달">▶</button>
+    </div>
+    <div class="month-note" id="monthSub"></div>
+    <div class="syncbox">
+      <span id="syncInfo">불러오는 중…</span>
+      <button type="button" class="refresh-btn" id="btnRefresh">새로고침</button>
+    </div>
+  </section>
+
+  <div id="loadErr"></div>
+
+  <section class="sum" id="summary"></section>
+
+  <section class="card tools">
+    <div class="searchrow">
+      <div class="searchbox">
+        <span>🔍</span>
+        <input id="q" type="text" autocomplete="off" placeholder="학생명 또는 입금자명 검색 (예: 박하준, 임민영)" aria-label="학생명 또는 입금자명 검색">
+        <button type="button" id="qClear" class="qclear hidden" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <div class="filter-lines">
+      <div class="tabs-row">
+        <div class="tabs" id="classTabs"></div>
+      </div>
+      <div class="tabs-row">
+        <div class="tabs" id="statusTabs"></div>
+        <label class="chkline"><input type="checkbox" id="showInactive"> 퇴원·보류 포함</label>
+      </div>
+    </div>
+  </section>
+
+  <div class="list-head" id="listHead">
+    <span>학생 · 반 · 납입일</span>
+    <span>청구액 / 납입액 / 잔액</span>
+    <span class="lh-memo">메모 <small>(눌러서 바로 수정)</small></span>
+    <span>납부 · 관리</span>
+  </div>
+
+  <div id="listInfo" class="list-info"></div>
+  <section id="list"></section>
+
+  <section class="card admin">
+    <details id="adminDetails">
+      <summary>관리 도구 · 신규 학생 / 학생 명단 / 다음 달 장부 / 2월 인상 단가 / CSV</summary>
+      <div class="admin-grid">
+        <button type="button" class="btn ghost" id="btnAddStudent">＋ 신규 학생 추가</button>
+        <button type="button" class="btn ghost" id="btnRosterManage">학생 명단 관리</button>
+        <button type="button" class="btn ghost" id="btnCopyNext">다음 달 장부 복사/생성</button>
+        <button type="button" class="btn ghost" id="btnIncrease">2027년 2월 인상 단가 확인/적용</button>
+        <button type="button" class="btn ghost" id="btnCsv">CSV(엑셀) 내보내기</button>
+      </div>
+      <div class="admin-note">
+        납입일·수강료·납부 여부는 구글 시트 <b>_장부학생명단</b> · <b>_장부납입내역</b>에 실시간 저장됩니다.
+        출석부(<b>attendance.html</b>)와는 완전히 분리되어 있습니다. 2월 인상 단가는 원장님이 확인 후 선택 적용하는 방식이며, 초등부는 동결입니다.
+      </div>
+    </details>
+  </section>
+
+  <div class="footnote">청라예일미술학원 · 2027 교육비 납입 장부 · 선생님 전용</div>
+</main>
+
+<div id="modalBack" class="modal-back hidden" role="presentation"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var API = 'https://script.google.com/macros/s/AKfycbxtNiCuI7UDh_B_kTl5uxq9ghlHMUmCXYKp6aClQC0KONrONQpdLEjShqGtwYI2QVlG/exec';
+  var ADM_KEY = 'yeil-7q4m2r9vxb1kd8';
+  var PIN = '8931';
+  var LS_UNLOCK = 'yeil.tuition.unlock.v1';
+  var LS_YM = 'yeil.tuition.ym.v1';
+  var MONTHS = ['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'];
+  var QUICK_MEMOS = ['방문결제','카드예정','계좌예정','영수증요청','연락완료','추가수강'];
+  var GUBUNS = ['초등','중등','입시','특강'];
+
+  var S = {
+    roster: [], bills: [], today: '', ym: '2027-01',
+    q: '', gubun: '', status: '', showInactive: false,
+    loadedAt: '', busy: false, rosterById: {}
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function norm(s){ return String(s == null ? '' : s).replace(/\s+/g,'').toLowerCase(); }
+  function num(v){ var n = Number(String(v == null ? '' : v).replace(/,/g,'').trim()); if(!isFinite(n)) return 0; n = Math.round(n); return n < 0 ? 0 : n; }
+  function fmt(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayKst(){
+    var d = new Date(Date.now() + 9*3600*1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth()+1) + '-' + pad2(d.getUTCDate());
+  }
+  function nowHM(){
+    var d = new Date(Date.now() + 9*3600*1000);
+    return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds());
+  }
+  function ymLabel(ym){
+    var p = String(ym || '').split('-');
+    if(p.length !== 2) return ym;
+    if(ym === '2026-12') return '2026년 12월 (지난달 이력)';
+    return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+  function ymKorean(ym){
+    var p = String(ym || '').split('-');
+    if(p.length !== 2) return ym;
+    return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+  function shortMd(dateStr){
+    if(!dateStr) return '';
+    var m = String(dateStr).match(/^\d{4}-(\d{2})-(\d{2})/);
+    return m ? Number(m[1]) + '/' + Number(m[2]) : dateStr;
+  }
+  function prevYm(ym){
+    var p = String(ym || '').split('-'); if(p.length !== 2) return '';
+    var y = Number(p[0]), m = Number(p[1]) - 1; if(m < 1){ m = 12; y -= 1; }
+    return y + '-' + pad2(m);
+  }
+  function nextYm(ym){
+    var p = String(ym || '').split('-'); if(p.length !== 2) return '';
+    var y = Number(p[0]), m = Number(p[1]) + 1; if(m > 12){ m = 1; y += 1; }
+    return y + '-' + pad2(m);
+  }
+  function gubunClass(g){ return g === '초등' ? '초등' : (g === '중등' ? '중등' : (g === '입시' ? '입시' : '특강')); }
+  function statusClass(st){ return st === '완납' ? '완납' : (st === '부분납' ? '부분납' : (st === '없음' ? '없음' : '미납')); }
+  function normMethod(m){
+    m = String(m || '');
+    if(m.indexOf('카드') >= 0) return '카드';
+    if(m.indexOf('계좌') >= 0) return '계좌이체';
+    if(m.indexOf('현금') >= 0) return '현금';
+    return '';
+  }
+  function receiptBadge(bill){
+    var c = bill.cashReceipt || '';
+    if(c === '미발행') return '<button type="button" class="tag-receipt pending" data-act="receipt" title="눌러서 발행완료로 바꾸기">현금영수증 미발행</button>';
+    if(c === '발행완료') return '<button type="button" class="tag-receipt done" data-act="receipt" title="눌러서 미발행으로 되돌리기">영수증 완료</button>';
+    return '';
+  }
+  function receiptLabel(bill){
+    var c = bill.cashReceipt || '';
+    if(c === '미발행') return '미발행 (요청)';
+    if(c === '발행완료') return '발행완료';
+    if(c === '불필요') return '불필요 (카드)';
+    if(c === '요청없음') return '요청없음';
+    return '-';
+  }
+
+  function toast(msg){
+    var t = $('toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._tm); toast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- API ---------- */
+  function getJSON(params){
+    params.key = ADM_KEY;
+    var url = API + '?' + new URLSearchParams(params).toString() + '&_=' + Date.now();
+    return fetch(url, {cache:'no-store'}).then(function(r){ return r.json(); });
+  }
+  function postJSON(body){
+    body.att = 1; body.key = ADM_KEY;
+    return fetch(API, {
+      method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)
+    }).then(function(r){ return r.json(); });
+  }
+
+  /* ---------- 상태 정리 ---------- */
+  function rebuildIndex(){
+    S.rosterById = {};
+    S.roster.forEach(function(r){ if(r.id) S.rosterById[r.id] = r; });
+  }
+  function monthBills(ym){
+    return S.bills.filter(function(b){ return b.ym === ym; });
+  }
+  function enrich(bill){
+    var st = S.rosterById[bill.sid] || {};
+    var dueDay = (bill.dueDay != null && bill.dueDay !== '') ? Number(bill.dueDay) : (Number(st.dueDay) || 0);
+    return {
+      bill: bill,
+      roster: st,
+      sid: bill.sid,
+      name: st.name || bill.name || '',
+      ban: st.ban || bill.ban || '',
+      gubun: st.gubun || bill.gubun || '',
+      dueDay: dueDay,
+      depositor: bill.depositor || st.depositor || '',
+      studentStatus: st.status || '재원',
+      rosterMemo: st.memo || '',
+      memo: bill.memo || st.memo || ''
+    };
+  }
+  function rosterOrder(){
+    var map = {};
+    S.roster.forEach(function(r, i){ map[r.id] = i; });
+    return map;
+  }
+  function sortedMonthRows(ym){
+    var ord = rosterOrder();
+    var rows = monthBills(ym).map(enrich);
+    rows.sort(function(a, b){
+      var ia = ord[a.sid] != null ? ord[a.sid] : 9999;
+      var ib = ord[b.sid] != null ? ord[b.sid] : 9999;
+      if(ia !== ib) return ia - ib;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    return rows;
+  }
+
+  /* ---------- D-day ---------- */
+  function dueInfo(ym, dueDay){
+    if(!dueDay) return null;
+    var p = String(ym || '').split('-'); if(p.length !== 2) return null;
+    var y = Number(p[0]), m = Number(p[1]);
+    var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var d = Math.min(Number(dueDay), last);
+    var due = Date.UTC(y, m - 1, d);
+    var t = S.today || todayKst();
+    var tp = t.split('-');
+    var tod = Date.UTC(Number(tp[0]), Number(tp[1]) - 1, Number(tp[2]));
+    var diff = Math.round((due - tod) / 86400000);
+    if(diff === 0) return {text:'오늘', cls:'today', diff:0};
+    if(diff > 0) return {text:'D-' + diff, cls:'dn', diff:diff};
+    return {text:(-diff) + '일 지남', cls:'over', diff:diff};
+  }
+
+  /* ---------- unlock / boot ---------- */
+  function isUnlocked(){ try{ return localStorage.getItem(LS_UNLOCK) === '1'; }catch(e){ return false; } }
+  function setUnlocked(v){ try{ if(v) localStorage.setItem(LS_UNLOCK, '1'); else localStorage.removeItem(LS_UNLOCK); }catch(e){} }
+
+  function attemptUnlock(){
+    var pin = ($('gatePin').value || '').replace(/\D/g, '');
+    if(pin === PIN){
+      setUnlocked(true);
+      $('gate').classList.add('hidden');
+      $('topBar').classList.remove('hidden');
+      $('app').classList.remove('hidden');
+      document.body.classList.remove('gated');
+      $('gateErr').textContent = '';
+      loadData();
+    } else {
+      $('gateErr').textContent = '비밀번호가 맞지 않습니다.';
+      var c = document.querySelector('.gate-card');
+      c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      $('gatePin').value = ''; $('gatePin').focus();
+    }
+  }
+
+  function lockApp(){
+    setUnlocked(false);
+    location.reload();
+  }
+
+  function loadData(){
+    $('syncInfo').textContent = '불러오는 중…';
+    $('loadErr').innerHTML = '';
+    return getJSON({att:'led27'}).then(function(res){
+      if(!res || !res.ok) throw new Error((res && res.error) || '데이터를 불러오지 못했습니다.');
+      S.roster = res.roster || [];
+      S.bills = res.bills || [];
+      S.today = res.today || todayKst();
+      if(res.months && res.months.length) MONTHS = res.months.slice();
+      rebuildIndex();
+      if(!S.ym){
+        var saved = '';
+        try{ saved = localStorage.getItem(LS_YM) || ''; }catch(e){}
+        if(saved && MONTHS.indexOf(saved) >= 0) S.ym = saved;
+        else S.ym = (S.today.slice(0,7) < '2027-01') ? '2027-01' : (S.today.slice(0,7) <= '2027-12' ? S.today.slice(0,7) : '2027-12');
+      }
+      if(MONTHS.indexOf(S.ym) < 0) S.ym = MONTHS.indexOf('2027-01') >= 0 ? '2027-01' : MONTHS[MONTHS.length-1];
+      S.loadedAt = nowHM();
+      renderAll();
+      return res;
+    }).catch(function(err){
+      $('syncInfo').textContent = '연결 오류';
+      $('loadErr').innerHTML = '<div class="errbar">구글 시트 연결에 실패했습니다: ' + esc(err && err.message || err) +
+        ' <button type="button" class="refresh-btn" id="btnRetryLoad">다시 시도</button></div>';
+      var rb = $('btnRetryLoad'); if(rb) rb.addEventListener('click', loadData);
+      throw err;
+    });
+  }
+
+  function refreshAndRender(){
+    return loadData().then(function(){ toast('최신 내용을 불러왔습니다.'); }).catch(function(){});
+  }
+
+  /* ---------- render ---------- */
+  function renderAll(){
+    renderMonthSelect();
+    renderSummary();
+    renderTabs();
+    renderList();
+    renderAdmin();
+    $('syncInfo').textContent = '최근 불러옴 ' + (S.loadedAt || '—') + ' · 오늘 ' + (S.today || '');
+  }
+
+  function renderMonthSelect(){
+    var sel = $('monthSelect');
+    var html = MONTHS.map(function(ym){
+      return '<option value="' + esc(ym) + '"' + (ym === S.ym ? ' selected' : '') + '>' + esc(ymLabel(ym)) + '</option>';
+    }).join('');
+    sel.innerHTML = html;
+    sel.value = S.ym;
+    var idx = MONTHS.indexOf(S.ym);
+    $('prevMonth').disabled = (idx <= 0);
+    $('nextMonth').disabled = (idx >= MONTHS.length - 1);
+    $('prevMonth').style.opacity = (idx <= 0) ? '.35' : '1';
+    $('nextMonth').style.opacity = (idx >= MONTHS.length - 1) ? '.35' : '1';
+    var cnt = monthBills(S.ym).length;
+    $('monthSub').textContent = ymKorean(S.ym) + ' · ' + cnt + '명 장부';
+  }
+
+  function monthTotals(ym){
+    var rows = monthBills(ym);
+    var t = { total:0, paid:0, balance:0, over:0, base:0, special:0, n:rows.length, paidCount:0, partialCount:0, unpaidCount:0 };
+    rows.forEach(function(b){
+      t.total += Number(b.total||0); t.paid += Number(b.paid||0);
+      t.balance += Number(b.balance||0); t.over += Number(b.over||0);
+      t.base += Number(b.base||0); t.special += Number(b.special||0);
+      if(b.status === '완납') t.paidCount++;
+      else if(b.status === '부분납') t.partialCount++;
+      else if(b.status === '미납') t.unpaidCount++;
+    });
+    return t;
+  }
+
+  function renderSummary(){
+    var t = monthTotals(S.ym);
+    var pct = t.n ? Math.round(t.paidCount / t.n * 100) : 0;
+    var breakdown = t.special > 0 ? ('수강료 ' + fmt(t.base) + ' + 특강 ' + fmt(t.special)) : '수강료 합계';
+    var paidNote = '완납 ' + t.paidCount + '명 · 부분납 ' + t.partialCount + '명';
+    var outNote = '미납 ' + t.unpaidCount + '명 · 부분납 ' + t.partialCount + '명' + (t.over > 0 ? ' · 초과 ' + fmt(t.over) + '원' : '');
+    $('summary').innerHTML =
+      '<div class="sumcard"><div class="k">총 청구액</div><div class="v navy">' + fmt(t.total) + '<small>원</small></div><div class="s">' + esc(breakdown) + '</div></div>' +
+      '<div class="sumcard"><div class="k">수납 완료</div><div class="v ok">' + fmt(t.paid) + '<small>원</small></div><div class="s">' + esc(paidNote) + '</div></div>' +
+      '<div class="sumcard' + (t.balance > 0 ? ' hot' : '') + '"><div class="k">미납 / 잔액</div><div class="v ' + (t.balance > 0 ? 'bad' : 'ok') + '">' + fmt(t.balance) + '<small>원</small></div><div class="s">' + esc(outNote) + '</div></div>' +
+      '<div class="sumcard"><div class="k">완납 인원 / 전체 인원</div><div class="v navy">' + t.paidCount + ' <small>/ ' + t.n + '명</small></div><div class="s">완납률 ' + pct + '%</div><div class="pbar"><i style="width:' + pct + '%"></i></div></div>';
+  }
+
+  function renderTabs(){
+    var rows = monthBills(S.ym).map(enrich);
+    var gcount = { '': rows.length, '초등':0, '중등':0, '입시':0, '특강':0 };
+    var scount = { '': rows.length, '미납':0, '부분납':0, '완납':0, '영수증미발행':0 };
+    rows.forEach(function(r){
+      if(gcount[r.gubun] != null) gcount[r.gubun]++;
+      if(scount[r.bill.status] != null) scount[r.bill.status]++;
+      if(r.bill.cashReceipt === '미발행') scount['영수증미발행']++;
+    });
+    var gh = [['','전체'],['초등','초등'],['중등','중등'],['입시','입시'],['특강','특강']].map(function(g){
+      return '<button type="button" class="tab' + (S.gubun === g[0] ? ' on' : '') + '" data-gubun="' + g[0] + '">' + g[1] + ' <span class="cnt">' + gcount[g[0]] + '</span></button>';
+    }).join('');
+    $('classTabs').innerHTML = gh;
+    var sh = [['','전체'],['미납','미납'],['부분납','부분납'],['완납','완납'],['영수증미발행','영수증 미발행']].map(function(st){
+      return '<button type="button" class="tab' + (S.status === st[0] ? ' on' : '') + '" data-status="' + st[0] + '">' + st[1] + ' <span class="cnt">' + scount[st[0]] + '</span></button>';
+    }).join('');
+    $('statusTabs').innerHTML = sh;
+    $('showInactive').checked = !!S.showInactive;
+  }
+
+  function filteredRows(){
+    var rows = sortedMonthRows(S.ym);
+    var q = norm(S.q);
+    return rows.filter(function(r){
+      if(S.gubun && r.gubun !== S.gubun) return false;
+      if(S.status === '영수증미발행'){ if(r.bill.cashReceipt !== '미발행') return false; }
+      else if(S.status && r.bill.status !== S.status) return false;
+      if(!S.showInactive && r.studentStatus !== '재원') return false;
+      if(q){
+        if(norm(r.name).indexOf(q) < 0 && norm(r.depositor).indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function rowHtml(r){
+    var b = r.bill;
+    var dday = (b.status !== '완납' && b.status !== '없음') ? dueInfo(b.ym, r.dueDay) : null;
+    var depTag = (r.depositor && r.depositor !== r.name) ? '<span class="tag-dep">입금자 ' + esc(r.depositor) + '</span>' : '';
+    var inactTag = r.studentStatus !== '재원' ? '<span class="tag-inactive">' + esc(r.studentStatus) + '</span>' : '';
+    var rcptTag = receiptBadge(b);
+    var moneyBreak = '';
+    if(b.special > 0){
+      moneyBreak = b.base > 0 ? ('수강료 ' + fmt(b.base) + ' + 특강 ' + fmt(b.special)) : ('특강비 ' + fmt(b.special));
+    }
+    var paidSub = b.paid > 0 && b.payDate ? (shortMd(b.payDate) + (b.method ? ' · ' + b.method : '')) : '';
+    var memoHtml = r.memo ? esc(r.memo) : '＋ 메모 추가';
+    var memoClass = r.memo ? 'memo-cell' : 'memo-cell empty';
+    var isElem = r.gubun === '초등';
+    return '<article class="row st-' + statusClass(b.status) + '" data-bid="' + esc(b.id) + '" data-sid="' + esc(r.sid) + '">' +
+      '<div class="c-main">' +
+        '<div class="c-topline">' +
+          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban || r.gubun) + '</span>' +
+          '<span class="nm" data-act="card" title="학생 카드 보기">' + esc(r.name) + '</span>' +
+          '<span class="stbadge ' + statusClass(b.status) + '">' + esc(b.status) + '</span>' +
+        '</div>' +
+        '<div class="c-dueline">' +
+          (r.dueDay > 0 ? '<span class="dueday">매월 ' + r.dueDay + '일 납입</span>' : '<span class="dueday">납입일 미지정</span>') +
+          (dday ? '<span class="dday ' + dday.cls + '">' + esc(dday.text) + '</span>' : '') +
+          depTag + rcptTag + inactTag +
+        '</div>' +
+      '</div>' +
+      '<div class="c-money">' +
+        '<div class="m"><div class="k">청구액</div><div class="v">' + fmt(b.total) + '원</div>' + (moneyBreak ? '<div class="money-break">' + esc(moneyBreak) + '</div>' : '') + '</div>' +
+        '<div class="m"><div class="k">납입액</div><div class="v paid">' + fmt(b.paid) + '원</div>' + (paidSub ? '<div class="sub2">' + esc(paidSub) + '</div>' : '') + '</div>' +
+        '<div class="m"><div class="k">잔액</div><div class="v bal">' + fmt(b.balance) + '원</div>' + (b.over > 0 ? '<div class="sub2 over">초과 ' + fmt(b.over) + '원</div>' : '') + '</div>' +
+      '</div>' +
+      '<button type="button" class="' + memoClass + '" data-act="memo" title="눌러서 메모 수정" aria-label="메모 수정">' +
+        '<span class="memo-icon">✎</span>' +
+        '<span class="memo-text">' + memoHtml + '<span class="memo-edit-hint">' + (r.memo ? '눌러서 메모 수정' : '') + '</span></span>' +
+      '</button>' +
+      '<div class="c-acts">' +
+        '<button type="button" class="btn pay' + (b.status === '완납' ? ' done' : '') + '" data-act="pay">✓ 납부 체크</button>' +
+        (isElem ? '' : '<button type="button" class="btn sp" data-act="sp">특강비 추가/수정</button>') +
+        '<div class="mini-links">' +
+          '<button type="button" class="linkbtn" data-act="card">학생 카드</button>' +
+          '<button type="button" class="linkbtn" data-act="copyGuide">안내 복사</button>' +
+          '<button type="button" class="linkbtn" data-act="edit">정보 수정</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderList(){
+    var allCount = monthBills(S.ym).length;
+    var rows = filteredRows();
+    var list = $('list');
+    var info = $('listInfo');
+    info.innerHTML = '';
+    if(allCount === 0){
+      var prev = prevYm(S.ym);
+      var canPrev = prev && prev >= MONTHS[0] && monthBills(prev).length > 0;
+      list.innerHTML = '<div class="list-empty"><h3>' + esc(ymKorean(S.ym)) + ' 장부가 아직 없습니다</h3>' +
+        (canPrev ? '이전 달 장부를 복사해 이번 달 장부를 만들 수 있습니다.' : '관리 도구에서 신규 학생을 추가하거나 장부를 생성해 주세요.') +
+        (canPrev ? '<div><button type="button" class="btn primary big" id="btnCreateFromPrev" data-from="' + esc(prev) + '">' + esc(ymKorean(prev)) + ' 장부 복사해서 만들기</button></div>' : '') +
+        '</div>';
+      var bcp = $('btnCreateFromPrev');
+      if(bcp) bcp.addEventListener('click', function(){ copyMonthTo(S.ym, prev); });
+      return;
+    }
+
+    /* 빠진 재원생 안내 */
+    var present = {};
+    monthBills(S.ym).forEach(function(b){ if(b.sid) present[b.sid] = true; });
+    var missing = S.roster.filter(function(r){ return r.status === '재원' && !present[r.id] && r.gubun !== '특강' && Number(r.fee) > 0; });
+    var infoParts = [];
+    var hasFilter = !!(S.q || S.gubun || S.status);
+    infoParts.push(hasFilter ? ('검색 결과 <b>' + rows.length + '명</b> / 이 달 전체 ' + allCount + '명') : ('이 달 장부 <b>' + allCount + '명</b>'));
+    if(missing.length){
+      infoParts.push('<button type="button" class="mini-action" id="btnAddMissing">빠진 재원생 ' + missing.length + '명 (' + esc(missing.slice(0,3).map(function(x){ return x.name; }).join(', ')) + (missing.length > 3 ? ' 외' : '') + ') 장부에 추가</button>');
+    }
+    info.innerHTML = infoParts.join(' ');
+
+    if(rows.length === 0){
+      list.innerHTML = '<div class="list-empty"><h3>조건에 맞는 학생이 없습니다</h3>검색어나 필터를 바꿔 보세요.<div><button type="button" class="btn ghost big" id="btnResetFilter">검색·필터 초기화</button></div></div>';
+      var rf = $('btnResetFilter');
+      if(rf) rf.addEventListener('click', function(){ S.q=''; S.gubun=''; S.status=''; $('q').value=''; $('qClear').classList.add('hidden'); renderAll(); });
+    } else {
+      list.innerHTML = rows.map(rowHtml).join('');
+    }
+    var bm = $('btnAddMissing');
+    if(bm) bm.addEventListener('click', function(){ copyMonthTo(S.ym, prevYm(S.ym)); });
+    var qc = $('qClear');
+    if(S.q) qc.classList.remove('hidden'); else qc.classList.add('hidden');
+  }
+
+  function renderAdmin(){
+    var nxt = nextYm(S.ym);
+    var canCopy = MONTHS.indexOf(nxt) >= 0;
+    var btn = $('btnCopyNext');
+    if(canCopy){
+      btn.disabled = false;
+      btn.textContent = ymKorean(S.ym) + ' → ' + ymKorean(nxt) + ' 장부 복사/생성';
+    } else {
+      btn.disabled = true;
+      btn.textContent = '다음 달 장부 복사/생성 (2027년 12월이 마지막)';
+    }
+    $('btnCsv').textContent = 'CSV(엑셀) 내보내기 · ' + ymKorean(S.ym);
+  }
+
+  /* ---------- bill helpers ---------- */
+  function billPayload(bill, patch){
+    var b = bill || {};
+    var out = {
+      id: b.id || '', ym: b.ym || S.ym, sid: b.sid || '',
+      name: b.name || '', ban: b.ban || '', gubun: b.gubun || '',
+      dueDay: Number(b.dueDay || 0), base: Number(b.base || 0), special: Number(b.special || 0),
+      paid: Number(b.paid || 0), payDate: b.payDate || '', method: b.method || '', cashReceipt: b.cashReceipt || '',
+      depositor: b.depositor || '', memo: b.memo || ''
+    };
+    if(patch) Object.keys(patch).forEach(function(k){ out[k] = patch[k]; });
+    return out;
+  }
+  function replaceBill(saved){
+    if(!saved || !saved.id) return;
+    var idx = -1;
+    for(var i=0;i<S.bills.length;i++) if(S.bills[i].id === saved.id){ idx = i; break; }
+    if(idx >= 0) S.bills[idx] = saved; else S.bills.push(saved);
+    renderAll();
+  }
+  function saveBill(bill, patch, okMsg){
+    if(S.busy) return Promise.resolve(null);
+    S.busy = true;
+    var payload = billPayload(bill, patch);
+    return postJSON({action:'led27_save_bill', bill:payload}).then(function(res){
+      S.busy = false;
+      if(!res || !res.ok){ toast('저장 실패: ' + ((res && res.error) || '오류')); return null; }
+      replaceBill(res.bill);
+      if(okMsg) toast(okMsg);
+      return res.bill;
+    }).catch(function(err){
+      S.busy = false; toast('저장 실패: 연결을 확인해 주세요.'); return null;
+    });
+  }
+
+  /* ---------- modal ---------- */
+  function showModal(html, cls){
+    var back = $('modalBack');
+    back.innerHTML = '<div class="modal ' + (cls || '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+    back.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    var f = back.querySelector('input,textarea,select,button');
+    if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 30);
+  }
+  function closeModal(){
+    var back = $('modalBack');
+    back.classList.add('hidden'); back.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  function modalHead(title, sub){
+    return '<div class="modal-head"><div class="mt"><h2>' + esc(title) + '</h2>' + (sub ? '<div class="ms">' + esc(sub) + '</div>' : '') + '</div>' +
+      '<button type="button" class="xbtn" data-close="1" aria-label="닫기">✕</button></div>';
+  }
+
+  var currentBill = null;
+  function openPayModal(billId){
+    var bill = S.bills.filter(function(b){ return b.id === billId; })[0];
+    if(!bill) return;
+    currentBill = bill;
+    var r = enrich(bill);
+    var total = Number(bill.total || (bill.base + bill.special));
+    var paid = Number(bill.paid || 0);
+    var remaining = Math.max(0, total - paid);
+    var defaultDate = (paid > 0 && remaining === 0) ? (bill.payDate || S.today) : (S.today || todayKst());
+    var defaultMethod = normMethod(bill.method) || '카드';
+    var defaultCash = defaultMethod === '카드' ? '불필요' : ((bill.cashReceipt === '미발행' || bill.cashReceipt === '발행완료') ? bill.cashReceipt : '요청없음');
+    var defaultDep = bill.depositor || r.depositor || '';
+    var defaultMemo = bill.memo || '';
+    var methods = ['카드','계좌이체','현금'];
+    var methodChips = methods.map(function(m){
+      return '<button type="button" class="mchip' + (m === defaultMethod ? ' on' : '') + '" data-method="' + m + '">' + m + '</button>';
+    }).join('');
+    var cashOpts = [['요청없음','요청없음'],['미발행','미발행(요청)'],['발행완료','발행완료']];
+    var cashChips = cashOpts.map(function(c){
+      return '<button type="button" class="mchip' + (c[0] === defaultCash ? ' on' : '') + '" data-cash="' + c[0] + '">' + c[1] + '</button>';
+    }).join('');
+    var html = modalHead('납부 체크 · ' + r.name, r.ban + ' · ' + ymKorean(bill.ym) + (r.depositor && r.depositor !== r.name ? ' · 입금자 ' + r.depositor : '')) +
+      '<div class="pay-sum">' +
+        '<div><div class="k">청구액</div><div class="v">' + fmt(total) + '원</div></div>' +
+        '<div><div class="k">납입액</div><div class="v ' + (paid > 0 ? 'ok' : '') + '">' + fmt(paid) + '원</div></div>' +
+        '<div><div class="k">남은 금액</div><div class="v ' + (remaining > 0 ? 'bad' : 'ok') + '">' + fmt(remaining) + '원</div></div>' +
+      '</div>' +
+      (paid > 0 ? '<div class="existing-line">기존 납부 기록: ' + fmt(paid) + '원' + (bill.payDate ? ' · ' + esc(bill.payDate) : '') + (bill.method ? ' · ' + esc(bill.method) : '') + (bill.cashReceipt === '미발행' || bill.cashReceipt === '발행완료' ? ' · 현금영수증 ' + esc(receiptLabel(bill)) : '') + (bill.depositor ? ' · 입금자 ' + esc(bill.depositor) : '') + '</div>' : '') +
+      (remaining > 0
+        ? '<button type="button" class="btn green jumbo big-full" id="btnFullPay">✓ 전액 완납 저장 · ' + fmt(remaining) + '원</button>'
+        : '<button type="button" class="btn green jumbo big-full" id="btnFullPay" disabled>✓ 완납 완료 · ' + fmt(paid) + '원</button>') +
+      '<div class="subhead">부분 납부 · 직접 입력</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="payAmt">납부 금액 (원)</label><input id="payAmt" type="number" inputmode="numeric" min="0" step="1000" value="' + (remaining > 0 ? remaining : paid) + '"></div>' +
+        '<div><label class="f" for="payDate">납부일</label><input id="payDate" type="date" value="' + esc(defaultDate) + '"></div>' +
+      '</div>' +
+      '<label class="f">결제수단</label><div class="methods" id="payMethods">' + methodChips + '</div>' +
+      '<div id="payCashWrap">' +
+        '<label class="f" style="margin-top:10px">현금영수증</label><div class="methods" id="payCash">' + cashChips + '</div>' +
+      '</div>' +
+      '<div class="receipt-note" id="cardReceiptNote" style="display:none">카드 결제는 현금영수증 <b>불필요</b>로 자동 처리됩니다.</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="payDep">입금자명</label><input id="payDep" type="text" value="' + esc(defaultDep) + '" placeholder="통장에 찍힌 이름"></div>' +
+      '</div>' +
+      '<label class="f" for="payMemo">메모</label><input id="payMemo" type="text" value="' + esc(defaultMemo) + '" placeholder="예: 방문결제, 카드예정">' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn primary big" id="btnSavePay">이 내용으로 저장</button>' +
+      '</div>' +
+      (paid > 0 ? '<div style="text-align:center;margin-top:10px"><button type="button" class="linkbtn" id="btnClearPay" style="color:var(--bad)">납부 기록 지우기 (미납으로)</button></div>' : '') +
+      '<div class="modal-foot-note">결제수단 기본값은 <b>카드</b>입니다. 계좌이체·현금을 선택하면 현금영수증(요청없음 / 미발행 / 발행완료)을 1탭으로 고를 수 있습니다. 전액 완납은 날짜·결제수단·입금자명을 확인한 뒤 <b>전액 완납 저장</b>을 누르면 오늘 날짜로 바로 저장됩니다.</div>';
+
+    showModal(html);
+    var selectedMethod = defaultMethod;
+    var selectedCash = defaultCash;
+    function syncReceiptUI(){
+      var isCard = selectedMethod === '카드';
+      var wrap = $('payCashWrap'), note = $('cardReceiptNote');
+      if(wrap) wrap.style.display = isCard ? 'none' : '';
+      if(note) note.style.display = isCard ? '' : 'none';
+      var pc = $('payCash');
+      if(pc) Array.prototype.forEach.call(pc.querySelectorAll('.mchip'), function(x){ x.classList.toggle('on', x.getAttribute('data-cash') === selectedCash); });
+    }
+    var pm = $('payMethods');
+    if(pm){
+      pm.addEventListener('click', function(e){
+        var b = e.target.closest('[data-method]'); if(!b) return;
+        selectedMethod = b.getAttribute('data-method');
+        Array.prototype.forEach.call(pm.querySelectorAll('.mchip'), function(x){ x.classList.toggle('on', x === b); });
+        if(selectedMethod === '카드') selectedCash = '불필요';
+        else if(selectedCash === '불필요' || !selectedCash) selectedCash = '요청없음';
+        syncReceiptUI();
+      });
+    }
+    var pc = $('payCash');
+    if(pc){
+      pc.addEventListener('click', function(e){
+        var b = e.target.closest('[data-cash]'); if(!b) return;
+        selectedCash = b.getAttribute('data-cash');
+        Array.prototype.forEach.call(pc.querySelectorAll('.mchip'), function(x){ x.classList.toggle('on', x === b); });
+      });
+    }
+    syncReceiptUI();
+    var btnFull = $('btnFullPay');
+    if(btnFull && remaining > 0){
+      btnFull.addEventListener('click', function(){
+        var dep = ($('payDep').value || '').trim();
+        var memo = $('payMemo').value || '';
+        var dt = $('payDate').value || S.today || todayKst();
+        saveBill(bill, {paid: total, payDate: dt, method: selectedMethod, cashReceipt: selectedCash, depositor: dep, memo: memo},
+          r.name + ' 전액 완납 저장 완료 (' + fmt(total) + '원' + (selectedMethod === '카드' ? ' · 카드' : ' · ' + selectedMethod) + ')').then(function(saved){ if(saved) closeModal(); });
+      });
+    }
+    var btnSave = $('btnSavePay');
+    if(btnSave){
+      btnSave.addEventListener('click', function(){
+        var amt = Number($('payAmt').value);
+        if(!isFinite(amt) || amt < 0){ toast('납부 금액을 확인해 주세요.'); return; }
+        amt = Math.round(amt);
+        var dt = $('payDate').value || '';
+        if(amt > 0 && !dt) dt = S.today || todayKst();
+        var dep = ($('payDep').value || '').trim();
+        var memo = $('payMemo').value || '';
+        var msg = amt === 0 ? (r.name + ' 납부 기록을 비웠습니다 (미납)') :
+          (r.name + ' 납부 저장 완료 · ' + fmt(amt) + '원' + (amt < total ? ' (부분납)' : ''));
+        saveBill(bill, {paid: amt, payDate: dt, method: amt > 0 ? selectedMethod : '', cashReceipt: amt > 0 ? selectedCash : '', depositor: dep, memo: memo}, msg)
+          .then(function(saved){ if(saved) closeModal(); });
+      });
+    }
+    var btnClear = $('btnClearPay');
+    if(btnClear){
+      btnClear.addEventListener('click', function(){
+        if(!confirm(r.name + ' 학생의 이번 달 납부 기록을 지우고 미납으로 바꿀까요?')) return;
+        saveBill(bill, {paid: 0, payDate: '', method: '', cashReceipt: ''}, r.name + ' 납부 기록을 지웠습니다 (미납)')
+          .then(function(saved){ if(saved) closeModal(); });
+      });
+    }
+  }
+
+  function openSpecialModal(billId){
+    var bill = S.bills.filter(function(b){ return b.id === billId; })[0];
+    if(!bill) return;
+    var r = enrich(bill);
+    var html = modalHead('특강비 추가/수정 · ' + r.name, r.ban + ' · ' + ymKorean(bill.ym)) +
+      '<div class="pay-sum">' +
+        '<div><div class="k">이번 달 수강료</div><div class="v">' + fmt(bill.base) + '원</div></div>' +
+        '<div><div class="k">현재 특강비</div><div class="v" id="spNow">' + fmt(bill.special) + '원</div></div>' +
+        '<div><div class="k">총 청구액</div><div class="v" id="spTotal">' + fmt(bill.total) + '원</div></div>' +
+      '</div>' +
+      (r.rosterMemo ? '<div class="existing-line">학생 메모: ' + esc(r.rosterMemo) + '</div>' : '') +
+      '<label class="f" for="spVal">특강비 (추가 청구액 · 원)</label>' +
+      '<input id="spVal" type="number" inputmode="numeric" min="0" step="10000" value="' + Number(bill.special || 0) + '">' +
+      '<div class="modal-foot-note">특강 학생은 특강 총액·잔액을, 정규 학생은 이번 달 추가 특강비를 여기에 적어 주세요. 저장하면 총 청구액과 잔액이 자동 계산됩니다.</div>' +
+      '<label class="f" for="spMemo">메모</label><input id="spMemo" type="text" value="' + esc(bill.memo || '') + '" placeholder="예: 2027 겨울특강 1월 750,000">' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn primary big" id="btnSaveSp">저장</button>' +
+      '</div>';
+    showModal(html);
+    var inp = $('spVal');
+    inp.addEventListener('input', function(){
+      var v = num(inp.value);
+      $('spNow').textContent = fmt(v) + '원';
+      $('spTotal').textContent = fmt(Number(bill.base || 0) + v) + '원';
+    });
+    inp.addEventListener('focus', function(){ try{ inp.select(); }catch(e){} });
+    $('btnSaveSp').addEventListener('click', function(){
+      var v = num($('spVal').value);
+      var memo = $('spMemo').value || '';
+      saveBill(bill, {special: v, memo: memo}, r.name + ' 특강비 저장 완료 · ' + fmt(v) + '원')
+        .then(function(saved){ if(saved) closeModal(); });
+    });
+  }
+
+  function openMemoModal(billId){
+    var bill = S.bills.filter(function(b){ return b.id === billId; })[0];
+    if(!bill) return;
+    var r = enrich(bill);
+    var cur = bill.memo || r.rosterMemo || '';
+    var chips = QUICK_MEMOS.map(function(c){
+      return '<button type="button" class="qchip' + (cur.indexOf(c) >= 0 ? ' on' : '') + '" data-chip="' + esc(c) + '">+ ' + esc(c) + '</button>';
+    }).join('');
+    var html = modalHead('메모 · ' + r.name, r.ban + ' · ' + ymKorean(bill.ym) + ' · 눌러서 바로 저장') +
+      '<div class="quickchips" id="memoChips">' + chips + '</div>' +
+      '<label class="f" for="memoInput">메모 내용</label>' +
+      '<textarea id="memoInput" placeholder="예: 방문결제 · 카드예정 · 전화드림">' + esc(cur) + '</textarea>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn ghost" id="btnMemoClear">지우기</button>' +
+        '<button type="button" class="btn primary big" id="btnSaveMemo">저장</button>' +
+      '</div>' +
+      '<div class="modal-actions" style="margin-top:8px">' +
+        '<button type="button" class="btn ghost" id="btnMemoCopyGuide">안내 문구 복사</button>' +
+      '</div>';
+    showModal(html, 'narrow memo-modal');
+    var ta = $('memoInput');
+    setTimeout(function(){ try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){} }, 40);
+    $('memoChips').addEventListener('click', function(e){
+      var b = e.target.closest('[data-chip]'); if(!b) return;
+      var chip = b.getAttribute('data-chip');
+      var v = ta.value.trim();
+      if(v.indexOf(chip) >= 0){ toast('이미 메모에 있습니다.'); return; }
+      ta.value = v ? (v + ' · ' + chip) : chip;
+      b.classList.add('on');
+      ta.focus();
+    });
+    $('btnMemoClear').addEventListener('click', function(){ ta.value = ''; ta.focus(); });
+    $('btnSaveMemo').addEventListener('click', function(){
+      var memo = ta.value.trim();
+      saveBill(bill, {memo: memo}, r.name + ' 메모 저장 완료').then(function(saved){ if(saved) closeModal(); });
+    });
+    $('btnMemoCopyGuide').addEventListener('click', function(){ copyGuide(bill); });
+  }
+
+  function findBillForSid(sid, ym){
+    var list = S.bills.filter(function(b){ return b.sid === sid; });
+    var cur = list.filter(function(b){ return b.ym === ym; })[0];
+    if(cur) return cur;
+    list.sort(function(a,b){ return a.ym < b.ym ? 1 : -1; });
+    return list[0] || null;
+  }
+
+  function openStudentCard(billId){
+    var bill = S.bills.filter(function(b){ return b.id === billId; })[0];
+    if(!bill) return;
+    var r = enrich(bill);
+    var prev = null;
+    S.bills.forEach(function(b){
+      if(b.sid === bill.sid && b.ym < bill.ym){ if(!prev || b.ym > prev.ym) prev = b; }
+    });
+    var prevHtml = '';
+    if(prev){
+      var pr = enrich(prev);
+      prevHtml = '<div class="parent-sec"><h3>지난 달 (' + esc(ymKorean(prev.ym)) + ')</h3>' +
+        '<div class="prev-line"><span class="stbadge ' + statusClass(prev.status) + '">' + esc(prev.status) + '</span>' +
+        '청구 ' + fmt(prev.total) + '원 · 납입 ' + fmt(prev.paid) + '원' + (prev.payDate ? ' (' + esc(shortMd(prev.payDate)) + ')' : '') +
+        (prev.balance > 0 ? ' · 잔액 ' + fmt(prev.balance) + '원' : '') + '</div>' +
+        (prev.memo ? '<div class="parent-memo" style="margin-top:6px;color:var(--muted);font-size:13.5px">' + esc(prev.memo) + '</div>' : '') +
+        '</div>';
+    }
+    var dday = (bill.status !== '완납') ? dueInfo(bill.ym, r.dueDay) : null;
+    var html = modalHead(r.name + ' 학생 학부모님 안내 카드', r.ban + ' · ' + ymKorean(bill.ym) + ' · 선생님 확인용') +
+      '<div class="parent-summary">' +
+        '<div class="parent-head"><span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban || r.gubun) + '</span><span class="pname">' + esc(r.name) + '</span>' +
+        '<span class="stbadge ' + statusClass(bill.status) + '">' + esc(bill.status) + '</span>' +
+        (r.studentStatus !== '재원' ? '<span class="tag-inactive">' + esc(r.studentStatus) + '</span>' : '') + '</div>' +
+        '<div class="parent-grid">' +
+          '<div class="pg"><div class="pk">매월 납입일</div><div class="pv">' + (r.dueDay > 0 ? ('매월 ' + r.dueDay + '일') : '미지정') + (dday ? ' <span class="dday ' + dday.cls + '">' + esc(dday.text) + '</span>' : '') + '</div></div>' +
+          '<div class="pg"><div class="pk">입금자명</div><div class="pv">' + esc(r.depositor || (r.name + ' (학생명)')) + '</div></div>' +
+          '<div class="pg"><div class="pk">이번 달 청구액</div><div class="pv">' + fmt(bill.total) + '원' + (bill.special > 0 ? '<div style="font-size:12px;color:var(--muted);font-weight:700">수강료 ' + fmt(bill.base) + ' + 특강 ' + fmt(bill.special) + '</div>' : '') + '</div></div>' +
+          '<div class="pg"><div class="pk">납입액</div><div class="pv ok">' + fmt(bill.paid) + '원' + (bill.payDate ? '<div style="font-size:12px;color:var(--muted);font-weight:700">' + esc(bill.payDate) + (bill.method ? ' · ' + esc(bill.method) : '') + '</div>' : '') + '</div></div>' +
+          '<div class="pg"><div class="pk">남은 금액 (잔액)</div><div class="pv ' + (bill.balance > 0 ? 'bad' : 'ok') + '">' + fmt(bill.balance) + '원' + (bill.over > 0 ? '<div style="font-size:12px;color:var(--blue);font-weight:700">초과 ' + fmt(bill.over) + '원</div>' : '') + '</div></div>' +
+          '<div class="pg"><div class="pk">납부일</div><div class="pv" style="font-size:16px">' + (bill.paid > 0 ? esc(bill.payDate || '-') : '-') + '</div></div>' +
+          '<div class="pg"><div class="pk">결제수단 · 현금영수증</div><div class="pv" style="font-size:16px">' + (bill.paid > 0 ? esc(bill.method || '-') : '-') + ' ' + (bill.cashReceipt === '미발행' ? '<span class="tag-receipt pending">현금영수증 미발행</span>' : (bill.cashReceipt === '발행완료' ? '<span class="tag-receipt done">영수증 완료</span>' : (bill.paid > 0 ? '<span style="font-size:13px;font-weight:800;color:var(--muted)">' + esc(receiptLabel(bill)) + '</span>' : ''))) + '</div></div>' +
+        '</div>' +
+        (bill.memo ? '<div class="parent-sec" style="margin:4px 0 0;padding:11px 13px;background:var(--cream)"><h3 style="margin-bottom:4px">메모</h3><div class="parent-memo">' + esc(bill.memo) + '</div></div>' : '') +
+      '</div>' +
+      prevHtml +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn ghost big" id="btnCardCopyGuide">안내 복사</button>' +
+        '<button type="button" class="btn pay big" id="btnCardPay">✓ 납부 체크</button>' +
+      '</div>';
+    showModal(html, 'parentcard');
+    $('btnCardPay').addEventListener('click', function(){ openPayModal(bill.id); });
+    $('btnCardCopyGuide').addEventListener('click', function(){ copyGuide(bill); });
+  }
+
+  function openParentLookup(){
+    var html = modalHead('학부모 응대 · 학생 찾기', '학생 이름 또는 입금자명을 입력하면 그 학생 카드만 크게 보여 드립니다.') +
+      '<div class="searchbox" style="min-height:52px"><span>🔍</span><input id="plq" type="text" autocomplete="off" placeholder="학생 이름 / 입금자명 (예: 박하준, 임민영)"></div>' +
+      '<div id="plResults" style="margin-top:10px"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost big" data-close="1">닫기</button></div>';
+    showModal(html, 'narrow');
+    var inp = $('plq'), box = $('plResults');
+    function draw(){
+      var q = norm(inp.value);
+      if(!q){ box.innerHTML = '<div class="modal-foot-note">검색하면 다른 학생 정보 없이 해당 학생 카드만 열립니다.</div>'; return; }
+      var matches = S.roster.filter(function(r){
+        return norm(r.name).indexOf(q) >= 0 || norm(r.depositor).indexOf(q) >= 0;
+      });
+      if(!matches.length){ box.innerHTML = '<div class="modal-foot-note">검색 결과가 없습니다.</div>'; return; }
+      box.innerHTML = matches.slice(0, 12).map(function(r){
+        return '<button type="button" class="roster-row" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:#fff;cursor:pointer;text-align:left" data-pl-sid="' + esc(r.id) + '">' +
+          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban) + '</span>' +
+          '<span class="rr-main"><span class="rr-name">' + esc(r.name) + '</span>' + (r.status !== '재원' ? ' <span class="ri-badge ' + esc(r.status) + '">' + esc(r.status) + '</span>' : '') + '</span>' +
+          '<span style="color:var(--muted);font-size:13px;font-weight:800">카드 보기 ›</span></button>';
+      }).join('');
+    }
+    inp.addEventListener('input', draw);
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('[data-pl-sid]'); if(!b) return;
+      var sid = b.getAttribute('data-pl-sid');
+      var bill = findBillForSid(sid, S.ym);
+      if(!bill){ toast('이 달 장부에 이 학생의 행이 없습니다.'); return; }
+      openStudentCard(bill.id);
+    });
+    draw();
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 40);
+  }
+
+  function toggleReceipt(billId){
+    var bill = S.bills.filter(function(b){ return b.id === billId; })[0];
+    if(!bill) return;
+    if(bill.cashReceipt !== '미발행' && bill.cashReceipt !== '발행완료') return;
+    var next = bill.cashReceipt === '미발행' ? '발행완료' : '미발행';
+    saveBill(bill, {cashReceipt: next}, next === '발행완료' ? '현금영수증 발행완료로 바꿨습니다.' : '현금영수증 미발행으로 되돌렸습니다.');
+  }
+
+  /* ---------- 안내 복사 ---------- */
+  function guideText(bill){
+    var r = enrich(bill);
+    var ym = ymKorean(bill.ym);
+    var done = bill.status === '완납';
+    var lines = ['안녕하세요, 예일미술학원입니다.'];
+    lines.push(r.name + ' 학생 ' + ym + (done ? ' 교육비 납부 내역 안내드립니다.' : ' 교육비 안내드립니다.'));
+    lines.push('');
+    lines.push('· 이번 달 교육비: ' + fmt(bill.total) + '원');
+    if(bill.special > 0 && bill.base > 0) lines.push('  (수강료 ' + fmt(bill.base) + '원 + 특강비 ' + fmt(bill.special) + '원)');
+    if(done){
+      lines.push('· 납부 금액: ' + fmt(bill.paid) + '원 (납부 완료' + (bill.payDate ? ', ' + bill.payDate : '') + ')');
+      if(bill.method) lines.push('· 결제수단: ' + bill.method);
+    } else if(bill.paid > 0){
+      lines.push('· 이미 납부하신 금액: ' + fmt(bill.paid) + '원');
+      lines.push('· 남은 금액: ' + fmt(bill.balance) + '원 (부분 납부)');
+    } else {
+      lines.push('· 납부하실 금액: ' + fmt(bill.balance) + '원');
+    }
+    if(bill.dueDay > 0 && !done) lines.push('· 매월 납입일: ' + bill.dueDay + '일');
+    if(bill.cashReceipt === '미발행') lines.push('· 현금영수증: 미발행 (요청)');
+    else if(bill.cashReceipt === '발행완료') lines.push('· 현금영수증: 발행 완료');
+    var dep = bill.depositor || r.depositor;
+    if(dep && dep !== r.name) lines.push('· 입금자명: ' + dep + ' (학생 이름과 다른 경우)');
+    else lines.push('· 입금자명: 학생 이름과 다를 경우 입금자명을 남겨 주세요.');
+    if(r.memo) lines.push('· 메모: ' + r.memo);
+    lines.push('');
+    if(done) lines.push('납부가 확인되었습니다. 감사합니다.');
+    else lines.push('납부하실 때 입금자명을 함께 남겨 주시면 확인이 빠릅니다. 문의사항 있으시면 편하게 연락 주세요. 감사합니다.');
+    return lines.join('\n');
+  }
+
+  function showCopyModal(text){
+    var html = modalHead('안내 문구 복사', '아래 내용을 길게 눌러 복사해 주세요.') +
+      '<textarea id="copyOut" class="guide-box" readonly>' + esc(text) + '</textarea>' +
+      '<div class="modal-actions"><button type="button" class="btn primary big" data-close="1">닫기</button></div>';
+    showModal(html);
+    var ta = $('copyOut');
+    setTimeout(function(){ try{ ta.focus(); ta.select(); }catch(e){} }, 50);
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || '복사되었습니다. 카카오톡·문자에 붙여넣어 주세요.'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      if(ok) done(); else showCopyModal(text);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+  function copyGuide(bill){
+    var text = guideText(bill);
+    copyText(text, '안내 문구가 복사되었습니다. 카카오톡·문자에 붙여넣어 주세요.');
+  }
+
+  /* ---------- 학생 명단 / 정보 수정 ---------- */
+  function openRosterManage(){
+    var html = modalHead('학생 명단 관리', '총 ' + S.roster.length + '명 · 눌러서 수정할 수 있습니다.') +
+      '<div class="searchbox" style="min-height:48px"><span>🔍</span><input id="rosterSearch" type="text" autocomplete="off" placeholder="학생 이름 / 입금자명 검색"></div>' +
+      '<div id="rosterList" style="margin-top:8px;max-height:54vh;overflow-y:auto"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost big" data-close="1">닫기</button><button type="button" class="btn primary big" id="btnRosterAdd">＋ 신규 학생</button></div>';
+    showModal(html, 'wide');
+    var inp = $('rosterSearch'), box = $('rosterList');
+    function draw(){
+      var q = norm(inp.value);
+      var list = S.roster.filter(function(r){ return !q || norm(r.name).indexOf(q) >= 0 || norm(r.depositor).indexOf(q) >= 0; });
+      box.innerHTML = list.map(function(r){
+        return '<div class="roster-row">' +
+          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban) + '</span>' +
+          '<div class="rr-main"><div class="rr-name">' + esc(r.name) + ' <span class="ri-badge ' + esc(r.status) + '">' + esc(r.status) + '</span></div>' +
+          '<div class="rr-sub">' + (r.dueDay > 0 ? '매월 ' + r.dueDay + '일' : '납입일 미지정') + (r.depositor ? ' · 입금자 ' + esc(r.depositor) : '') + (r.memo ? ' · ' + esc(r.memo) : '') + '</div></div>' +
+          '<div class="rr-fee">' + fmt(r.fee) + '원</div>' +
+          '<button type="button" class="btn ghost" style="min-height:36px;padding:7px 12px;font-size:13px" data-edit-sid="' + esc(r.id) + '">수정</button>' +
+          '</div>';
+      }).join('') || '<div class="modal-foot-note">검색 결과가 없습니다.</div>';
+    }
+    inp.addEventListener('input', draw);
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('[data-edit-sid]'); if(!b) return;
+      var st = S.rosterById[b.getAttribute('data-edit-sid')];
+      if(st) openStudentEdit(st, true);
+    });
+    $('btnRosterAdd').addEventListener('click', function(){ openStudentEdit(null, true); });
+    draw();
+  }
+
+  function openStudentEdit(st, returnToRoster){
+    var isNew = !st;
+    var s = st || {
+      id:'', name:'', ban: (S.gubun === '중등' ? '중등' : (S.gubun === '입시' ? '입시' : (S.gubun === '특강' ? '특강' : '초2'))),
+      gubun: S.gubun || '초등', dueDay: 1, fee: 0, price: 0, discountRate: 0, depositor: '', status: '재원', memo: ''
+    };
+    var gubunOpts = GUBUNS.map(function(g){ return '<option value="' + g + '"' + (s.gubun === g ? ' selected' : '') + '>' + g + '</option>'; }).join('');
+    var statusOpts = ['재원','보류','퇴원'].map(function(v){ return '<option value="' + v + '"' + (s.status === v ? ' selected' : '') + '>' + v + '</option>'; }).join('');
+    var html = modalHead(isNew ? '신규 학생 추가' : (s.name + ' 정보 수정'), isNew ? '현재 ' + ymKorean(S.ym) + ' 장부에 바로 추가할 수 있습니다.' : '수강료·납입일·상태·메모를 수정합니다.') +
+      '<div class="row2">' +
+        '<div><label class="f" for="seName">학생 이름 *</label><input id="seName" type="text" value="' + esc(s.name) + '" placeholder="학생 이름"></div>' +
+        '<div><label class="f" for="seGubun">구분</label><select id="seGubun">' + gubunOpts + '</select></div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="seBan">반 / 학년 표시 *</label><input id="seBan" type="text" list="banList" value="' + esc(s.ban) + '" placeholder="예: 초2, 중등, 입시, 특강"><datalist id="banList"><option value="초1"><option value="초2"><option value="초3"><option value="초4"><option value="초5"><option value="초6"><option value="중1"><option value="중2"><option value="중3"><option value="중등"><option value="예고"><option value="입시"><option value="특강"></datalist></div>' +
+        '<div><label class="f" for="seDue">매월 납입일</label><input id="seDue" type="number" inputmode="numeric" min="0" max="31" value="' + Number(s.dueDay || 0) + '" placeholder="예: 16 (특강은 0)"></div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="seFee">월 수강료 (실제 청구액 · 원)</label><input id="seFee" type="number" inputmode="numeric" min="0" step="1000" value="' + Number(s.fee || 0) + '"></div>' +
+        '<div><label class="f" for="sePrice">정가 (할인 전 · 원)</label><input id="sePrice" type="number" inputmode="numeric" min="0" step="1000" value="' + Number(s.price || s.fee || 0) + '"></div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="seRate">할인율 (%)</label><input id="seRate" type="number" inputmode="numeric" min="0" max="100" value="' + Number(s.discountRate || 0) + '"></div>' +
+        '<div><label class="f" for="seDep">입금자명 (다를 때만)</label><input id="seDep" type="text" value="' + esc(s.depositor || '') + '" placeholder="예: 임민영"></div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<div><label class="f" for="seStatus">재원 상태</label><select id="seStatus">' + statusOpts + '</select></div>' +
+        (isNew ? '<div><label class="f">이번 달 장부</label><label class="chkline" style="min-height:48px;font-size:14px;color:var(--ink)"><input type="checkbox" id="seAddYm" checked> ' + esc(ymKorean(S.ym)) + ' 장부에 바로 추가</label></div>' : '<div></div>') +
+      '</div>' +
+      '<label class="f" for="seMemo">학생 메모</label><textarea id="seMemo" placeholder="예: 형제 10% 할인 (정가 490,000)">' + esc(s.memo || '') + '</textarea>' +
+      '<div class="modal-foot-note">' + (isNew ? '' : '수정하면 이번 달(' + esc(ymKorean(S.ym)) + ') 미납 행의 이름·반·납입일·수강료가 함께 반영됩니다. 이미 납부한 행의 금액은 유지됩니다. ') + '정가·할인율을 바꾸면 수강료가 자동 계산됩니다.</div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" id="seCancel">취소</button>' +
+        '<button type="button" class="btn primary big" id="seSave">' + (isNew ? '학생 추가' : '저장') + '</button>' +
+      '</div>';
+    showModal(html, 'wide');
+
+    function autoCalcFee(){
+      var price = num($('sePrice').value);
+      var rate = Math.min(100, num($('seRate').value));
+      if(price > 0) $('seFee').value = Math.max(0, Math.round(price * (100 - rate) / 100));
+    }
+    $('sePrice').addEventListener('input', autoCalcFee);
+    $('seRate').addEventListener('input', autoCalcFee);
+    $('seGubun').addEventListener('change', function(){
+      if(!isNew) return;
+      var g = $('seGubun').value, ban = $('seBan').value.trim();
+      var defaults = { '초등':'초2', '중등':'중등', '입시':'입시', '특강':'특강' };
+      if(!ban || Object.keys(defaults).some(function(k){ return defaults[k] === ban; })) $('seBan').value = defaults[g] || ban;
+    });
+    $('seCancel').addEventListener('click', function(){ closeModal(); if(returnToRoster) openRosterManage(); });
+    $('seSave').addEventListener('click', function(){
+      var name = $('seName').value.trim();
+      if(!name){ toast('학생 이름을 입력해 주세요.'); return; }
+      var ban = $('seBan').value.trim() || $('seGubun').value;
+      var student = {
+        id: s.id || '', name: name, gubun: $('seGubun').value, ban: ban,
+        dueDay: num($('seDue').value), fee: num($('seFee').value), price: num($('sePrice').value) || num($('seFee').value),
+        discountRate: Math.min(100, num($('seRate').value)), depositor: $('seDep').value.trim(),
+        status: $('seStatus').value, memo: $('seMemo').value.trim()
+      };
+      var addYm = (isNew && $('seAddYm') && $('seAddYm').checked) ? S.ym : '';
+      if(S.busy) return;
+      S.busy = true;
+      postJSON({action:'led27_save_roster', student: student, syncYm: S.ym, addYm: addYm}).then(function(res){
+        S.busy = false;
+        if(!res || !res.ok){ toast('저장 실패: ' + ((res && res.error) || '오류')); return; }
+        return loadData().then(function(){
+          closeModal();
+          toast(name + ' 학생 ' + (isNew ? '추가' : '정보') + ' 저장 완료');
+        });
+      }).catch(function(){ S.busy = false; toast('저장 실패: 연결을 확인해 주세요.'); });
+    });
+  }
+
+  /* ---------- 다음 달 복사 ---------- */
+  function copyMonthTo(toYm, fromYm){
+    if(!toYm) return;
+    if(!fromYm) fromYm = prevYm(toYm);
+    var msg = ymKorean(fromYm) + ' 장부를 ' + ymKorean(toYm) + ' 장부로 복사할까요?\n\n· 납입일·수강료 유지, 납부 기록은 초기화(미납)\n· 이미 있는 학생은 건드리지 않습니다.\n· 초등/중등/입시 재원생 기준, 특강 잔액은 이월됩니다.';
+    if(!confirm(msg)) return;
+    postJSON({action:'led27_copy_month', fromYm: fromYm, toYm: toYm}).then(function(res){
+      if(!res || !res.ok){ toast('복사 실패: ' + ((res && res.error) || '오류')); return; }
+      return loadData().then(function(){
+        S.ym = toYm;
+        try{ localStorage.setItem(LS_YM, toYm); }catch(e){}
+        renderAll();
+        toast(ymKorean(toYm) + ' 장부 생성 완료 · 새로 ' + res.added + '명' + (res.existing ? ' (기존 ' + res.existing + '명 유지)' : ''));
+      });
+    }).catch(function(){ toast('복사 실패: 연결을 확인해 주세요.'); });
+  }
+
+  /* ---------- 2월 인상 단가 ---------- */
+  function openIncreaseModal(){
+    postJSON({action:'led27_increase_preview'}).then(function(res){
+      if(!res || !res.ok){ toast('인상 단가 확인 실패'); return; }
+      var items = res.items || [];
+      var changeCount = items.filter(function(x){ return x.status === 'change'; }).length;
+      var unknownCount = items.filter(function(x){ return x.status === 'unknown'; }).length;
+      var rowsHtml = items.map(function(it){
+        var badge = '';
+        if(it.status === 'change'){
+          badge = '<span class="inc-tag change">적용 가능</span>';
+        } else if(it.status === 'freeze') badge = '<span class="inc-tag freeze">동결</span>';
+        else if(it.status === 'unknown') badge = '<span class="inc-tag unknown">직접 확인</span>';
+        else badge = '<span class="inc-tag na">해당없음</span>';
+        var check = it.status === 'change' ? '<input type="checkbox" class="inc-chk" data-sid="' + esc(it.sid) + '" checked style="width:20px;height:20px;accent-color:var(--navy)">' : '';
+        var priceTxt = it.status === 'change' ? (fmt(it.price) + ' → <b>' + fmt(it.newPrice) + '</b>') : fmt(it.price);
+        var feeTxt = it.status === 'change' ? (fmt(it.fee) + ' → <b>' + fmt(it.newFee) + '</b>') : fmt(it.fee);
+        return '<tr class="' + it.status + '">' +
+          '<td>' + check + '</td>' +
+          '<td><b>' + esc(it.ban) + '</b> ' + esc(it.name) + '</td>' +
+          '<td>' + priceTxt + '</td>' +
+          '<td>' + feeTxt + '</td>' +
+          '<td>' + badge + (it.note ? '<div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px">' + esc(it.note) + '</div>' : '') + '</td>' +
+          '</tr>';
+      }).join('');
+      var html = modalHead('2027년 2월 인상 단가 확인/적용', '2027-02-01부터 적용 · 초등부 동결 · 원장님 확인 후 선택 적용') +
+        '<div class="modal-foot-note" style="margin-top:0">2월 단가표에 같은 정가가 있는 학생만 자동 계산했습니다. <b>할인 학생은 정가 인상 후 할인율을 그대로 유지</b>합니다(예: 박세영 형제 10% → 504,000원). 160,000원·190,000원처럼 표에 없는 금액은 임의로 바꾸지 않았으니 <b>학생 정보 수정</b>에서 직접 확인해 주세요. 2026-12·2027-01 납부 내역은 바뀌지 않습니다.</div>' +
+        '<div style="max-height:52vh;overflow-y:auto;margin-top:8px"><table class="inc-table"><thead><tr><th></th><th>학생</th><th>정가 (현재 → 2월)</th><th>수강료 (현재 → 2월)</th><th>상태</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<div class="modal-actions"><button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn primary big" id="btnApplyIncrease">' + (changeCount ? ('선택한 학생에게 2월 단가 적용 (' + changeCount + '명)') : '적용할 학생 없음') + '</button></div>';
+      showModal(html, 'wide');
+      var btn = $('btnApplyIncrease');
+      if(!changeCount) btn.disabled = true;
+      btn.addEventListener('click', function(){
+        var sids = Array.prototype.map.call(document.querySelectorAll('.inc-chk:checked'), function(x){ return x.getAttribute('data-sid'); });
+        if(!sids.length){ toast('적용할 학생을 선택해 주세요.'); return; }
+        if(!confirm('선택한 ' + sids.length + '명에게 2027년 2월 인상 단가를 적용할까요?\n(정가·수강료가 바뀌고, 아직 생성된 2027-02 미납 행에도 반영됩니다.)')) return;
+        postJSON({action:'led27_increase_apply', sids: sids, applyYm: '2027-02'}).then(function(r){
+          if(!r || !r.ok){ toast('적용 실패: ' + ((r && r.error) || '오류')); return; }
+          return loadData().then(function(){
+            closeModal();
+            toast('2월 인상 단가 적용 완료 · ' + r.changed + '명');
+          });
+        }).catch(function(){ toast('적용 실패: 연결을 확인해 주세요.'); });
+      });
+    });
+  }
+
+  /* ---------- CSV ---------- */
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function exportCsv(){
+    var rows = sortedMonthRows(S.ym);
+    if(!rows.length){ toast('내보낼 장부가 없습니다.'); return; }
+    var header = ['연월','반','구분','학생명','월납입일','입금자명','수강료','특강비','총 청구액','납입액','잔액','상태','납부일','결제수단','현금영수증','메모','재원 상태'];
+    var lines = [header.map(csvCell).join(',')];
+    rows.forEach(function(r){
+      var b = r.bill;
+      lines.push([b.ym, r.ban, r.gubun, r.name, r.dueDay || '', r.depositor, b.base, b.special, b.total, b.paid, b.balance, b.status, b.payDate, b.method, b.cashReceipt, r.memo, r.studentStatus].map(csvCell).join(','));
+    });
+    var csv = '\uFEFF' + lines.join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '예일미술학원_교육비장부_' + S.ym + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    toast('CSV 파일을 저장했습니다 · ' + rows.length + '명');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function setMonth(ym){
+    if(MONTHS.indexOf(ym) < 0) return;
+    S.ym = ym;
+    try{ localStorage.setItem(LS_YM, ym); }catch(e){}
+    renderAll();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function bindEvents(){
+    $('gateBtn').addEventListener('click', attemptUnlock);
+    $('gatePin').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); attemptUnlock(); } });
+    $('gatePin').addEventListener('input', function(){ $('gatePin').value = $('gatePin').value.replace(/\D/g,'').slice(0,4); });
+
+    $('btnLock').addEventListener('click', function(){ if(confirm('이 기기에서 장부를 잠글까요?')) lockApp(); });
+    $('btnParentLookup').addEventListener('click', openParentLookup);
+    $('btnRefresh').addEventListener('click', refreshAndRender);
+
+    $('prevMonth').addEventListener('click', function(){ var i = MONTHS.indexOf(S.ym); if(i > 0) setMonth(MONTHS[i-1]); });
+    $('nextMonth').addEventListener('click', function(){ var i = MONTHS.indexOf(S.ym); if(i >= 0 && i < MONTHS.length - 1) setMonth(MONTHS[i+1]); });
+    $('monthSelect').addEventListener('change', function(){ setMonth($('monthSelect').value); });
+
+    $('q').addEventListener('input', function(){ S.q = $('q').value; renderList(); });
+    $('qClear').addEventListener('click', function(){ S.q=''; $('q').value=''; $('qClear').classList.add('hidden'); renderList(); $('q').focus(); });
+    $('classTabs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-gubun]'); if(!b) return;
+      S.gubun = b.getAttribute('data-gubun'); renderTabs(); renderList();
+    });
+    $('statusTabs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-status]'); if(!b) return;
+      S.status = b.getAttribute('data-status'); renderTabs(); renderList();
+    });
+    $('showInactive').addEventListener('change', function(){ S.showInactive = $('showInactive').checked; renderList(); });
+
+    $('list').addEventListener('click', function(e){
+      var actEl = e.target.closest('[data-act]');
+      if(!actEl) return;
+      var row = actEl.closest('.row'); if(!row) return;
+      var bid = row.getAttribute('data-bid');
+      var act = actEl.getAttribute('data-act');
+      if(act === 'pay') openPayModal(bid);
+      else if(act === 'sp') openSpecialModal(bid);
+      else if(act === 'memo') openMemoModal(bid);
+      else if(act === 'card') openStudentCard(bid);
+      else if(act === 'receipt') toggleReceipt(bid);
+      else if(act === 'copyGuide'){
+        var b = S.bills.filter(function(x){ return x.id === bid; })[0];
+        if(b) copyGuide(b);
+      } else if(act === 'edit'){
+        var rb = S.bills.filter(function(x){ return x.id === bid; })[0];
+        if(rb && rb.sid && S.rosterById[rb.sid]) openStudentEdit(S.rosterById[rb.sid], false);
+      }
+    });
+
+    $('modalBack').addEventListener('click', function(e){
+      if(e.target === $('modalBack')){ closeModal(); return; }
+      if(e.target.closest('[data-close]')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modalBack').classList.contains('hidden')) closeModal(); });
+
+    $('btnAddStudent').addEventListener('click', function(){ openStudentEdit(null, false); });
+    $('btnRosterManage').addEventListener('click', openRosterManage);
+    $('btnCopyNext').addEventListener('click', function(){ var n = nextYm(S.ym); if(MONTHS.indexOf(n) >= 0) copyMonthTo(n, S.ym); });
+    $('btnIncrease').addEventListener('click', openIncreaseModal);
+    $('btnCsv').addEventListener('click', exportCsv);
+  }
+
+  function boot(){
+    bindEvents();
+    if(isUnlocked()){
+      $('gate').classList.add('hidden');
+      $('topBar').classList.remove('hidden');
+      $('app').classList.remove('hidden');
+      document.body.classList.remove('gated');
+      loadData().catch(function(){});
+    } else {
+      $('gate').classList.remove('hidden');
+      $('topBar').classList.add('hidden');
+      $('app').classList.add('hidden');
+      setTimeout(function(){ try{ $('gatePin').focus(); }catch(e){} }, 60);
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
