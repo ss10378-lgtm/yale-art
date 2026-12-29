@@ -188,6 +188,59 @@ table.lt .muted{color:#b3b9c4}
 @media(max-width:540px){.g2{grid-template-columns:1fr}}
 .mft{display:flex;gap:8px;align-items:center;padding:12px 16px 16px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}
 .statbox{padding:8px 0;min-height:42px}
+/* 월별 출석표 (1~31일 가로 달력) */
+.mon-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mon-nav .mon{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.mon-nav .mon button{border:0;background:#f5f1e6;border-radius:10px;width:38px;height:38px;font-size:16px;font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit}
+.mon-nav .mon .ym{font-size:19px;font-weight:800;min-width:104px;text-align:center;letter-spacing:.01em}
+.bill-btn{border:0;border-radius:12px;background:linear-gradient(180deg,#17305a,#0d1b33);color:#fff;font-weight:800;font-size:14px;padding:11px 16px;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(13,27,51,.2);white-space:nowrap;margin-left:auto}
+.bill-btn:active{transform:translateY(1px)}
+.gt-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:800;color:#4a5466;margin:8px 0 8px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.gt-legend .mk{font-size:15px;margin-right:3px}
+.mk.o{color:var(--ok)} .mk.x{color:var(--bad)} .mk.b{color:var(--blue)} .mk.l{color:var(--violet)} .mk.s{color:var(--violet);font-size:11px}
+table.gt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}
+table.gt th,table.gt td{border-right:1px solid #eee9dd;border-bottom:1px solid #eee9dd;padding:0;text-align:center;height:30px}
+table.gt thead th{background:#faf7f0;color:#4a5466;font-weight:800;font-size:11.5px;padding:3px 1px;line-height:1.25}
+table.gt td.nm{font-weight:800;white-space:nowrap;text-align:left;padding:0 5px;font-size:12.5px}
+table.gt td.wd{font-size:11px;font-weight:800;color:#4a5466;padding:0 2px;white-space:nowrap}
+table.gt .sat{color:var(--blue)}
+table.gt .sun{color:#c0392b}
+table.gt td.dcol{width:22px;min-width:22px;font-size:13px;font-weight:800;cursor:pointer;user-select:none}
+table.gt td.dcol.satbg{background:#f3f7fe}
+table.gt td.dcol.sunbg{background:#fdf1ef}
+table.gt td.dcol:active{background:#f5ecd6}
+table.gt td.dcol .sp{display:block;font-size:9px;font-weight:800;color:var(--violet);line-height:1}
+table.gt td.tot{font-weight:800;font-size:12.5px;width:30px;min-width:30px}
+table.gt td.tot.z{color:#c3c9d3;font-weight:700}
+table.gt tr.off td{opacity:.5}
+/* 인쇄 전용 (A4 가로) */
+#printRoot{display:none}
+@media print{
+  @page{size:A4 landscape;margin:6mm}
+  html,body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important}
+  .print-page{width:285mm;height:197mm;overflow:hidden;page-break-after:always;break-after:page;position:relative;font-family:"Malgun Gothic","맑은 고딕",-apple-system,sans-serif;color:#111}
+  .print-page:last-child{page-break-after:auto;break-after:auto}
+  .pp-head{display:flex;align-items:center;justify-content:space-between;height:7mm;margin-bottom:1mm}
+  .pp-title{display:flex;align-items:center;gap:2mm;font-size:11pt;font-weight:800}
+  .pp-title img{height:5.5mm;width:auto;display:block}
+  .pp-title .pp-sub{font-weight:700;font-size:9.5pt;color:#333}
+  .pp-dept{font-size:12pt;font-weight:800;letter-spacing:.04em;padding:0 4mm;border:1.2pt solid #0d1b33;border-radius:2mm;line-height:6.4mm}
+  .pp-legend{font-size:8.3pt;font-weight:700;color:#222}
+  table.pt{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.pt th,table.pt td{border:.5pt solid #555;text-align:center;font-size:7.6pt;height:5.55mm;padding:0;line-height:1}
+  table.pt thead th{background:#f1f1f1;font-size:7pt;font-weight:800;height:3.4mm}
+  table.pt thead th.sun{color:#c0392b}
+  table.pt thead th.sat{color:#1f4fae}
+  table.pt td.l{text-align:left;padding-left:1mm;font-weight:700;font-size:8.3pt;white-space:nowrap;overflow:hidden}
+  table.pt td.wd{font-size:7.2pt}
+  table.pt td.sunbg{background:#fdf3f2}
+  table.pt td.satbg{background:#f2f6fd}
+  table.pt td.tot{background:#fafafa}
+  .print-page.elem table.pt tbody td{height:9.2mm}
+  .pp-foot{height:4mm;margin-top:.8mm;font-size:6.8pt;color:#555;display:flex;justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -299,6 +352,7 @@ table.lt .muted{color:#b3b9c4}
     </div>
     <div class="tabs">
       <button class="on" data-tab="today">오늘의 출석부</button>
+      <button data-tab="grid">월별 출석표</button>
       <button data-tab="stats">주·월 집계</button>
       <button data-tab="roster">학생 명단</button>
       <button data-tab="ledger">교육비 장부</button>
@@ -323,6 +377,39 @@ table.lt .muted{color:#b3b9c4}
       </div>
       <div class="sum" id="todaySum"></div>
       <div id="todayList"></div>
+    </section>
+
+    <!-- 월별 출석표 (1~31일 가로 달력) -->
+    <section id="tab-grid" class="hidden">
+      <div class="mon-nav">
+        <div class="mon">
+          <button type="button" id="grPrev" aria-label="이전 달">◀</button>
+          <div class="ym" id="grYmText">2027-01</div>
+          <button type="button" id="grNext" aria-label="다음 달">▶</button>
+        </div>
+        <input type="month" id="grYmPick" style="max-width:168px;padding:8px 10px;font-size:14px" aria-label="연·월 선택">
+        <button type="button" class="chip sm" id="grJumpJan">2027년 1월 바로가기</button>
+        <button type="button" class="bill-btn" id="grPrint">🖨 A4 인쇄 (가로)</button>
+      </div>
+      <div class="seg" id="grDeptSeg">
+        <span class="lbl">부서</span>
+        <button class="on" data-dept="">전체</button>
+        <button data-dept="초등">초등</button>
+        <button data-dept="중등">중등</button>
+        <button data-dept="고등">고등</button>
+        <button data-dept="print-초등">인쇄용 초등</button>
+        <button data-dept="print-중고등">인쇄용 중·고등</button>
+      </div>
+      <div class="gt-legend" id="grLegend">
+        <span><b class="mk o">○</b>출석</span>
+        <span><b class="mk x">×</b>결석</span>
+        <span><b class="mk b">△</b>보강</span>
+        <span><b class="mk l">◇</b>지각</span>
+        <span class="sub" style="font-weight:700">칸을 누르면 1탭 순환 — 빈칸 → ○ → × → △ → ◇ → 빈칸</span>
+      </div>
+      <div id="grSummary" class="help-inline" style="margin:0 0 8px"></div>
+      <div class="tbl-wrap"><table class="gt" id="grTable"></table></div>
+      <p class="help" style="margin-top:10px">· 요일은 실제 달력으로 자동 계산합니다(토 파랑 · 일 빨강).<br>· <b>A4 인쇄</b>는 가로 A4 <b>수기 체크용 빈 표</b>로 인쇄됩니다(초등부 1장 / 중·고등·입시 1장). PDF로 남기려면 인쇄 창에서 <b>대상 → PDF로 저장</b>을 고르세요.<br>· 칸의 ○×△◇는 구글시트 <b>_출석기록</b>과 바로 같이 저장됩니다(◇ 지각은 정규 출석 + 비고 “지각”, 특강은 작은 “특” 표시).</p>
     </section>
 
     <!-- 집계 -->
@@ -359,6 +446,10 @@ table.lt .muted{color:#b3b9c4}
             <option value="형제10%">형제 10%</option>
             <option value="친구첫달10%">친구 첫달 10%</option>
           </select>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+          <input type="text" id="nGrade" placeholder="학년 (예: 초2·중1·고2)" style="flex:1;min-width:130px" autocomplete="off">
+          <input type="number" id="nMin" placeholder="수업시간(분) 예: 120" min="0" step="10" inputmode="numeric" style="flex:1;min-width:130px">
         </div>
         <div class="chips" id="nDays" style="margin-top:10px">
           <button class="chip sm" data-v="월">월</button><button class="chip sm" data-v="화">화</button>
@@ -526,6 +617,7 @@ table.lt .muted{color:#b3b9c4}
   </div>
 </div>
 
+<div id="printRoot" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -914,6 +1006,8 @@ table.lt .muted{color:#b3b9c4}
   var ADM_DEPT = '';
   var ACTIVE_TAB = 'today';
   var LED = {ym:'', dept:'', state:''};
+  /* 월별 출석표: 기본 선택 연·월은 2027-01 (2027년 1월분) — 다른 달도 ◀▶·연월 선택으로 이동 가능 */
+  var GRID = {ym:'2027-01', dept:''};
   var LM = {open:false, mode:'edit', id:'', sid:'', ym:''};
 
   function defaultLedgerYm(){
@@ -948,8 +1042,17 @@ table.lt .muted{color:#b3b9c4}
     return list;
   }
 
-  function loadAdmin(){
+  function gridRange(){
+    var ym = GRID.ym || '2027-01';
+    var y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
+    var last = new Date(y, m, 0).getDate();
+    var gFrom = ym + '-01', gTo = ym + '-' + pad2(last);
     var to = todayStr(), from = addDays(to, -62);
+    return {from: (from < gFrom ? from : gFrom), to: (to > gTo ? to : gTo)};
+  }
+
+  function loadAdmin(){
+    var rg = gridRange(), to = rg.to, from = rg.from;
     return getJSON({att:'admin', key:ADM_KEY, from:from, to:to}).then(function(r){
       if(r && r.ok){
         ADM.roster = r.roster || [];
@@ -957,7 +1060,7 @@ table.lt .muted{color:#b3b9c4}
         ADM.ledger = r.ledger || [];
         ADM.today = r.today;
         if(!ADM_DATE) ADM_DATE = r.today;
-        renderToday(); renderStats(); renderRoster(); renderLedger();
+        renderToday(); renderStats(); renderRoster(); renderLedger(); renderGrid();
       } else {
         toast('자료를 불러오지 못했어요.');
       }
@@ -1117,7 +1220,7 @@ table.lt .muted{color:#b3b9c4}
       }).join('');
       return '<div class="stu" data-rid="' + esc(s.id) + '" style="' + (off ? 'opacity:.6' : '') + '">' +
         '<div class="hd"><div>' + deptBadge(s.dept) + ' <span class="nm">' + esc(s.name) + '</span> ' +
-        '<span class="meta">' + (off ? '퇴원' : '주' + s.weekly + '회 · ' + esc(s.days || '-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + '</span>' +
+        '<span class="meta">' + (off ? '퇴원' : (s.grade ? esc(s.grade) + ' · ' : '') + (s.minutes ? s.minutes + '분 · ' : '') + '주' + s.weekly + '회 · ' + esc(s.days || '-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + '</span>' +
         '<div class="meta" style="margin-top:3px">' + courseLine + '</div></div>' +
         '<div class="acts" style="margin:0">' +
           '<button data-edit="1">수정</button>' +
@@ -1131,6 +1234,10 @@ table.lt .muted{color:#b3b9c4}
           '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">' +
             '<select class="e-course" style="flex:2;min-width:150px">' + courseOptionsHtml(s.dept, s.course) + '</select>' +
             '<select class="e-weekly" style="flex:1;min-width:84px">' + weeklyOpts + '</select>' +
+          '</div>' +
+          '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">' +
+            '<input type="text" class="e-grade" value="' + esc(s.grade||'') + '" placeholder="학년 (예: 초2·중1·고2)" style="flex:1;min-width:130px" autocomplete="off">' +
+            '<input type="number" class="e-min" inputmode="numeric" min="0" step="10" value="' + (s.minutes||'') + '" placeholder="수업시간(분) 예: 120" style="flex:1;min-width:130px">' +
           '</div>' +
           '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">' +
             '<input type="text" class="e-phone" inputmode="numeric" maxlength="4" value="' + esc(s.phone4||'') + '" placeholder="전화 뒤4" style="flex:1;min-width:90px">' +
@@ -1156,6 +1263,8 @@ table.lt .muted{color:#b3b9c4}
       weekly: Number(box.querySelector('.e-weekly').value),
       days: days,
       phone4: box.querySelector('.e-phone').value.replace(/\D/g,'').slice(-4),
+      grade: box.querySelector('.e-grade').value.trim(),
+      minutes: Math.max(0, Math.round(Number(box.querySelector('.e-min').value)) || 0),
       discount: box.querySelector('.e-disc').value,
       memo: box.querySelector('.e-memo').value.trim(),
       status: cur ? cur.status : '재원'
@@ -1173,7 +1282,8 @@ table.lt .muted{color:#b3b9c4}
     if(nextStatus === '퇴원' && !confirm(cur.name + ' 학생을 퇴원으로 바꿀까요? 기록은 그대로 남습니다.')) return;
     postJSON({action:'roster_save', key:ADM_KEY, student:{
       id: sid, name: cur.name, dept: cur.dept, course: cur.course, weekly: cur.weekly, days: cur.days,
-      phone4: cur.phone4, discount: cur.discount, memo: cur.memo, status: nextStatus
+      phone4: cur.phone4, discount: cur.discount, memo: cur.memo, status: nextStatus,
+      grade: cur.grade || '', minutes: cur.minutes || 0
     }}).then(function(r){
       if(r && r.ok){ toast(nextStatus === '퇴원' ? '퇴원 처리했어요.' : '복원했어요.'); loadAdmin(); }
       else { toast((r && r.error) || '변경하지 못했어요.'); }
@@ -1194,12 +1304,13 @@ table.lt .muted{color:#b3b9c4}
     if(!days){ toast('등원 요일을 골라 주세요.'); return; }
     var st = {
       name: name, dept: $('nDept').value, course: $('nCourse').value, weekly: weekly,
-      days: days, phone4: phone4, discount: $('nDiscount').value, memo: ''
+      days: days, phone4: phone4, discount: $('nDiscount').value, memo: '',
+      grade: $('nGrade').value.trim(), minutes: Math.max(0, Math.round(Number($('nMin').value)) || 0)
     };
     postJSON({action:'roster_save', key:ADM_KEY, student: st}).then(function(r){
       if(r && r.ok){
         toast(name + ' 학생을 추가했어요.');
-        $('nName').value = ''; $('nPhone').value = '';
+        $('nName').value = ''; $('nPhone').value = ''; $('nGrade').value = ''; $('nMin').value = '';
         Array.prototype.forEach.call($('nDays').querySelectorAll('.chip'), function(b){ b.classList.remove('on'); });
         loadAdmin();
       } else { toast((r && r.error) || '추가하지 못했어요.'); }
@@ -1554,6 +1665,177 @@ table.lt .muted{color:#b3b9c4}
     }).catch(function(){ btn.disabled = false; toast('연결이 잠시 불안정해요.'); });
   }
 
+  /* ============================================================
+     월별 출석표 — 1~31일 가로 달력 격자 · A4 인쇄
+  ============================================================ */
+  function gridDays(ym){
+    var y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
+    var n = new Date(y, m, 0).getDate();
+    var out = [];
+    for(var d=1; d<=n; d++){
+      var ds = ym + '-' + pad2(d);
+      var w = new Date(y, m-1, d).getDay();
+      out.push({d:d, date:ds, dow:w});
+    }
+    return out;
+  }
+  function grGrade(s){ return s.grade ? s.grade : (s.dept || ''); }
+  function grLogs(sid, date){ return ADM.logs.filter(function(l){ return l.sid === sid && l.date === date; }); }
+  function grBaseState(sid, date){
+    var logs = grLogs(sid, date);
+    if(!logs.length) return '';
+    if(logs.some(function(l){ return l.type === '결석'; })) return 'X';
+    if(logs.some(function(l){ return l.type === '보강'; })) return 'B';
+    var reg = logs.filter(function(l){ return l.type === '정규'; });
+    if(reg.length) return reg.some(function(l){ return l.note === '지각'; }) ? 'L' : 'O';
+    return '';
+  }
+  var GR_SYM = {O:'○', X:'×', B:'△', L:'◇'};
+  var GR_CLS = {O:'o', X:'x', B:'b', L:'l'};
+
+  function grList(kind){
+    var list = ADM.roster.filter(function(s){ return s.status !== '퇴원'; });
+    if(kind === '초등' || kind === 'print-초등') list = list.filter(function(s){ return s.dept === '초등'; });
+    else if(kind === '중등') list = list.filter(function(s){ return s.dept === '중등'; });
+    else if(kind === '고등') list = list.filter(function(s){ return s.dept === '고등'; });
+    else if(kind === 'print-중고등') list = list.filter(function(s){ return s.dept === '중등' || s.dept === '고등'; });
+    list.sort(function(a,b){
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    return list;
+  }
+
+  function renderGrid(){
+    if(!$('grTable')) return;
+    var ym = GRID.ym || '2027-01';
+    var days = gridDays(ym);
+    var y = ym.slice(0,4), mm = Number(ym.slice(5,7));
+    $('grYmText').textContent = ym;
+    $('grYmPick').value = ym;
+    var list = grList(GRID.dept || '');
+    if(!list.length){
+      $('grTable').innerHTML = '<tr><td class="empty" style="padding:24px">표시할 학생이 없어요.</td></tr>';
+      $('grSummary').textContent = '';
+      return;
+    }
+    var head = '<thead><tr>' +
+      '<th rowspan="2" style="width:28px">순번</th><th rowspan="2" style="text-align:left;padding-left:5px;min-width:70px">이름</th><th rowspan="2" style="width:44px">학년</th><th rowspan="2" style="width:44px">시간(분)</th><th rowspan="2" style="width:54px">요일</th>' +
+      days.map(function(x){ return '<th>' + x.d + '</th>'; }).join('') +
+      '<th rowspan="2" style="width:28px">출석</th><th rowspan="2" style="width:28px">결석</th><th rowspan="2" style="width:28px">보강</th></tr><tr>' +
+      days.map(function(x){
+        var cls = x.dow === 0 ? 'sun' : (x.dow === 6 ? 'sat' : '');
+        return '<th class="' + cls + '" style="font-size:10.5px">' + WD[x.dow] + '</th>';
+      }).join('') + '</tr></thead>';
+    var body = list.map(function(s, idx){
+      var cnt = {O:0, X:0, B:0, L:0};
+      var cells = days.map(function(x){
+        var st = grBaseState(s.id, x.date);
+        if(st) cnt[st]++;
+        var sp = grLogs(s.id, x.date).some(function(l){ return l.type === '특강'; });
+        var cls = 'dcol' + (x.dow === 0 ? ' sunbg' : (x.dow === 6 ? ' satbg' : ''));
+        var inner = st ? '<span class="mk ' + GR_CLS[st] + '">' + GR_SYM[st] + '</span>' : '';
+        if(sp) inner += '<span class="sp">특</span>';
+        return '<td class="' + cls + '" data-sid="' + esc(s.id) + '" data-date="' + x.date + '">' + inner + '</td>';
+      }).join('');
+      var att = cnt.O + cnt.L;
+      return '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td class="nm">' + deptBadge(s.dept) + ' ' + esc(s.name) + '</td>' +
+        '<td class="wd">' + esc(grGrade(s)) + '</td>' +
+        '<td class="wd">' + (s.minutes ? s.minutes : '-') + '</td>' +
+        '<td class="wd">' + esc(s.days || '-') + '</td>' + cells +
+        '<td class="tot' + (att ? '' : ' z') + '">' + (att || '-') + '</td>' +
+        '<td class="tot' + (cnt.X ? '' : ' z') + '">' + (cnt.X || '-') + '</td>' +
+        '<td class="tot' + (cnt.B ? '' : ' z') + '">' + (cnt.B || '-') + '</td>' +
+        '</tr>';
+    }).join('');
+    $('grTable').innerHTML = head + '<tbody>' + body + '</tbody>';
+    $('grSummary').innerHTML = '재원 <b>' + list.length + '명</b> · ' + y + '년 ' + mm + '월 · 합계의 출석에는 ◇지각이 포함됩니다.';
+  }
+
+  function grCycle(sid, date, td){
+    if(td.getAttribute('data-busy') === '1') return;
+    var st = grBaseState(sid, date);
+    var next = ({'':'O','O':'X','X':'B','B':'L','L':''})[st];
+    function post(p){
+      return postJSON({action:'mark', key:ADM_KEY, sid:sid, date:date, type:p.type, on:p.on, note:p.note || ''});
+    }
+    td.setAttribute('data-busy', '1');
+    var chain = Promise.resolve(true);
+    if(st === 'X' && next !== 'X') chain = chain.then(function(ok){ if(!ok) return false; return post({type:'결석', on:false}).then(function(r){ return !!(r && r.ok); }); });
+    if(next === 'O' || next === 'L') chain = chain.then(function(ok){ if(!ok) return false; return post({type:'정규', on:true, note: next === 'L' ? '지각' : ''}).then(function(r){ return !!(r && r.ok); }); });
+    else if(next === 'X') chain = chain.then(function(ok){ if(!ok) return false; return post({type:'결석', on:true}).then(function(r){ return !!(r && r.ok); }); });
+    else if(next === 'B') chain = chain.then(function(ok){ if(!ok) return false; return post({type:'보강', on:true}).then(function(r){ return !!(r && r.ok); }); });
+    else if(next === '') chain = chain.then(function(ok){ if(!ok) return false; return post({type:'정규', on:false}).then(function(r){ return !!(r && r.ok); }); });
+    chain.then(function(ok){
+      td.removeAttribute('data-busy');
+      if(ok){
+        var lbl = next === 'O' ? '출석' : (next === 'X' ? '결석' : (next === 'B' ? '보강' : (next === 'L' ? '지각' : '표시 해제')));
+        toast(date.slice(5) + ' ' + lbl);
+        loadAdmin();
+      } else { toast('저장하지 못했어요.'); }
+    }).catch(function(){ td.removeAttribute('data-busy'); toast('연결이 잠시 불안정해요.'); });
+  }
+
+  /* ---------- A4 가로 인쇄 (수기 체크용 빈 표) ---------- */
+  function printKindsForFilter(){
+    var f = GRID.dept || '';
+    if(f === '초등' || f === 'print-초등') return ['초등'];
+    if(f === '중등' || f === '고등' || f === 'print-중고등') return ['중고등'];
+    return ['초등', '중고등'];
+  }
+  function buildPrintPage(kind, ym){
+    var y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
+    var days = gridDays(ym);
+    var isElem = (kind === '초등');
+    var deptTitle = isElem ? '초등부' : '중·고등·입시';
+    var list = ADM.roster.filter(function(s){
+      if(s.status === '퇴원') return false;
+      return isElem ? s.dept === '초등' : (s.dept === '중등' || s.dept === '고등');
+    });
+    list.sort(function(a,b){
+      return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
+    });
+    var blank = isElem ? 5 : Math.max(3, Math.min(5, 30 - list.length));
+    var cg = '<colgroup><col style="width:5.5mm"><col style="width:18mm"><col style="width:8.5mm"><col style="width:8mm"><col style="width:12mm">' +
+      days.map(function(){ return '<col>'; }).join('') +
+      '<col style="width:8mm"><col style="width:8mm"><col style="width:8mm"></colgroup>';
+    var head = '<thead><tr>' +
+      '<th rowspan="2">순번</th><th rowspan="2">이름</th><th rowspan="2">학년</th><th rowspan="2">시간</th><th rowspan="2">요일</th>' +
+      days.map(function(x){ return '<th>' + x.d + '</th>'; }).join('') +
+      '<th rowspan="2">출석</th><th rowspan="2">결석</th><th rowspan="2">보강</th></tr><tr>' +
+      days.map(function(x){
+        var cls = x.dow === 0 ? 'sun' : (x.dow === 6 ? 'sat' : '');
+        return '<th class="' + cls + '">' + WD[x.dow] + '</th>';
+      }).join('') + '</tr></thead>';
+    function rowHtml(r, idx){
+      var cells = days.map(function(x){
+        var cls = x.dow === 0 ? ' class="sunbg"' : (x.dow === 6 ? ' class="satbg"' : '');
+        return '<td' + cls + '></td>';
+      }).join('');
+      if(!r) return '<tr><td></td><td></td><td></td><td></td><td></td>' + cells + '<td class="tot"></td><td class="tot"></td><td class="tot"></td></tr>';
+      return '<tr><td>' + (idx + 1) + '</td><td class="l">' + esc(r.name) + '</td><td>' + esc(grGrade(r)) + '</td><td>' + (r.minutes ? r.minutes : '') + '</td><td class="wd">' + esc(r.days || '') + '</td>' + cells + '<td class="tot"></td><td class="tot"></td><td class="tot"></td></tr>';
+    }
+    var rows = list.map(function(r, i){ return rowHtml(r, i); }).join('');
+    for(var b=0; b<blank; b++) rows += rowHtml(null, 0);
+    return '<div class="print-page ' + (isElem ? 'elem' : 'midhigh') + '">' +
+      '<div class="pp-head">' +
+        '<div class="pp-title"><img src="assets/logo-mark.png" alt=""><span>예일미술학원</span> <span class="pp-sub">' + y + '년 ' + m + '월 월별 출석부</span></div>' +
+        '<div class="pp-dept">' + deptTitle + '</div>' +
+        '<div class="pp-legend">○ 출석 &nbsp;× 결석 &nbsp;△ 보강 &nbsp;◇ 지각</div>' +
+      '</div>' +
+      '<table class="pt">' + cg + head + '<tbody>' + rows + '</tbody></table>' +
+      '<div class="pp-foot"><span>청라예일미술학원 · ' + y + '년 ' + m + '월</span><span>합계(출석 · 결석 · 보강)는 오른쪽 끝 칸에 적습니다.</span></div>' +
+    '</div>';
+  }
+  function doGridPrint(){
+    if(!ADM.roster.length){ toast('명단을 불러온 뒤 다시 눌러 주세요.'); return; }
+    var html = printKindsForFilter().map(function(k){ return buildPrintPage(k, GRID.ym); }).join('');
+    $('printRoot').innerHTML = html;
+    toast('인쇄 창에서 A4 · 가로 · 대상 “PDF로 저장”을 고르세요');
+    setTimeout(function(){ try{ window.print(); }catch(e){} }, 80);
+  }
+
   /* ---------- 시작 (원장) ---------- */
   function bindSegOn(rootId, attr, cb){
     var root = $(rootId);
@@ -1627,10 +1909,11 @@ table.lt .muted{color:#b3b9c4}
         Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('on'); });
         b.classList.add('on');
         ACTIVE_TAB = b.getAttribute('data-tab');
-        ['today','stats','roster','ledger'].forEach(function(t){ $('tab-' + t).classList.add('hidden'); });
+        ['today','grid','stats','roster','ledger'].forEach(function(t){ $('tab-' + t).classList.add('hidden'); });
         $('tab-' + ACTIVE_TAB).classList.remove('hidden');
-        $('attDeptFilter').classList.toggle('hidden', ACTIVE_TAB === 'ledger');
+        $('attDeptFilter').classList.toggle('hidden', ACTIVE_TAB === 'ledger' || ACTIVE_TAB === 'grid');
         if(ACTIVE_TAB === 'ledger') renderLedger();
+        if(ACTIVE_TAB === 'grid') renderGrid();
       });
     });
 
@@ -1694,6 +1977,23 @@ table.lt .muted{color:#b3b9c4}
         cs.innerHTML = courseOptionsHtml(e.target.value, '');
         cs.value = '';
       }
+    });
+
+    /* 월별 출석표 */
+    $('grPrev').addEventListener('click', function(){ GRID.ym = shiftYm(GRID.ym, -1); renderGrid(); loadAdmin(); });
+    $('grNext').addEventListener('click', function(){ GRID.ym = shiftYm(GRID.ym, 1); renderGrid(); loadAdmin(); });
+    $('grYmPick').addEventListener('change', function(){
+      var v = $('grYmPick').value;
+      if(/^\d{4}-\d{2}$/.test(v)){ GRID.ym = v; renderGrid(); loadAdmin(); }
+    });
+    $('grJumpJan').addEventListener('click', function(){ GRID.ym = '2027-01'; renderGrid(); loadAdmin(); toast('2027년 1월으로 이동'); });
+    bindSegOn('grDeptSeg', 'data-dept', function(v){ GRID.dept = v || ''; renderGrid(); });
+    $('grPrint').addEventListener('click', doGridPrint);
+    $('grTable').addEventListener('click', function(e){
+      var td = e.target.closest('td.dcol'); if(!td) return;
+      var sid = td.getAttribute('data-sid'), date = td.getAttribute('data-date');
+      if(!sid || !date) return;
+      grCycle(sid, date, td);
     });
 
     /* 교육비 장부 */
