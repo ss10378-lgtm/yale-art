@@ -234,11 +234,11 @@ table.gt tr.off td{opacity:.5}
   table.pt thead th.sun{color:#c0392b}
   table.pt thead th.sat{color:#1f4fae}
   table.pt td.l{text-align:left;padding-left:1mm;font-weight:700;font-size:8.3pt;white-space:nowrap;overflow:hidden}
-  table.pt td.wd{font-size:7.2pt}
+  table.pt td.wd{font-size:7pt;white-space:nowrap}
   table.pt td.sunbg{background:#fdf3f2}
   table.pt td.satbg{background:#f2f6fd}
   table.pt td.tot{background:#fafafa}
-  .print-page.elem table.pt tbody td{height:9.2mm}
+  .print-page.elem table.pt tbody td{height:10.4mm}
   .pp-foot{height:4mm;margin-top:.8mm;font-size:6.8pt;color:#555;display:flex;justify-content:space-between}
 }
 </style>
@@ -1797,7 +1797,7 @@ table.gt tr.off td{opacity:.5}
       return deptOrder(a.dept) - deptOrder(b.dept) || String(a.name).localeCompare(String(b.name), 'ko');
     });
     var blank = isElem ? 5 : Math.max(3, Math.min(5, 30 - list.length));
-    var cg = '<colgroup><col style="width:5.5mm"><col style="width:18mm"><col style="width:8.5mm"><col style="width:8mm"><col style="width:12mm">' +
+    var cg = '<colgroup><col style="width:5.5mm"><col style="width:17.5mm"><col style="width:8.5mm"><col style="width:8mm"><col style="width:14.5mm">' +
       days.map(function(){ return '<col>'; }).join('') +
       '<col style="width:8mm"><col style="width:8mm"><col style="width:8mm"></colgroup>';
     var head = '<thead><tr>' +
