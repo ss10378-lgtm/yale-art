@@ -1236,6 +1236,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
       lines.push('· 납부하실 금액: ' + fmt(bill.balance) + '원');
     }
     if(bill.dueDay > 0 && !done) lines.push('· 매월 납입일: ' + bill.dueDay + '일');
+    if(!done) lines.push('• 입금 계좌: 농협 352-1716-9766-23 (예금주: 예일미술학원)');
     if(bill.cashReceipt === '미발행') lines.push('· 현금영수증: 미발행 (요청)');
     else if(bill.cashReceipt === '발행완료') lines.push('· 현금영수증: 발행 완료');
     var dep = bill.depositor || r.depositor;
