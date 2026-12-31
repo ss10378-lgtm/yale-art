@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /counsel-card.html
+Sitemap: https://ss10378-lgtm.github.io/yale-art/sitemap.xml
