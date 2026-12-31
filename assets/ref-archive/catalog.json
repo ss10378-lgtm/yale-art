@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "schools": [
+    {
+      "id": "sangmyung-2027",
+      "name": "상명대학교 (천안)",
+      "year": "2027학년도",
+      "mode": "컬러",
+      "type": "기초디자인 문제은행 1~20번",
+      "items": 60,
+      "combos": 2,
+      "href": "ref-sangmyung-20261231.html",
+      "thumb": "assets/ref-sangmyung-20261231/01-1-badminton.jpg"
+    },
+    {
+      "id": "hanyang-erica-2027",
+      "name": "한양대학교 (ERICA)",
+      "year": "2027학년도",
+      "mode": "흑백",
+      "type": "A·B·C그룹 공개 주제어",
+      "items": 30,
+      "combos": 0,
+      "href": "ref-hanyang-erica-20261231.html",
+      "thumb": "assets/ref-hanyang-erica-20261231/A-1-scissors.jpg"
+    },
+    {
+      "id": "hansei-2027",
+      "name": "한세대학교",
+      "year": "2027학년도",
+      "mode": "컬러",
+      "type": "A·B그룹 공개 주제어",
+      "items": 20,
+      "combos": 0,
+      "href": "ref-hansei-20261231.html",
+      "thumb": "assets/ref-hansei-20261231/a01-springnote.jpg"
+    },
+    {
+      "id": "namseoul-2027",
+      "name": "남서울대학교",
+      "year": "2027학년도",
+      "mode": "컬러",
+      "type": "기초디자인 공개문제 5세트",
+      "items": 10,
+      "combos": 0,
+      "href": "ref-namseoul-20261231.html",
+      "thumb": "assets/ref-namseoul-20261231/01a-tissue.jpg"
+    },
+    {
+      "id": "hanyang-w-2027",
+      "name": "한양여자대학교",
+      "year": "2027학년도",
+      "mode": "컬러",
+      "type": "공개 주제어 6종",
+      "items": 6,
+      "combos": 0,
+      "href": "ref-hanyang-w-20261231.html",
+      "thumb": "assets/ref-hanyang-w-20261231/01-pan.jpg"
+    }
+  ]
+}

@@ -8,4 +8,8 @@ Disallow: /ref-namseoul-20261231.html
 Disallow: /assets/ref-namseoul-20261231/
 Disallow: /ref-hansei-20261231.html
 Disallow: /assets/ref-hansei-20261231/
+Disallow: /ref-archive.html
+Disallow: /assets/ref-archive/
+Disallow: /ref-hanyang-erica-20261231.html
+Disallow: /assets/ref-hanyang-erica-20261231/
 Sitemap: https://ss10378-lgtm.github.io/yale-art/sitemap.xml
