@@ -2,4 +2,10 @@ User-agent: *
 Disallow: /counsel-card.html
 Disallow: /ref-sangmyung-20261231.html
 Disallow: /assets/ref-sangmyung-20261231/
+Disallow: /ref-hanyang-w-20261231.html
+Disallow: /assets/ref-hanyang-w-20261231/
+Disallow: /ref-namseoul-20261231.html
+Disallow: /assets/ref-namseoul-20261231/
+Disallow: /ref-hansei-20261231.html
+Disallow: /assets/ref-hansei-20261231/
 Sitemap: https://ss10378-lgtm.github.io/yale-art/sitemap.xml
