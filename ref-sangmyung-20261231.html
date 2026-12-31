@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F213A">
-<title>상명대 기초디자인 1~4번 실사 시점·연출 참고자료 · 청라예일미술학원</title>
+<title>상명대학교 기초디자인 1~20번 · 실사 시점·연출 참고자료 60종 · 청라예일미술학원</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <style>
 :root{--navy:#0F213A;--navy2:#0B1829;--gold:#C9A45C;--bg:#EEF1F6;--ink:#16273F;--muted:#66768C;--line:#DDE4EE}
@@ -25,8 +25,9 @@ img{-webkit-user-drag:none}
 .tabs-in::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;border:1px solid #C6D1E0;background:#fff;color:#33465F;font:inherit;font-size:13px;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
 .tab .n{font-weight:800;opacity:.7;margin-left:2px}
-.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.tab[aria-pressed="true"] .n{color:var(--gold);opacity:1}
+.tab[aria-pressed="true"],.tab.solo{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab[aria-pressed="true"] .n,.tab.solo .n{color:var(--gold);opacity:1}
+.tab.solo{display:inline-block;cursor:default}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 28px}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(15,33,58,.06)}
@@ -36,11 +37,14 @@ img{-webkit-user-drag:none}
 .ct{min-width:0}
 .ct h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
 .ct p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600;line-height:1.35}
-.shot{position:relative;background:#fff;border-top:1px solid #EDF1F7}
+.shot{background:#fff;border-top:1px solid #EDF1F7}
 .shot>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;cursor:zoom-in}
-.acts{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
-.act{display:inline-flex;align-items:center;gap:4px;background:rgba(15,33,58,.92);color:#fff;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(15,33,58,.28);line-height:1.1}
-.act.gold{background:rgba(201,164,92,.97);color:#1D1708}
+/* 확대·저장 버튼은 이미지 위에 띄우지 않고 이미지 아래 별도 바에 배치 (그림 가림 방지) */
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#F7F9FC;border-top:1px solid #EDF1F7}
+.cfoot .lbl{min-width:0;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:6px;flex:0 0 auto}
+.act{display:inline-flex;align-items:center;gap:4px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;line-height:1.1}
+.act.gold{background:var(--gold);color:#1D1708}
 .act svg{width:13px;height:13px;flex:0 0 auto;display:block}
 .ft{background:var(--navy);color:#C2D0E4;padding:22px 18px calc(24px + env(safe-area-inset-bottom));margin-top:6px}
 .ft-in{max-width:920px;margin:0 auto}
@@ -64,7 +68,7 @@ img{-webkit-user-drag:none}
 .lb-nav.next{right:8px}
 .lb-nav[disabled]{opacity:.3;cursor:default}
 .lb-count{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(8,17,32,.72);border:1px solid rgba(255,255,255,.18);color:#E6EEF9;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;letter-spacing:.04em;pointer-events:none;z-index:3}
-.lb-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(8,17,32,.72);color:#C9D6E8;font-size:11px;font-weight:600;padding:4px 11px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:3;opacity:1;transition:opacity .3s}
+.lb-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(8,17,32,.72);color:#C9D6E8;font-size:11px;font-weight:600;padding:4px 11px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:3;opacity:1;transition:opacity .3s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .lb-hint.off{opacity:0}
 .lb-bar{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#0B1829;border-top:1px solid rgba(201,164,92,.35)}
 .lb-btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:12px 6px;font:inherit;font-size:13.5px;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;line-height:1.1;white-space:nowrap}
@@ -86,168 +90,880 @@ img{-webkit-user-drag:none}
   <div class="hd-in">
     <img class="lg" src="assets/logo-lockup.png" alt="예일미술학원">
     <div class="kick">청라예일미술학원 · 실사 시점·연출 참고자료</div>
-    <h1>상명대 기초디자인 1~4번<span>실사 시점·연출 참고자료 · 12종</span></h1>
-    <p class="hint">이미지를 탭하면 크게 볼 수 있습니다. 화면 우하단 <b>확대</b>·<b>저장</b> 버튼을 눌러도 됩니다.</p>
+    <h1>상명대학교 기초디자인 1~20번<span>실사 시점·연출 참고자료 · 60종</span></h1>
+    <p class="hint">이미지를 탭하면 크게 볼 수 있습니다. 각 카드 아래 <b>확대</b>·<b>저장</b> 버튼을 눌러도 됩니다.</p>
   </div>
 </header>
 
 <nav class="tabs" aria-label="번호별 필터">
   <div class="tabs-in" role="group">
-    <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">(12)</span></button>
+    <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">(60)</span></button>
     <button class="tab" type="button" data-filter="1" aria-pressed="false">1번</button>
     <button class="tab" type="button" data-filter="2" aria-pressed="false">2번</button>
     <button class="tab" type="button" data-filter="3" aria-pressed="false">3번</button>
     <button class="tab" type="button" data-filter="4" aria-pressed="false">4번</button>
+    <button class="tab" type="button" data-filter="5" aria-pressed="false">5번</button>
+    <button class="tab" type="button" data-filter="6" aria-pressed="false">6번</button>
+    <button class="tab" type="button" data-filter="7" aria-pressed="false">7번</button>
+    <button class="tab" type="button" data-filter="8" aria-pressed="false">8번</button>
+    <button class="tab" type="button" data-filter="9" aria-pressed="false">9번</button>
+    <button class="tab" type="button" data-filter="10" aria-pressed="false">10번</button>
+    <button class="tab" type="button" data-filter="11" aria-pressed="false">11번</button>
+    <button class="tab" type="button" data-filter="12" aria-pressed="false">12번</button>
+    <button class="tab" type="button" data-filter="13" aria-pressed="false">13번</button>
+    <button class="tab" type="button" data-filter="14" aria-pressed="false">14번</button>
+    <button class="tab" type="button" data-filter="15" aria-pressed="false">15번</button>
+    <button class="tab" type="button" data-filter="16" aria-pressed="false">16번</button>
+    <button class="tab" type="button" data-filter="17" aria-pressed="false">17번</button>
+    <button class="tab" type="button" data-filter="18" aria-pressed="false">18번</button>
+    <button class="tab" type="button" data-filter="19" aria-pressed="false">19번</button>
+    <button class="tab" type="button" data-filter="20" aria-pressed="false">20번</button>
   </div>
 </nav>
 
 <main class="wrap">
   <div class="grid" id="grid">
-
     <article class="card" data-no="1" data-badge="1-1" data-name="배드민턴 라켓" data-sub="파손 · 끊어짐 · 테이프 풀림"
-      data-src="assets/ref-sangmyung-20261231/01-badminton.jpg" data-dl="상명대_1번_01_배드민턴라켓.jpg">
+      data-src="assets/ref-sangmyung-20261231/01-1-badminton.jpg" data-dl="상명대_1-1_배드민턴라켓.jpg">
       <div class="chead"><span class="badge">1-1</span><div class="ct"><h2>배드민턴 라켓</h2><p>파손 · 끊어짐 · 테이프 풀림</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/01-badminton.jpg" alt="상명대 1번 배드민턴 라켓 시점·연출 실사 참고자료" width="1152" height="864" decoding="async">
+        <img src="assets/ref-sangmyung-20261231/01-1-badminton.jpg" alt="상명대 1번 배드민턴 라켓 시점·연출 실사 참고자료" width="1152" height="864" decoding="async">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="배드민턴 라켓 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/01-badminton.jpg" download="상명대_1번_01_배드민턴라켓.jpg" aria-label="배드민턴 라켓 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/01-1-badminton.jpg" download="상명대_1-1_배드민턴라켓.jpg" aria-label="배드민턴 라켓 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="1" data-badge="1-2" data-name="노란 스펀지" data-sub="비틀기 · 찢김 · 수세미 분리"
-      data-src="assets/ref-sangmyung-20261231/02-sponge.jpg" data-dl="상명대_1번_02_노란스펀지.jpg">
+      data-src="assets/ref-sangmyung-20261231/01-2-sponge.jpg" data-dl="상명대_1-2_노란스펀지.jpg">
       <div class="chead"><span class="badge">1-2</span><div class="ct"><h2>노란 스펀지</h2><p>비틀기 · 찢김 · 수세미 분리</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/02-sponge.jpg" alt="상명대 1번 노란 스펀지 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/01-2-sponge.jpg" alt="상명대 1번 노란 스펀지 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="노란 스펀지 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/02-sponge.jpg" download="상명대_1번_02_노란스펀지.jpg" aria-label="노란 스펀지 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/01-2-sponge.jpg" download="상명대_1-2_노란스펀지.jpg" aria-label="노란 스펀지 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="1" data-badge="1-3" data-name="셔틀콕" data-sub="찌그러짐 · 격자 파손 · 머리 분리"
-      data-src="assets/ref-sangmyung-20261231/03-shuttlecock.jpg" data-dl="상명대_1번_03_셔틀콕.jpg">
+      data-src="assets/ref-sangmyung-20261231/01-3-shuttlecock.jpg" data-dl="상명대_1-3_셔틀콕.jpg">
       <div class="chead"><span class="badge">1-3</span><div class="ct"><h2>셔틀콕</h2><p>찌그러짐 · 격자 파손 · 머리 분리</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/03-shuttlecock.jpg" alt="상명대 1번 셔틀콕 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/01-3-shuttlecock.jpg" alt="상명대 1번 셔틀콕 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="셔틀콕 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/03-shuttlecock.jpg" download="상명대_1번_03_셔틀콕.jpg" aria-label="셔틀콕 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/01-3-shuttlecock.jpg" download="상명대_1-3_셔틀콕.jpg" aria-label="셔틀콕 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="2" data-badge="2-1" data-name="검정 3구 멀티탭" data-sub="케이스 분해 · 전선 단선 · 플러그 파손"
-      data-src="assets/ref-sangmyung-20261231/04-multitap.jpg" data-dl="상명대_2번_01_멀티탭.jpg">
+      data-src="assets/ref-sangmyung-20261231/02-1-multitap.jpg" data-dl="상명대_2-1_멀티탭.jpg">
       <div class="chead"><span class="badge">2-1</span><div class="ct"><h2>검정 3구 멀티탭</h2><p>케이스 분해 · 전선 단선 · 플러그 파손</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/04-multitap.jpg" alt="상명대 2번 검정 3구 멀티탭 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/02-1-multitap.jpg" alt="상명대 2번 검정 3구 멀티탭 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="검정 3구 멀티탭 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/04-multitap.jpg" download="상명대_2번_01_멀티탭.jpg" aria-label="검정 3구 멀티탭 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/02-1-multitap.jpg" download="상명대_2-1_멀티탭.jpg" aria-label="검정 3구 멀티탭 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="2" data-badge="2-2" data-name="돋보기" data-sub="렌즈 균열 · 유리 파편 · 손잡이 파손"
-      data-src="assets/ref-sangmyung-20261231/05-magnifier.jpg" data-dl="상명대_2번_02_돋보기.jpg">
+      data-src="assets/ref-sangmyung-20261231/02-2-magnifier.jpg" data-dl="상명대_2-2_돋보기.jpg">
       <div class="chead"><span class="badge">2-2</span><div class="ct"><h2>돋보기</h2><p>렌즈 균열 · 유리 파편 · 손잡이 파손</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/05-magnifier.jpg" alt="상명대 2번 돋보기 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/02-2-magnifier.jpg" alt="상명대 2번 돋보기 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="돋보기 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/05-magnifier.jpg" download="상명대_2번_02_돋보기.jpg" aria-label="돋보기 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/02-2-magnifier.jpg" download="상명대_2-2_돋보기.jpg" aria-label="돋보기 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="2" data-badge="2-3" data-name="청록 깃털 펜" data-sub="깃털 찢김 · 대롱 절단 · 펜촉 분리"
-      data-src="assets/ref-sangmyung-20261231/06-featherpen.jpg" data-dl="상명대_2번_03_깃털펜.jpg">
+      data-src="assets/ref-sangmyung-20261231/02-3-featherpen.jpg" data-dl="상명대_2-3_깃털펜.jpg">
       <div class="chead"><span class="badge">2-3</span><div class="ct"><h2>청록 깃털 펜</h2><p>깃털 찢김 · 대롱 절단 · 펜촉 분리</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/06-featherpen.jpg" alt="상명대 2번 청록 깃털 펜 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/02-3-featherpen.jpg" alt="상명대 2번 청록 깃털 펜 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="청록 깃털 펜 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/06-featherpen.jpg" download="상명대_2번_03_깃털펜.jpg" aria-label="청록 깃털 펜 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/02-3-featherpen.jpg" download="상명대_2-3_깃털펜.jpg" aria-label="청록 깃털 펜 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="3" data-badge="3-1" data-name="다트 화살" data-sub="부품 분해 · 촉 휨 · 날개 찢김"
-      data-src="assets/ref-sangmyung-20261231/07-dart.jpg" data-dl="상명대_3번_01_다트화살.jpg">
+      data-src="assets/ref-sangmyung-20261231/03-1-dart.jpg" data-dl="상명대_3-1_다트화살.jpg">
       <div class="chead"><span class="badge">3-1</span><div class="ct"><h2>다트 화살</h2><p>부품 분해 · 촉 휨 · 날개 찢김</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/07-dart.jpg" alt="상명대 3번 다트 화살 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/03-1-dart.jpg" alt="상명대 3번 다트 화살 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="다트 화살 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/07-dart.jpg" download="상명대_3번_01_다트화살.jpg" aria-label="다트 화살 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/03-1-dart.jpg" download="상명대_3-1_다트화살.jpg" aria-label="다트 화살 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="3" data-badge="3-2" data-name="탁구 라켓 · 공" data-sub="러버 벗겨짐 · 손잡이 파손 · 공 찌그러짐·분리"
-      data-src="assets/ref-sangmyung-20261231/08-pingpong.jpg" data-dl="상명대_3번_02_탁구라켓공.jpg">
+      data-src="assets/ref-sangmyung-20261231/03-2-pingpong.jpg" data-dl="상명대_3-2_탁구라켓공.jpg">
       <div class="chead"><span class="badge">3-2</span><div class="ct"><h2>탁구 라켓 · 공</h2><p>러버 벗겨짐 · 손잡이 파손 · 공 찌그러짐·분리</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/08-pingpong.jpg" alt="상명대 3번 탁구 라켓과 공 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/03-2-pingpong.jpg" alt="상명대 3번 탁구 라켓 · 공 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
-          <button class="act" type="button" aria-label="탁구 라켓과 공 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/08-pingpong.jpg" download="상명대_3번_02_탁구라켓공.jpg" aria-label="탁구 라켓과 공 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <button class="act" type="button" aria-label="탁구 라켓 · 공 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/03-2-pingpong.jpg" download="상명대_3-2_탁구라켓공.jpg" aria-label="탁구 라켓 · 공 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="3" data-badge="3-3" data-name="삼각 플라스크" data-sub="출렁임 · 쏟아짐 · 균열 · 유리 파손"
-      data-src="assets/ref-sangmyung-20261231/09-flask.jpg" data-dl="상명대_3번_03_삼각플라스크.jpg">
+      data-src="assets/ref-sangmyung-20261231/03-3-flask.jpg" data-dl="상명대_3-3_삼각플라스크.jpg">
       <div class="chead"><span class="badge">3-3</span><div class="ct"><h2>삼각 플라스크</h2><p>출렁임 · 쏟아짐 · 균열 · 유리 파손</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/09-flask.jpg" alt="상명대 3번 삼각 플라스크 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/03-3-flask.jpg" alt="상명대 3번 삼각 플라스크 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="삼각 플라스크 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/09-flask.jpg" download="상명대_3번_03_삼각플라스크.jpg" aria-label="삼각 플라스크 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/03-3-flask.jpg" download="상명대_3-3_삼각플라스크.jpg" aria-label="삼각 플라스크 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="4" data-badge="4-1" data-name="쪼리 슬리퍼" data-sub="꺾임 · 끈 빠짐 · 단면 절단 · 밑창 들뜸"
-      data-src="assets/ref-sangmyung-20261231/10-flipflop.jpg" data-dl="상명대_4번_01_쪼리슬리퍼.jpg">
+      data-src="assets/ref-sangmyung-20261231/04-1-flipflop.jpg" data-dl="상명대_4-1_쪼리슬리퍼.jpg">
       <div class="chead"><span class="badge">4-1</span><div class="ct"><h2>쪼리 슬리퍼</h2><p>꺾임 · 끈 빠짐 · 단면 절단 · 밑창 들뜸</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/10-flipflop.jpg" alt="상명대 4번 쪼리 슬리퍼 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/04-1-flipflop.jpg" alt="상명대 4번 쪼리 슬리퍼 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="쪼리 슬리퍼 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/10-flipflop.jpg" download="상명대_4번_01_쪼리슬리퍼.jpg" aria-label="쪼리 슬리퍼 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/04-1-flipflop.jpg" download="상명대_4-1_쪼리슬리퍼.jpg" aria-label="쪼리 슬리퍼 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="4" data-badge="4-2" data-name="투명 백열전구" data-sub="균열 · 유리 파열 · 소켓 분리"
-      data-src="assets/ref-sangmyung-20261231/11-bulb.jpg" data-dl="상명대_4번_02_백열전구.jpg">
+      data-src="assets/ref-sangmyung-20261231/04-2-bulb.jpg" data-dl="상명대_4-2_백열전구.jpg">
       <div class="chead"><span class="badge">4-2</span><div class="ct"><h2>투명 백열전구</h2><p>균열 · 유리 파열 · 소켓 분리</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/11-bulb.jpg" alt="상명대 4번 투명 백열전구 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/04-2-bulb.jpg" alt="상명대 4번 투명 백열전구 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="투명 백열전구 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/11-bulb.jpg" download="상명대_4번_02_백열전구.jpg" aria-label="투명 백열전구 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/04-2-bulb.jpg" download="상명대_4-2_백열전구.jpg" aria-label="투명 백열전구 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
     <article class="card" data-no="4" data-badge="4-3" data-name="원목 기차" data-sub="전복 · 완전 분해 · 나무 파손"
-      data-src="assets/ref-sangmyung-20261231/12-train.jpg" data-dl="상명대_4번_03_원목기차.jpg">
+      data-src="assets/ref-sangmyung-20261231/04-3-train.jpg" data-dl="상명대_4-3_원목기차.jpg">
       <div class="chead"><span class="badge">4-3</span><div class="ct"><h2>원목 기차</h2><p>전복 · 완전 분해 · 나무 파손</p></div></div>
       <div class="shot">
-        <img src="assets/ref-sangmyung-20261231/12-train.jpg" alt="상명대 4번 원목 기차 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+        <img src="assets/ref-sangmyung-20261231/04-3-train.jpg" alt="상명대 4번 원목 기차 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
         <div class="acts">
           <button class="act" type="button" aria-label="원목 기차 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
-          <a class="act gold" href="assets/ref-sangmyung-20261231/12-train.jpg" download="상명대_4번_03_원목기차.jpg" aria-label="원목 기차 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/04-3-train.jpg" download="상명대_4-3_원목기차.jpg" aria-label="원목 기차 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
         </div>
       </div>
     </article>
-
+    <article class="card" data-no="5" data-badge="5-1" data-name="파란 페인트 롤러" data-sub="롤 털 풀림 · 철사 휨 · 손잡이 분리 · 물감 묻음"
+      data-src="assets/ref-sangmyung-20261231/05-1-paintroller.jpg" data-dl="상명대_5-1_페인트롤러.jpg">
+      <div class="chead"><span class="badge">5-1</span><div class="ct"><h2>파란 페인트 롤러</h2><p>롤 털 풀림 · 철사 휨 · 손잡이 분리 · 물감 묻음</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/05-1-paintroller.jpg" alt="상명대 5번 파란 페인트 롤러 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="파란 페인트 롤러 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/05-1-paintroller.jpg" download="상명대_5-1_페인트롤러.jpg" aria-label="파란 페인트 롤러 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="5" data-badge="5-2" data-name="금속 핸드 톱" data-sub="날 휨 · 두 동강 · 이빨 결손 · 손잡이 분리"
+      data-src="assets/ref-sangmyung-20261231/05-2-handsaw.jpg" data-dl="상명대_5-2_핸드톱.jpg">
+      <div class="chead"><span class="badge">5-2</span><div class="ct"><h2>금속 핸드 톱</h2><p>날 휨 · 두 동강 · 이빨 결손 · 손잡이 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/05-2-handsaw.jpg" alt="상명대 5번 금속 핸드 톱 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="금속 핸드 톱 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/05-2-handsaw.jpg" download="상명대_5-2_핸드톱.jpg" aria-label="금속 핸드 톱 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="5" data-badge="5-3" data-name="귤" data-sub="껍질 벗김 · 쪽 분리 · 반 단면 · 껍질 말림"
+      data-src="assets/ref-sangmyung-20261231/05-3-tangerine.jpg" data-dl="상명대_5-3_귤.jpg">
+      <div class="chead"><span class="badge">5-3</span><div class="ct"><h2>귤</h2><p>껍질 벗김 · 쪽 분리 · 반 단면 · 껍질 말림</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/05-3-tangerine.jpg" alt="상명대 5번 귤 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="귤 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/05-3-tangerine.jpg" download="상명대_5-3_귤.jpg" aria-label="귤 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="6" data-badge="6-1" data-name="검정 뿔테 안경" data-sub="다리 분리 · 브리지 부러짐 · 렌즈 금 · 알 빠짐"
+      data-src="assets/ref-sangmyung-20261231/06-1-glasses.jpg" data-dl="상명대_6-1_검정뿔테안경.jpg">
+      <div class="chead"><span class="badge">6-1</span><div class="ct"><h2>검정 뿔테 안경</h2><p>다리 분리 · 브리지 부러짐 · 렌즈 금 · 알 빠짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/06-1-glasses.jpg" alt="상명대 6번 검정 뿔테 안경 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="검정 뿔테 안경 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/06-1-glasses.jpg" download="상명대_6-1_검정뿔테안경.jpg" aria-label="검정 뿔테 안경 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="6" data-badge="6-2" data-name="노란 줄 메모지 · 압정" data-sub="모서리 말림 · 찢김 · 구겨진 종이 · 압정 핀 분리"
+      data-src="assets/ref-sangmyung-20261231/06-2-memopushpin.jpg" data-dl="상명대_6-2_노란메모지압정.jpg">
+      <div class="chead"><span class="badge">6-2</span><div class="ct"><h2>노란 줄 메모지 · 압정</h2><p>모서리 말림 · 찢김 · 구겨진 종이 · 압정 핀 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/06-2-memopushpin.jpg" alt="상명대 6번 노란 줄 메모지 · 압정 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="노란 줄 메모지 · 압정 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/06-2-memopushpin.jpg" download="상명대_6-2_노란메모지압정.jpg" aria-label="노란 줄 메모지 · 압정 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="6" data-badge="6-3" data-name="호두" data-sub="두 쪽 갈라짐 · 껍질 파편 · 속 알맹이 · 빈 껍질"
+      data-src="assets/ref-sangmyung-20261231/06-3-walnut.jpg" data-dl="상명대_6-3_호두.jpg">
+      <div class="chead"><span class="badge">6-3</span><div class="ct"><h2>호두</h2><p>두 쪽 갈라짐 · 껍질 파편 · 속 알맹이 · 빈 껍질</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/06-3-walnut.jpg" alt="상명대 6번 호두 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="호두 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/06-3-walnut.jpg" download="상명대_6-3_호두.jpg" aria-label="호두 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="7" data-badge="7-1" data-name="발레 토슈즈" data-sub="리본 풀림 · 리본 올 뜯김 · 토박스 찌그러짐 · 밑창 들뜸"
+      data-src="assets/ref-sangmyung-20261231/07-1-pointe.jpg" data-dl="상명대_7-1_발레토슈즈.jpg">
+      <div class="chead"><span class="badge">7-1</span><div class="ct"><h2>발레 토슈즈</h2><p>리본 풀림 · 리본 올 뜯김 · 토박스 찌그러짐 · 밑창 들뜸</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/07-1-pointe.jpg" alt="상명대 7번 발레 토슈즈 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="발레 토슈즈 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/07-1-pointe.jpg" download="상명대_7-1_발레토슈즈.jpg" aria-label="발레 토슈즈 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="7" data-badge="7-2" data-name="원형 금속 톱날" data-sub="균열 반파 · 이빨 결손 · 휘어짐 · 겹침"
+      data-src="assets/ref-sangmyung-20261231/07-2-sawblade.jpg" data-dl="상명대_7-2_원형톱날.jpg">
+      <div class="chead"><span class="badge">7-2</span><div class="ct"><h2>원형 금속 톱날</h2><p>균열 반파 · 이빨 결손 · 휘어짐 · 겹침</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/07-2-sawblade.jpg" alt="상명대 7번 원형 금속 톱날 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="원형 금속 톱날 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/07-2-sawblade.jpg" download="상명대_7-2_원형톱날.jpg" aria-label="원형 금속 톱날 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="7" data-badge="7-3" data-name="초코 아이스크림 콘" data-sub="콘 부서짐 · 녹아 흐름 · 반 단면 · 넘어짐"
+      data-src="assets/ref-sangmyung-20261231/07-3-chococone.jpg" data-dl="상명대_7-3_초코아이스크림콘.jpg">
+      <div class="chead"><span class="badge">7-3</span><div class="ct"><h2>초코 아이스크림 콘</h2><p>콘 부서짐 · 녹아 흐름 · 반 단면 · 넘어짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/07-3-chococone.jpg" alt="상명대 7번 초코 아이스크림 콘 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="초코 아이스크림 콘 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/07-3-chococone.jpg" download="상명대_7-3_초코아이스크림콘.jpg" aria-label="초코 아이스크림 콘 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="8" data-badge="8-1" data-name="해바라기" data-sub="꽃잎 탈락 · 줄기 꺾임 · 잎 찢김 · 단면 씨앗"
+      data-src="assets/ref-sangmyung-20261231/08-1-sunflower.jpg" data-dl="상명대_8-1_해바라기.jpg">
+      <div class="chead"><span class="badge">8-1</span><div class="ct"><h2>해바라기</h2><p>꽃잎 탈락 · 줄기 꺾임 · 잎 찢김 · 단면 씨앗</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/08-1-sunflower.jpg" alt="상명대 8번 해바라기 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="해바라기 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/08-1-sunflower.jpg" download="상명대_8-1_해바라기.jpg" aria-label="해바라기 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="8" data-badge="8-2" data-name="깨진 달걀 껍데기" data-sub="두 쪽 · 속 막 · 톱니 균열 · 파편"
+      data-src="assets/ref-sangmyung-20261231/08-2-eggshell.jpg" data-dl="상명대_8-2_깨진달걀껍데기.jpg">
+      <div class="chead"><span class="badge">8-2</span><div class="ct"><h2>깨진 달걀 껍데기</h2><p>두 쪽 · 속 막 · 톱니 균열 · 파편</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/08-2-eggshell.jpg" alt="상명대 8번 깨진 달걀 껍데기 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="깨진 달걀 껍데기 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/08-2-eggshell.jpg" download="상명대_8-2_깨진달걀껍데기.jpg" aria-label="깨진 달걀 껍데기 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="8" data-badge="8-3" data-name="노란머리 앵무새" data-sub="정면·측면·후면 · 날개 펼침 비행 · 뒤돌아보기 · 발톱"
+      data-src="assets/ref-sangmyung-20261231/08-3-parrot.jpg" data-dl="상명대_8-3_앵무새.jpg">
+      <div class="chead"><span class="badge">8-3</span><div class="ct"><h2>노란머리 앵무새</h2><p>정면·측면·후면 · 날개 펼침 비행 · 뒤돌아보기 · 발톱</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/08-3-parrot.jpg" alt="상명대 8번 노란머리 앵무새 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="노란머리 앵무새 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/08-3-parrot.jpg" download="상명대_8-3_앵무새.jpg" aria-label="노란머리 앵무새 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="9" data-badge="9-1" data-name="황금 벼 이삭" data-sub="휨 · 낟알 탈락 · 왕겨 벗김 · 단면"
+      data-src="assets/ref-sangmyung-20261231/09-1-rice.jpg" data-dl="상명대_9-1_벼.jpg">
+      <div class="chead"><span class="badge">9-1</span><div class="ct"><h2>황금 벼 이삭</h2><p>휨 · 낟알 탈락 · 왕겨 벗김 · 단면</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/09-1-rice.jpg" alt="상명대 9번 황금 벼 이삭 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="황금 벼 이삭 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/09-1-rice.jpg" download="상명대_9-1_벼.jpg" aria-label="황금 벼 이삭 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="9" data-badge="9-2" data-name="은색 동전 2개" data-sub="겹침 · 세움 · 반파 · 휨"
+      data-src="assets/ref-sangmyung-20261231/09-2-coin.jpg" data-dl="상명대_9-2_은색동전.jpg">
+      <div class="chead"><span class="badge">9-2</span><div class="ct"><h2>은색 동전 2개</h2><p>겹침 · 세움 · 반파 · 휨</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/09-2-coin.jpg" alt="상명대 9번 은색 동전 2개 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="은색 동전 2개 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/09-2-coin.jpg" download="상명대_9-2_은색동전.jpg" aria-label="은색 동전 2개 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="9" data-badge="9-3" data-name="둥근 선인장" data-sub="반 단면 · 껍질 벗김 · 가시 · 잘린 조각"
+      data-src="assets/ref-sangmyung-20261231/09-3-cactus.jpg" data-dl="상명대_9-3_선인장.jpg">
+      <div class="chead"><span class="badge">9-3</span><div class="ct"><h2>둥근 선인장</h2><p>반 단면 · 껍질 벗김 · 가시 · 잘린 조각</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/09-3-cactus.jpg" alt="상명대 9번 둥근 선인장 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="둥근 선인장 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/09-3-cactus.jpg" download="상명대_9-3_선인장.jpg" aria-label="둥근 선인장 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="10" data-badge="10-1" data-name="은색 나사못" data-sub="정면·측면·머리 · 십자홈 · 나사산 확대"
+      data-src="assets/ref-sangmyung-20261231/10-1-screw.jpg" data-dl="상명대_10-1_나사못.jpg">
+      <div class="chead"><span class="badge">10-1</span><div class="ct"><h2>은색 나사못</h2><p>정면·측면·머리 · 십자홈 · 나사산 확대</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/10-1-screw.jpg" alt="상명대 10번 은색 나사못 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="은색 나사못 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/10-1-screw.jpg" download="상명대_10-1_나사못.jpg" aria-label="은색 나사못 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="10" data-badge="10-2" data-name="가리비 조개껍데기" data-sub="안·밖 면 · 부채꼴 골 · 겹침 · 윗면"
+      data-src="assets/ref-sangmyung-20261231/10-2-scallop.jpg" data-dl="상명대_10-2_가리비.jpg">
+      <div class="chead"><span class="badge">10-2</span><div class="ct"><h2>가리비 조개껍데기</h2><p>안·밖 면 · 부채꼴 골 · 겹침 · 윗면</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/10-2-scallop.jpg" alt="상명대 10번 가리비 조개껍데기 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="가리비 조개껍데기 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/10-2-scallop.jpg" download="상명대_10-2_가리비.jpg" aria-label="가리비 조개껍데기 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="10" data-badge="10-3" data-name="도토리" data-sub="도토리·깍정이 · 분리 · 단면 · 뒤집힘"
+      data-src="assets/ref-sangmyung-20261231/10-3-acorn.jpg" data-dl="상명대_10-3_도토리.jpg">
+      <div class="chead"><span class="badge">10-3</span><div class="ct"><h2>도토리</h2><p>도토리·깍정이 · 분리 · 단면 · 뒤집힘</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/10-3-acorn.jpg" alt="상명대 10번 도토리 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="도토리 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/10-3-acorn.jpg" download="상명대_10-3_도토리.jpg" aria-label="도토리 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="11" data-badge="11-1" data-name="쪽파" data-sub="송송 썰기 · 매듭 묶기 · 잎 찢김 · 뿌리"
+      data-src="assets/ref-sangmyung-20261231/11-1-scallion.jpg" data-dl="상명대_11-1_쪽파.jpg">
+      <div class="chead"><span class="badge">11-1</span><div class="ct"><h2>쪽파</h2><p>송송 썰기 · 매듭 묶기 · 잎 찢김 · 뿌리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/11-1-scallion.jpg" alt="상명대 11번 쪽파 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="쪽파 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/11-1-scallion.jpg" download="상명대_11-1_쪽파.jpg" aria-label="쪽파 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="11" data-badge="11-2" data-name="스프링 메모장 · 볼펜" data-sub="종이 구김·찢김 · 스프링 풀림 · 볼펜 분해"
+      data-src="assets/ref-sangmyung-20261231/11-2-springmemo.jpg" data-dl="상명대_11-2_스프링메모장펜.jpg">
+      <div class="chead"><span class="badge">11-2</span><div class="ct"><h2>스프링 메모장 · 볼펜</h2><p>종이 구김·찢김 · 스프링 풀림 · 볼펜 분해</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/11-2-springmemo.jpg" alt="상명대 11번 스프링 메모장 · 볼펜 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="스프링 메모장 · 볼펜 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/11-2-springmemo.jpg" download="상명대_11-2_스프링메모장펜.jpg" aria-label="스프링 메모장 · 볼펜 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="11" data-badge="11-3" data-name="옥수수 알갱이" data-sub="반 단면 · 으깨짐 · 흩어짐 · 껍질 벗김"
+      data-src="assets/ref-sangmyung-20261231/11-3-corn.jpg" data-dl="상명대_11-3_옥수수알갱이.jpg">
+      <div class="chead"><span class="badge">11-3</span><div class="ct"><h2>옥수수 알갱이</h2><p>반 단면 · 으깨짐 · 흩어짐 · 껍질 벗김</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/11-3-corn.jpg" alt="상명대 11번 옥수수 알갱이 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="옥수수 알갱이 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/11-3-corn.jpg" download="상명대_11-3_옥수수알갱이.jpg" aria-label="옥수수 알갱이 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="12" data-badge="12-1" data-name="노란 리본" data-sub="매듭 풀림 · 흐르는 흐름 · 꼬임 · 끝 올 풀림"
+      data-src="assets/ref-sangmyung-20261231/12-1-ribbon.jpg" data-dl="상명대_12-1_노란리본.jpg">
+      <div class="chead"><span class="badge">12-1</span><div class="ct"><h2>노란 리본</h2><p>매듭 풀림 · 흐르는 흐름 · 꼬임 · 끝 올 풀림</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/12-1-ribbon.jpg" alt="상명대 12번 노란 리본 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="노란 리본 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/12-1-ribbon.jpg" download="상명대_12-1_노란리본.jpg" aria-label="노란 리본 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="12" data-badge="12-2" data-name="A4 색용지 · 클립" data-sub="부채꼴 펼침 · 구김 · 찢김 · 클립 벌어짐"
+      data-src="assets/ref-sangmyung-20261231/12-2-colorpaper.jpg" data-dl="상명대_12-2_A4색용지클립.jpg">
+      <div class="chead"><span class="badge">12-2</span><div class="ct"><h2>A4 색용지 · 클립</h2><p>부채꼴 펼침 · 구김 · 찢김 · 클립 벌어짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/12-2-colorpaper.jpg" alt="상명대 12번 A4 색용지 · 클립 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="A4 색용지 · 클립 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/12-2-colorpaper.jpg" download="상명대_12-2_A4색용지클립.jpg" aria-label="A4 색용지 · 클립 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="12" data-badge="12-3" data-name="바닐라 아이스크림 콘" data-sub="콘 부서짐 · 녹아 흐름 · 반 단면 · 넘어짐"
+      data-src="assets/ref-sangmyung-20261231/12-3-vanillacone.jpg" data-dl="상명대_12-3_바닐라아이스크림콘.jpg">
+      <div class="chead"><span class="badge">12-3</span><div class="ct"><h2>바닐라 아이스크림 콘</h2><p>콘 부서짐 · 녹아 흐름 · 반 단면 · 넘어짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/12-3-vanillacone.jpg" alt="상명대 12번 바닐라 아이스크림 콘 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="바닐라 아이스크림 콘 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/12-3-vanillacone.jpg" download="상명대_12-3_바닐라아이스크림콘.jpg" aria-label="바닐라 아이스크림 콘 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="13" data-badge="13-1" data-name="새싹" data-sub="뿌리 · 벗겨진 씨껍질 · 꺾인 줄기 · 잎"
+      data-src="assets/ref-sangmyung-20261231/13-1-sprout.jpg" data-dl="상명대_13-1_새싹.jpg">
+      <div class="chead"><span class="badge">13-1</span><div class="ct"><h2>새싹</h2><p>뿌리 · 벗겨진 씨껍질 · 꺾인 줄기 · 잎</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/13-1-sprout.jpg" alt="상명대 13번 새싹 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="새싹 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/13-1-sprout.jpg" download="상명대_13-1_새싹.jpg" aria-label="새싹 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="13" data-badge="13-2" data-name="라임 슬라이스" data-sub="반·슬라이스 · 겹침 · 껍질 벗김"
+      data-src="assets/ref-sangmyung-20261231/13-2-lime.jpg" data-dl="상명대_13-2_라임슬라이스.jpg">
+      <div class="chead"><span class="badge">13-2</span><div class="ct"><h2>라임 슬라이스</h2><p>반·슬라이스 · 겹침 · 껍질 벗김</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/13-2-lime.jpg" alt="상명대 13번 라임 슬라이스 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="라임 슬라이스 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/13-2-lime.jpg" download="상명대_13-2_라임슬라이스.jpg" aria-label="라임 슬라이스 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="13" data-badge="13-3" data-name="적갈색 벽돌" data-sub="쌓기·눕히기·세우기 · 깨진 면 · 부서진 파편"
+      data-src="assets/ref-sangmyung-20261231/13-3-brick.jpg" data-dl="상명대_13-3_벽돌.jpg">
+      <div class="chead"><span class="badge">13-3</span><div class="ct"><h2>적갈색 벽돌</h2><p>쌓기·눕히기·세우기 · 깨진 면 · 부서진 파편</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/13-3-brick.jpg" alt="상명대 13번 적갈색 벽돌 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="적갈색 벽돌 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/13-3-brick.jpg" download="상명대_13-3_벽돌.jpg" aria-label="적갈색 벽돌 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="14" data-badge="14-1" data-name="은색 옷핀" data-sub="잠금·열림 · 구부러짐 · 잠금쇠 분리 · 핀 끝 분리"
+      data-src="assets/ref-sangmyung-20261231/14-1-safetypin.jpg" data-dl="상명대_14-1_옷핀.jpg">
+      <div class="chead"><span class="badge">14-1</span><div class="ct"><h2>은색 옷핀</h2><p>잠금·열림 · 구부러짐 · 잠금쇠 분리 · 핀 끝 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/14-1-safetypin.jpg" alt="상명대 14번 은색 옷핀 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="은색 옷핀 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/14-1-safetypin.jpg" download="상명대_14-1_옷핀.jpg" aria-label="은색 옷핀 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="14" data-badge="14-2" data-name="구겨진 노란 종이" data-sub="구김 · 찢김 · 모서리 말림"
+      data-src="assets/ref-sangmyung-20261231/14-2-crumpledpaper.jpg" data-dl="상명대_14-2_구겨진종이.jpg">
+      <div class="chead"><span class="badge">14-2</span><div class="ct"><h2>구겨진 노란 종이</h2><p>구김 · 찢김 · 모서리 말림</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/14-2-crumpledpaper.jpg" alt="상명대 14번 구겨진 노란 종이 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="구겨진 노란 종이 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/14-2-crumpledpaper.jpg" download="상명대_14-2_구겨진종이.jpg" aria-label="구겨진 노란 종이 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="14" data-badge="14-3" data-name="풍선 3개" data-sub="묶인 3개 · 터짐 · 바람 빠짐 · 리본 풀림"
+      data-src="assets/ref-sangmyung-20261231/14-3-balloons.jpg" data-dl="상명대_14-3_풍선3개.jpg">
+      <div class="chead"><span class="badge">14-3</span><div class="ct"><h2>풍선 3개</h2><p>묶인 3개 · 터짐 · 바람 빠짐 · 리본 풀림</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/14-3-balloons.jpg" alt="상명대 14번 풍선 3개 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="풍선 3개 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/14-3-balloons.jpg" download="상명대_14-3_풍선3개.jpg" aria-label="풍선 3개 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="15" data-badge="15-1" data-name="컬러 파티 스트리머" data-sub="감긴 롤 · 펼침 · 흩어짐 · 겹침"
+      data-src="assets/ref-sangmyung-20261231/15-1-streamer.jpg" data-dl="상명대_15-1_파티스트리머.jpg">
+      <div class="chead"><span class="badge">15-1</span><div class="ct"><h2>컬러 파티 스트리머</h2><p>감긴 롤 · 펼침 · 흩어짐 · 겹침</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/15-1-streamer.jpg" alt="상명대 15번 컬러 파티 스트리머 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="컬러 파티 스트리머 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/15-1-streamer.jpg" download="상명대_15-1_파티스트리머.jpg" aria-label="컬러 파티 스트리머 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="15" data-badge="15-2" data-name="참나무 잎" data-sub="앞·뒷면 · 시든 잎 · 부서진 잎"
+      data-src="assets/ref-sangmyung-20261231/15-2-leaf.jpg" data-dl="상명대_15-2_나뭇잎.jpg">
+      <div class="chead"><span class="badge">15-2</span><div class="ct"><h2>참나무 잎</h2><p>앞·뒷면 · 시든 잎 · 부서진 잎</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/15-2-leaf.jpg" alt="상명대 15번 참나무 잎 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="참나무 잎 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/15-2-leaf.jpg" download="상명대_15-2_나뭇잎.jpg" aria-label="참나무 잎 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="15" data-badge="15-3" data-name="흰색 압정" data-sub="머리·핀 · 부러짐 · 핀 분리"
+      data-src="assets/ref-sangmyung-20261231/15-3-whitepushpin.jpg" data-dl="상명대_15-3_흰색압정.jpg">
+      <div class="chead"><span class="badge">15-3</span><div class="ct"><h2>흰색 압정</h2><p>머리·핀 · 부러짐 · 핀 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/15-3-whitepushpin.jpg" alt="상명대 15번 흰색 압정 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="흰색 압정 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/15-3-whitepushpin.jpg" download="상명대_15-3_흰색압정.jpg" aria-label="흰색 압정 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="16" data-badge="16-1" data-name="노란 줄자" data-sub="당김 · 꼬임 · 분해 · 꺾임"
+      data-src="assets/ref-sangmyung-20261231/16-1-tape.jpg" data-dl="상명대_16-1_줄자.jpg">
+      <div class="chead"><span class="badge">16-1</span><div class="ct"><h2>노란 줄자</h2><p>당김 · 꼬임 · 분해 · 꺾임</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/16-1-tape.jpg" alt="상명대 16번 노란 줄자 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="노란 줄자 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/16-1-tape.jpg" download="상명대_16-1_줄자.jpg" aria-label="노란 줄자 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="16" data-badge="16-2" data-name="파란 연필" data-sub="깎임 · 두 동강 · 대패밥 · 지우개 분리"
+      data-src="assets/ref-sangmyung-20261231/16-2-bluepencil.jpg" data-dl="상명대_16-2_파란연필.jpg">
+      <div class="chead"><span class="badge">16-2</span><div class="ct"><h2>파란 연필</h2><p>깎임 · 두 동강 · 대패밥 · 지우개 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/16-2-bluepencil.jpg" alt="상명대 16번 파란 연필 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="파란 연필 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/16-2-bluepencil.jpg" download="상명대_16-2_파란연필.jpg" aria-label="파란 연필 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="16" data-badge="16-3" data-name="금붕어" data-sub="정면·측면·후면 · 유영 · 비늘 확대"
+      data-src="assets/ref-sangmyung-20261231/16-3-goldfish.jpg" data-dl="상명대_16-3_금붕어.jpg">
+      <div class="chead"><span class="badge">16-3</span><div class="ct"><h2>금붕어</h2><p>정면·측면·후면 · 유영 · 비늘 확대</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/16-3-goldfish.jpg" alt="상명대 16번 금붕어 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="금붕어 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/16-3-goldfish.jpg" download="상명대_16-3_금붕어.jpg" aria-label="금붕어 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="17" data-badge="17-1" data-name="모종삽" data-sub="앞·뒤·옆면 · 손잡이 분리 · 파손"
+      data-src="assets/ref-sangmyung-20261231/17-1-trowel.jpg" data-dl="상명대_17-1_모종삽.jpg">
+      <div class="chead"><span class="badge">17-1</span><div class="ct"><h2>모종삽</h2><p>앞·뒤·옆면 · 손잡이 분리 · 파손</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/17-1-trowel.jpg" alt="상명대 17번 모종삽 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="모종삽 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/17-1-trowel.jpg" download="상명대_17-1_모종삽.jpg" aria-label="모종삽 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="17" data-badge="17-2" data-name="핑킹 가위" data-sub="톱니 날 · 벌림 · 분해 · 날 파손"
+      data-src="assets/ref-sangmyung-20261231/17-2-pinking.jpg" data-dl="상명대_17-2_핑킹가위.jpg">
+      <div class="chead"><span class="badge">17-2</span><div class="ct"><h2>핑킹 가위</h2><p>톱니 날 · 벌림 · 분해 · 날 파손</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/17-2-pinking.jpg" alt="상명대 17번 핑킹 가위 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="핑킹 가위 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/17-2-pinking.jpg" download="상명대_17-2_핑킹가위.jpg" aria-label="핑킹 가위 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="17" data-badge="17-3" data-name="적양배추" data-sub="통 · 반 · 단면 · 잎 갈라짐"
+      data-src="assets/ref-sangmyung-20261231/17-3-redcabbage.jpg" data-dl="상명대_17-3_적양배추.jpg">
+      <div class="chead"><span class="badge">17-3</span><div class="ct"><h2>적양배추</h2><p>통 · 반 · 단면 · 잎 갈라짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/17-3-redcabbage.jpg" alt="상명대 17번 적양배추 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="적양배추 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/17-3-redcabbage.jpg" download="상명대_17-3_적양배추.jpg" aria-label="적양배추 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="18" data-badge="18-1" data-name="코르크 따개 · 코르크" data-sub="나선 나사 · 코르크 부서짐 · 손잡이 분리"
+      data-src="assets/ref-sangmyung-20261231/18-1-corkscrew.jpg" data-dl="상명대_18-1_코르크따개.jpg">
+      <div class="chead"><span class="badge">18-1</span><div class="ct"><h2>코르크 따개 · 코르크</h2><p>나선 나사 · 코르크 부서짐 · 손잡이 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/18-1-corkscrew.jpg" alt="상명대 18번 코르크 따개 · 코르크 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="코르크 따개 · 코르크 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/18-1-corkscrew.jpg" download="상명대_18-1_코르크따개.jpg" aria-label="코르크 따개 · 코르크 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="18" data-badge="18-2" data-name="2구 벽 콘센트" data-sub="앞·뒷면 · 내부 배선 · 케이스 분리"
+      data-src="assets/ref-sangmyung-20261231/18-2-outlet.jpg" data-dl="상명대_18-2_2구콘센트.jpg">
+      <div class="chead"><span class="badge">18-2</span><div class="ct"><h2>2구 벽 콘센트</h2><p>앞·뒷면 · 내부 배선 · 케이스 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/18-2-outlet.jpg" alt="상명대 18번 2구 벽 콘센트 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="2구 벽 콘센트 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/18-2-outlet.jpg" download="상명대_18-2_2구콘센트.jpg" aria-label="2구 벽 콘센트 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="18" data-badge="18-3" data-name="수박" data-sub="통 · 반 · 조각 · 으깨짐 · 과육 확대"
+      data-src="assets/ref-sangmyung-20261231/18-3-watermelon.jpg" data-dl="상명대_18-3_수박.jpg">
+      <div class="chead"><span class="badge">18-3</span><div class="ct"><h2>수박</h2><p>통 · 반 · 조각 · 으깨짐 · 과육 확대</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/18-3-watermelon.jpg" alt="상명대 18번 수박 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="수박 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/18-3-watermelon.jpg" download="상명대_18-3_수박.jpg" aria-label="수박 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="19" data-badge="19-1" data-name="노란 코일 전선 · 플러그" data-sub="코일 늘어남 · 꼬임 · 피복 벗김 · 플러그 분리"
+      data-src="assets/ref-sangmyung-20261231/19-1-coiledcord.jpg" data-dl="상명대_19-1_노란코일전선.jpg">
+      <div class="chead"><span class="badge">19-1</span><div class="ct"><h2>노란 코일 전선 · 플러그</h2><p>코일 늘어남 · 꼬임 · 피복 벗김 · 플러그 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/19-1-coiledcord.jpg" alt="상명대 19번 노란 코일 전선 · 플러그 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="노란 코일 전선 · 플러그 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/19-1-coiledcord.jpg" download="상명대_19-1_노란코일전선.jpg" aria-label="노란 코일 전선 · 플러그 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="19" data-badge="19-2" data-name="하드커버 줄 노트" data-sub="펼침 · 세움 · 구겨진 종이 · 표지 분리"
+      data-src="assets/ref-sangmyung-20261231/19-2-notebook.jpg" data-dl="상명대_19-2_펼친노트.jpg">
+      <div class="chead"><span class="badge">19-2</span><div class="ct"><h2>하드커버 줄 노트</h2><p>펼침 · 세움 · 구겨진 종이 · 표지 분리</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/19-2-notebook.jpg" alt="상명대 19번 하드커버 줄 노트 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="하드커버 줄 노트 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/19-2-notebook.jpg" download="상명대_19-2_펼친노트.jpg" aria-label="하드커버 줄 노트 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="19" data-badge="19-3" data-name="브로콜리" data-sub="통 · 반 · 단면 · 송이 분리 · 껍질"
+      data-src="assets/ref-sangmyung-20261231/19-3-broccoli.jpg" data-dl="상명대_19-3_브로콜리.jpg">
+      <div class="chead"><span class="badge">19-3</span><div class="ct"><h2>브로콜리</h2><p>통 · 반 · 단면 · 송이 분리 · 껍질</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/19-3-broccoli.jpg" alt="상명대 19번 브로콜리 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="브로콜리 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/19-3-broccoli.jpg" download="상명대_19-3_브로콜리.jpg" aria-label="브로콜리 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="20" data-badge="20-1" data-name="검정 판사봉" data-sub="세움·눕힘 · 머리 분리 · 손잡이 부러짐"
+      data-src="assets/ref-sangmyung-20261231/20-1-gavel.jpg" data-dl="상명대_20-1_판사봉.jpg">
+      <div class="chead"><span class="badge">20-1</span><div class="ct"><h2>검정 판사봉</h2><p>세움·눕힘 · 머리 분리 · 손잡이 부러짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/20-1-gavel.jpg" alt="상명대 20번 검정 판사봉 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="검정 판사봉 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/20-1-gavel.jpg" download="상명대_20-1_판사봉.jpg" aria-label="검정 판사봉 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="20" data-badge="20-2" data-name="체리 2알" data-sub="꼭지 · 반 단면 · 갈라짐 · 으깨짐"
+      data-src="assets/ref-sangmyung-20261231/20-2-cherry.jpg" data-dl="상명대_20-2_체리.jpg">
+      <div class="chead"><span class="badge">20-2</span><div class="ct"><h2>체리 2알</h2><p>꼭지 · 반 단면 · 갈라짐 · 으깨짐</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/20-2-cherry.jpg" alt="상명대 20번 체리 2알 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="체리 2알 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/20-2-cherry.jpg" download="상명대_20-2_체리.jpg" aria-label="체리 2알 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-no="20" data-badge="20-3" data-name="물 담긴 유리컵" data-sub="수위 · 기울어짐 · 금 간 컵 · 파편"
+      data-src="assets/ref-sangmyung-20261231/20-3-glass.jpg" data-dl="상명대_20-3_물유리컵.jpg">
+      <div class="chead"><span class="badge">20-3</span><div class="ct"><h2>물 담긴 유리컵</h2><p>수위 · 기울어짐 · 금 간 컵 · 파편</p></div></div>
+      <div class="shot">
+        <img src="assets/ref-sangmyung-20261231/20-3-glass.jpg" alt="상명대 20번 물 담긴 유리컵 시점·연출 실사 참고자료" width="1152" height="864" decoding="async" loading="lazy">
+      </div>
+      <div class="cfoot">
+        <span class="lbl">탭하면 크게 보기</span>
+        <div class="acts">
+          <button class="act" type="button" aria-label="물 담긴 유리컵 크게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</button>
+          <a class="act gold" href="assets/ref-sangmyung-20261231/20-3-glass.jpg" download="상명대_20-3_물유리컵.jpg" aria-label="물 담긴 유리컵 이미지 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>저장</a>
+        </div>
+      </div>
+    </article>
+  
   </div>
 </main>
 
@@ -272,7 +988,7 @@ img{-webkit-user-drag:none}
     <div class="lb-hint" id="lbHint">두 손가락으로 벌리거나 두 번 탭하면 확대됩니다</div>
     <button class="lb-nav prev" id="lbPrev" type="button" aria-label="이전 이미지">‹</button>
     <button class="lb-nav next" id="lbNext" type="button" aria-label="다음 이미지">›</button>
-    <div class="lb-count" id="lbCount">1 / 12</div>
+    <div class="lb-count" id="lbCount">1 / 60</div>
   </div>
   <div class="lb-bar">
     <button class="lb-btn" id="lbZoom" type="button">확대</button>
@@ -285,7 +1001,7 @@ img{-webkit-user-drag:none}
 (function(){
   'use strict';
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-filter]'));
   var grid = document.getElementById('grid');
 
   /* ── 필터 탭 ── */
@@ -295,6 +1011,8 @@ img{-webkit-user-drag:none}
       var show = (f === 'all' || c.dataset.no === f);
       c.classList.toggle('hide', !show);
     });
+    var open = document.getElementById('lb');
+    if (open && open.classList.contains('open')) close(true);
   }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ applyFilter(t.dataset.filter); });
@@ -382,8 +1100,9 @@ img{-webkit-user-drag:none}
     elNext.disabled = list.length < 2;
     /* 이웃 이미지 미리 불러오기 */
     [idx + 1, idx - 1].forEach(function(i){
+      if (list.length < 2) return;
       var n = list[(i + list.length) % list.length];
-      if (n && list.length > 1) { var pre = new Image(); pre.src = n.dataset.src; }
+      if (n) { var pre = new Image(); pre.src = n.dataset.src; }
     });
     if (dir) showHint();
   }
