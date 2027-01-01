@@ -57,5 +57,66 @@
       "href": "ref-hanyang-w-20261231.html",
       "thumb": "assets/ref-hanyang-w-20261231/01-pan.jpg"
     }
-  ]
+  ],
+  "common": {
+    "id": "common-80",
+    "name": "공통 빈출 소재 백과사전",
+    "short": "공통 빈출 소재",
+    "type": "기초디자인 공통 빈출 소재 80종 · 10개 카테고리",
+    "count": 80,
+    "href": "ref-common.html",
+    "thumb": "assets/ref-common/b01-01-glass-bottle.jpg",
+    "categories": [
+      {
+        "id": "b01",
+        "name": "투명·유리·광학",
+        "count": 8
+      },
+      {
+        "id": "b02",
+        "name": "금속·공구·기계",
+        "count": 8
+      },
+      {
+        "id": "b03",
+        "name": "문구·미술·사무",
+        "count": 8
+      },
+      {
+        "id": "b04",
+        "name": "주방·식기·생활",
+        "count": 8
+      },
+      {
+        "id": "b05",
+        "name": "전자·음향·생활기기",
+        "count": 8
+      },
+      {
+        "id": "b06",
+        "name": "끈·직물·패션·소품",
+        "count": 8
+      },
+      {
+        "id": "b07",
+        "name": "자연물·과일·채소",
+        "count": 8
+      },
+      {
+        "id": "b08",
+        "name": "생물·꽃·곤충·해양",
+        "count": 8
+      },
+      {
+        "id": "b09",
+        "name": "스포츠·놀이·악기",
+        "count": 8
+      },
+      {
+        "id": "b10",
+        "name": "식품·포장·소품·기구",
+        "count": 8
+      }
+    ]
+  }
 }

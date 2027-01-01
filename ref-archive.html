@@ -93,6 +93,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
 .rhead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.25}
 .rk{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;background:#E8EEF7;color:#33465F;white-space:nowrap;flex:0 0 auto}
 .rk.combo{background:var(--gold);color:#1D1708}
+.rk.common{background:var(--navy);color:var(--gold2)}
 .rname{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere;color:var(--ink)}
 .rsub{margin:0;font-size:10.8px;font-weight:600;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .racts{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
@@ -102,6 +103,19 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
 .rlink:hover,.rlink:active{background:#F1F5FB}
 .sempty{margin:22px 0 8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.6}
 .sempty[hidden]{display:none}
+/* 공통 빈출 소재 80종 배너 */
+.cbwrap{margin:0 0 14px}
+.cbwrap[hidden]{display:none!important}
+.common-banner{display:flex;align-items:stretch;max-width:100%;background:linear-gradient(135deg,#13294A 0%,var(--navy) 58%,var(--navy2) 100%);border:1px solid rgba(201,164,92,.55);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 5px 16px rgba(15,33,58,.18)}
+.common-banner .cb-thumb{position:relative;flex:0 0 38%;width:38%;max-width:200px;min-width:112px;display:block;background:#fff;overflow:hidden}
+.common-banner .cb-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.common-banner .cb-body{flex:1 1 0;min-width:0;padding:13px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.common-banner .cb-kick{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--gold);line-height:1.2}
+.common-banner .cb-title{font-size:16.5px;font-weight:800;letter-spacing:-.4px;line-height:1.25;color:#fff}
+.common-banner .cb-title b{color:var(--gold2);font-weight:800}
+.common-banner .cb-desc{font-size:11px;font-weight:600;color:#B9C8DC;line-height:1.45;overflow-wrap:anywhere}
+.common-banner .cb-go{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:#1D1708;font-size:12px;font-weight:800;border-radius:999px;padding:6px 12px;line-height:1.1}
+.common-banner:hover .cb-go,.common-banner:active .cb-go{background:var(--gold2)}
 /* 허브 라이트박스 */
 .lb{position:fixed;inset:0;z-index:90;background:rgba(8,17,32,.97);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .lb[hidden]{display:none!important}
@@ -134,6 +148,10 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   .rname{font-size:14.5px}
   .rsub{font-size:11.5px}
   .lb-stage{padding:16px}
+  .common-banner .cb-thumb{flex-basis:32%;width:32%;max-width:260px}
+  .common-banner .cb-body{padding:18px 22px;gap:5px}
+  .common-banner .cb-title{font-size:21px}
+  .common-banner .cb-desc{font-size:12.5px}
 }
 </style>
 </head>
@@ -144,8 +162,8 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
     <img class="lg" src="assets/logo-lockup.png" alt="예일미술학원">
     <div class="kick">청라예일미술학원</div>
     <h1>미대 실기 시점·연출 참고자료실</h1>
-    <p class="hint">대학별 공개 주제어의 실사 시점·연출 자료를 한곳에서 대학·연도별로 찾아볼 수 있습니다. 검색창에 대학명이나 소재(가위, 셔틀콕, 유리, 나사 등)를 입력하면 개체 126종과 연출 조합 51장을 바로 찾아볼 수 있습니다.</p>
-    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>126</b>종</span><i>·</i><span>연출 조합 <b>51</b>장</span></div>
+    <p class="hint">대학별 공개 주제어의 실사 시점·연출 자료와 기초디자인 공통 빈출 소재 80종을 한곳에서 찾아볼 수 있습니다. 검색창에 대학명이나 소재(가위, 셔틀콕, 유리, 나사 등)를 입력하면 개체 206종(대학 126 + 공통 80)과 연출 조합 51장을 바로 찾아볼 수 있습니다.</p>
+    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>206</b>종</span><i>·</i><span>연출 조합 <b>51</b>장</span></div>
   </div>
 </header>
 
@@ -153,7 +171,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   <div class="ctrl-in">
     <div class="search">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="대학명 또는 소재 검색… (예: 가위, 셔틀콕, 유리, 나사)" aria-label="대학명 또는 소재 검색">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="대학명 또는 소재 검색… (예: 가위, 유리, 바이올린)" aria-label="대학명 또는 소재 검색">
       <button class="clr" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="frow">
@@ -175,6 +193,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
 
 <main class="wrap">
   <div class="resline" id="resline"><span>결과 <b>5</b>곳</span><span class="all">전체 5곳</span></div>
+  <div class="cbwrap" id="cbwrap" hidden></div>
   <div class="grid" id="grid"></div>
   <section class="sres" id="sres" hidden aria-label="소재 검색 결과">
     <div class="shead" id="shead"></div>
@@ -239,6 +258,8 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   var lbNext = document.getElementById('lbNext');
 
   var schools = [];
+  var common = null;
+  var cbwrap = document.getElementById('cbwrap');
   var entries = [];
   var resultList = [];
   var lbIdx = -1;
@@ -266,9 +287,28 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   function renderStats(){
     var items = 0, combos = 0;
     schools.forEach(function(s){ items += (+s.items || 0); combos += (+s.combos || 0); });
+    var commonCount = common ? (+common.count || 0) : 0;   /* 학교 126 + 공통 80 = 206종 */
     statsEl.innerHTML = '<span>대학 <b>' + schools.length + '</b>곳</span><i>·</i>' +
-      '<span>개체 <b>' + items + '</b>종</span><i>·</i>' +
+      '<span>개체 <b>' + (items + commonCount) + '</b>종</span><i>·</i>' +
       '<span>연출 조합 <b>' + combos + '</b>장</span>';
+  }
+
+  function renderCommonBanner(){
+    if (!cbwrap) return;
+    if (!common || !common.href) { cbwrap.hidden = true; return; }
+    var cats = (common.categories || []).map(function(c){ return c.name; }).join(' · ');
+    cbwrap.innerHTML = '<a class="common-banner" href="' + esc(common.href) + '" aria-label="' + esc(common.name + ' ' + (+common.count || 0) + '종 보기') + '">' +
+      '<span class="cb-thumb"><img src="' + esc(common.thumb) + '" alt="" width="1152" height="864" loading="lazy" decoding="async"></span>' +
+      '<span class="cb-body">' +
+        '<span class="cb-kick">공통 빈출 소재</span>' +
+        '<span class="cb-title">공통 빈출 소재 백과사전 · <b>' + (+common.count || 0) + '종</b></span>' +
+        '<span class="cb-desc">' + esc(cats) + ' · 10개 카테고리 실사 참고자료</span>' +
+        '<span class="cb-go">전체 보기 →</span>' +
+      '</span></a>';
+  }
+  function updateBanner(showBanner){
+    if (!cbwrap) return;
+    cbwrap.hidden = !(showBanner && common && common.href);
   }
 
   function chip(label, value, count, active, key){
@@ -315,29 +355,33 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
     '</article>';
   }
 
+  function kindLabel(e){ return e.kind === 'combo' ? '연출 조합' : (e.kind === 'common' ? '공통 소재' : '개체'); }
   function resultCard(e, i){
     var modeCls = e.mode === '흑백' ? 'bw' : 'color';
     var isCombo = e.kind === 'combo';
-    return '<article class="rcard">' +
+    var isCommon = e.kind === 'common';
+    var rkCls = isCombo ? ' combo' : (isCommon ? ' common' : '');
+    var subLabel = e.cat || e.badge;
+    return '<article class="rcard" data-kind="' + esc(e.kind || 'item') + '">' +
       '<button class="rthumb" type="button" data-zoom="' + i + '" aria-label="' + esc(e.name + ' 크게 보기') + '">' +
-        '<img src="' + esc(e.src) + '" alt="' + esc(e.schoolName + ' ' + e.badge + ' ' + e.name + ' 참고자료') + '" width="1152" height="864" loading="lazy" decoding="async">' +
+        '<img src="' + esc(e.src) + '" alt="' + esc(e.schoolName + ' ' + subLabel + ' ' + e.name + ' 참고자료') + '" width="1152" height="864" loading="lazy" decoding="async">' +
         '<span class="rtop"><span class="tag ' + modeCls + '">' + esc(e.mode) + '</span></span>' +
       '</button>' +
       '<div class="rbody">' +
-        '<div class="rhead"><span class="rk' + (isCombo ? ' combo' : '') + '">' + (isCombo ? '연출 조합' : '개체') + '</span><span>' + esc(e.schoolName) + ' · ' + esc(e.badge) + '</span></div>' +
+        '<div class="rhead"><span class="rk' + rkCls + '">' + kindLabel(e) + '</span><span>' + esc(e.schoolName) + ' · ' + esc(subLabel) + '</span></div>' +
         '<h3 class="rname">' + esc(e.name) + '</h3>' +
         (e.sub ? '<p class="rsub">' + esc(e.sub) + '</p>' : '') +
         '<div class="racts">' +
           '<button class="rbtn" type="button" data-zoom="' + i + '" aria-label="' + esc(e.name + ' 확대 보기') + '">확대</button>' +
-          '<a class="rlink" href="' + esc(e.pageHref) + '" aria-label="' + esc(e.schoolName + (isCombo ? ' 연출 조합' : '') + ' 페이지로 이동') + '">학교 페이지 →</a>' +
+          '<a class="rlink" href="' + esc(e.pageHref) + '" aria-label="' + esc(e.schoolName + (isCombo ? ' 연출 조합' : (isCommon ? ' ' + (e.cat || '') : '')) + ' 페이지로 이동') + '">' + (isCommon ? '페이지 →' : '학교 페이지 →') + '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
   }
 
-  // 연도/구분 필터 (학교·개체 공통)
+  // 연도/구분 필터 (학교·개체 공통 · 공통 소재 80종은 연도 무관이라 연도 필터에서 제외하지 않음)
   function matches(x){
-    if (state.year !== 'ALL' && x.year !== state.year) return false;
+    if (state.year !== 'ALL' && x.year !== state.year && x.kind !== 'common') return false;
     if (state.mode !== 'ALL' && x.mode !== state.mode) return false;
     return true;
   }
@@ -363,6 +407,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   function apply(){
     var tokens = tokensOf(state.q);
     if (!tokens.length) {
+      updateBanner(state.year === 'ALL' && state.mode !== '흑백');
       grid.hidden = false;
       sresEl.hidden = true;
       sgridEl.innerHTML = '';
@@ -379,6 +424,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
       resline.innerHTML = '<span>결과 <b>' + shown + '</b>곳</span><span class="all">전체 ' + schools.length + '곳</span>';
       return;
     }
+    updateBanner(false);
     var sc = 0;
     Array.prototype.forEach.call(grid.children, function(el, i){
       var ok = matches(schools[i]) && inAll(schools[i]._hay, tokens);
@@ -420,7 +466,8 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
       var m = idxSchools[e.schoolId] || {};
       e._ord = i;
       e._hay = norm([e.name, e.sub || '', e.badge || '', (e.tags || []).join(' '), e.schoolName || '',
-        (m.aliases || []).join(' '), e.year || '', e.mode || '', e.kind === 'combo' ? '연출조합' : '개체'].join(' '));
+        (m.aliases || []).join(' '), e.year || '', e.mode || '', e.cat || '',
+        e.kind === 'combo' ? '연출조합' : (e.kind === 'common' ? '공통소재 공통 백과사전' : '개체')].join(' '));
       e._hayName = norm((e.name || '') + ' ' + (e.badge || ''));
       e._hayTag = norm((e.tags || []).join(' '));
     });
@@ -435,8 +482,10 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
       var data = both[0], idx = both[1];
       var arr = Array.isArray(data) ? data : (data && data.schools) || [];
       schools = arr.filter(function(s){ return s && s.name && s.href && s.year; });
+      common = (data && !Array.isArray(data) && data.common) ? data.common : null;
       prepIndex(idx);
       renderStats();
+      renderCommonBanner();
       renderChips();
       renderAll();
       apply();
@@ -459,9 +508,10 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
     lbImg.src = e.src;
     lbImg.alt = e.schoolName + ' ' + e.badge + ' ' + e.name;
     lbCap.innerHTML = '<b>' + esc(e.name) + '</b>' +
-      '<span>' + esc(e.schoolName) + ' · ' + esc(e.badge) + ' · ' + esc(e.mode) + ' · ' + (e.kind === 'combo' ? '연출 조합' : '개체') + '</span>' +
+      '<span>' + esc(e.schoolName) + ' · ' + esc(e.cat || e.badge) + ' · ' + esc(e.mode) + ' · ' + kindLabel(e) + '</span>' +
       (e.sub ? '<p>' + esc(e.sub) + '</p>' : '');
     lbOpen.href = e.pageHref || '#';
+    lbOpen.textContent = e.kind === 'common' ? '페이지 →' : (e.kind === 'combo' ? '연출 조합 →' : '학교 페이지 →');
     lbPrev.hidden = n < 2;
     lbNext.hidden = n < 2;
     if (lb.hidden) {
