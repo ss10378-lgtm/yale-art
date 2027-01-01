@@ -34,8 +34,7 @@ img{-webkit-user-drag:none}
 .frow{display:flex;align-items:center;gap:8px;margin-top:10px}
 .frow+.frow{margin-top:8px}
 .frow .fl{flex:0 0 auto;width:26px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-.chips{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:0 0 auto;border:1px solid #C6D1E0;background:#fff;color:#33465F;font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
 .chip .n{opacity:.65;font-weight:800;margin-left:2px}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
