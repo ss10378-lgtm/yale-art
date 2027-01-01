@@ -1,0 +1,28 @@
+/* 청라예일미술학원 실기 참고자료 — 재원생 인증 게이트 (2027-01-02) */
+#refGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(120% 80% at 50% 0%,#19345C 0%,#0F213A 46%,#0B1829 100%);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Pretendard','Apple SD Gothic Neo','AppleGothic','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+#refGate *,#refGate *::before,#refGate *::after{box-sizing:border-box}
+#refGate .rg-card{width:100%;max-width:400px;text-align:center;padding:8px 0}
+#refGate .rg-logo{display:block;height:30px;width:auto;max-width:78%;margin:0 auto 26px}
+#refGate .rg-kick{font-size:11px;letter-spacing:.16em;color:#C9A45C;font-weight:800}
+#refGate h1{margin:9px 0 0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.5px;color:#fff}
+#refGate .rg-sub{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:#B9C8DD;font-weight:600}
+#refGate form{margin:24px 0 0;text-align:left}
+#refGate .rg-field{display:block}
+#refGate .rg-field+.rg-field{margin-top:14px}
+#refGate .rg-label{display:block;margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.03em;color:#E3C98F}
+#refGate input[type="text"]{display:block;width:100%;height:52px;border:1px solid rgba(201,164,92,.42);border-radius:14px;padding:0 16px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);outline:none;-webkit-appearance:none;appearance:none}
+#refGate input::placeholder{color:#7E93B0;font-weight:600;font-size:15px}
+#refGate input:focus{border-color:#C9A45C;background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(201,164,92,.22)}
+#refGate input:disabled{opacity:.55}
+#refGate .rg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;margin-top:20px;border:0;border-radius:14px;background:linear-gradient(180deg,#E3C98F 0%,#C9A45C 100%);color:#17233A;font:inherit;font-size:17px;font-weight:800;letter-spacing:-.2px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
+#refGate .rg-btn:disabled{opacity:.72;cursor:default}
+#refGate .rg-btn:active{transform:translateY(1px)}
+#refGate .rg-spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(23,35,58,.28);border-top-color:#17233A;border-radius:50%;animation:rgSpin .8s linear infinite}
+@keyframes rgSpin{to{transform:rotate(360deg)}}
+#refGate .rg-msg{margin:14px 0 0;min-height:21px;font-size:13.5px;font-weight:700;line-height:1.55;color:#FFB4A8}
+#refGate .rg-msg.info{color:#CBD8EA}
+#refGate .rg-hint{margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.7;color:#8FA3BE;font-weight:600}
+#refGate .rg-hint b{color:#C9D6E8;font-weight:800}
+#refLogout{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:80;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border:1px solid rgba(201,164,92,.7);border-radius:999px;background:rgba(11,24,41,.92);color:#F3E6C8;font-family:'Pretendard','Apple SD Gothic Neo','AppleGothic','Malgun Gothic','Noto Sans KR',sans-serif;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(8,17,32,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+@media(min-width:720px){#refGate h1{font-size:30px}#refGate .rg-card{max-width:420px}}
+@media print{#refGate,#refLogout{display:none!important}}

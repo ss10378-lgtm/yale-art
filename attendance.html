@@ -462,6 +462,9 @@ table.gt tr.off td{opacity:.5}
         <div style="margin-top:10px;text-align:center">
           <button class="link" id="doImport">전자 입학원서에서 초·중·고 전체 불러오기</button>
         </div>
+        <div style="margin-top:6px;text-align:center">
+          <button class="link" id="doIssueCodes">실기자료 열람코드 발급 (전화 뒷자리 없는 재원생)</button>
+        </div>
       </div>
       <div id="rosterList"></div>
     </section>
@@ -1220,7 +1223,7 @@ table.gt tr.off td{opacity:.5}
       }).join('');
       return '<div class="stu" data-rid="' + esc(s.id) + '" style="' + (off ? 'opacity:.6' : '') + '">' +
         '<div class="hd"><div>' + deptBadge(s.dept) + ' <span class="nm">' + esc(s.name) + '</span> ' +
-        '<span class="meta">' + (off ? '퇴원' : (s.grade ? esc(s.grade) + ' · ' : '') + (s.minutes ? s.minutes + '분 · ' : '') + '주' + s.weekly + '회 · ' + esc(s.days || '-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + '</span>' +
+        '<span class="meta">' + (off ? '퇴원' : (s.grade ? esc(s.grade) + ' · ' : '') + (s.minutes ? s.minutes + '분 · ' : '') + '주' + s.weekly + '회 · ' + esc(s.days || '-')) + (s.phone4 ? ' · ☎' + esc(s.phone4) : '') + (s.viewCode ? ' · 🔑열람코드 ' + esc(s.viewCode) : '') + '</span>' +
         '<div class="meta" style="margin-top:3px">' + courseLine + '</div></div>' +
         '<div class="acts" style="margin:0">' +
           '<button data-edit="1">수정</button>' +
@@ -1314,6 +1317,17 @@ table.gt tr.off td{opacity:.5}
         Array.prototype.forEach.call($('nDays').querySelectorAll('.chip'), function(b){ b.classList.remove('on'); });
         loadAdmin();
       } else { toast((r && r.error) || '추가하지 못했어요.'); }
+    }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
+  }
+
+  function doIssueCodes(){
+    if(!confirm('전화 뒷자리가 없어 확인 번호가 없는 재원생에게 실기 참고자료 열람코드(6자리)를 발급할까요?\n이미 발급된 학생은 그대로 유지됩니다.')) return;
+    postJSON({action:'ref_codes_issue', key:ADM_KEY}).then(function(r){
+      if(r && r.ok){
+        var n = (r.issued || []).length;
+        toast(n ? ('열람코드 ' + n + '명 발급 완료 · 학생 명단 카드에 표시됩니다.') : '새로 발급할 학생이 없어요.');
+        loadAdmin();
+      } else { toast((r && r.error) || '발급하지 못했어요.'); }
     }).catch(function(){ toast('연결이 잠시 불안정해요.'); });
   }
 
@@ -1958,6 +1972,7 @@ table.gt tr.off td{opacity:.5}
     });
     $('nAdd').addEventListener('click', addStudent);
     $('doImport').addEventListener('click', doImport);
+    $('doIssueCodes').addEventListener('click', doIssueCodes);
 
     $('rosterList').addEventListener('click', function(e){
       var box = e.target.closest('[data-rid]'); if(!box) return;
