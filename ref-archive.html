@@ -64,6 +64,10 @@ img{-webkit-user-drag:none}
 .pill.hot b{color:#7A5C1E}
 .pill.zero{color:#8B99AC}
 .pill.zero b{color:#8B99AC}
+a.pill{text-decoration:none;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s,transform .08s;-webkit-tap-highlight-color:transparent}
+a.pill.hot:hover,a.pill.hot:focus-visible{background:#F6E6C2;border-color:var(--gold);box-shadow:0 2px 8px rgba(201,164,92,.32)}
+a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
+.pill .arr{font-weight:800;opacity:.85}
 .go{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:13px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:800;text-decoration:none;letter-spacing:-.2px;line-height:1.1}
 .go span{color:var(--gold)}
 .go:hover,.go:active{background:var(--navy2)}
@@ -91,7 +95,7 @@ img{-webkit-user-drag:none}
     <div class="kick">청라예일미술학원</div>
     <h1>미대 실기 시점·연출 참고자료실</h1>
     <p class="hint">대학별 공개 주제어의 실사 시점·연출 자료를 한곳에서 대학·연도별로 찾아볼 수 있습니다. 카드를 누르면 해당 대학 자료 페이지로 이동합니다.</p>
-    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>126</b>종</span><i>·</i><span>연출 조합 <b>36</b>장</span></div>
+    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>126</b>종</span><i>·</i><span>연출 조합 <b>51</b>장</span></div>
   </div>
 </header>
 
@@ -208,7 +212,9 @@ img{-webkit-user-drag:none}
         '<p class="type">' + esc(s.type || '') + '</p>' +
         '<div class="meta">' +
           '<span class="pill">개체 <b>' + items + '</b>종</span>' +
-          '<span class="pill ' + (combos ? 'hot' : 'zero') + '">연출 조합 <b>' + combos + '</b>장</span>' +
+          (combos
+            ? '<a class="pill hot" href="' + esc(s.href) + '#combos" aria-label="' + esc(s.name + ' 연출 조합 ' + combos + '장 바로 보기') + '">연출 조합 <b>' + combos + '</b>장 <span class="arr" aria-hidden="true">→</span></a>'
+            : '<span class="pill zero">연출 조합 <b>0</b>장</span>') +
         '</div>' +
         '<a class="go" href="' + esc(s.href) + '" aria-label="' + esc(s.name + ' 자료 보기') + '">자료 보기 <span>→</span></a>' +
       '</div>' +

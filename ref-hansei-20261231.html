@@ -105,9 +105,9 @@ img{-webkit-user-drag:none}
 <nav class="tabs" aria-label="필터">
   <div class="tabs-in" role="group">
     <button class="tab" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">(20)</span></button>
+    <button class="tab" type="button" data-filter="combo" aria-pressed="false">연출 조합 <span class="n">(10)</span></button>
     <button class="tab" type="button" data-filter="A" aria-pressed="false">A그룹 <span class="n">(10)</span></button>
     <button class="tab" type="button" data-filter="B" aria-pressed="false">B그룹 <span class="n">(10)</span></button>
-    <button class="tab" type="button" data-filter="combo" aria-pressed="false">연출 조합 <span class="n">(10)</span></button>
   </div>
 </nav>
 
@@ -586,8 +586,27 @@ img{-webkit-user-drag:none}
     if (open && open.classList.contains('open')) close(true);
   }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ applyFilter(t.dataset.filter); });
+    t.addEventListener('click', function(){
+      applyFilter(t.dataset.filter);
+      /* 해시(#combos) 동기화 — 주소만 바꾸고 방문 기록은 남기지 않음 */
+      try {
+        if (t.dataset.filter === 'combo') {
+          if (location.hash !== '#combos') history.replaceState(null, '', '#combos');
+        } else if (location.hash === '#combos') {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      } catch(e){}
+    });
   });
+  /* 페이지 로드·해시 변경 시 #combos → 연출 조합 탭 자동 활성화 */
+  function openFromHash(){
+    if (location.hash === '#combos') {
+      var ct = document.querySelector('.tab[data-filter="combo"]');
+      if (ct) applyFilter('combo');
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
   function visibleCards(){ return cards.filter(function(c){ return !c.classList.contains('hide'); }); }
 
   /* ── 라이트박스 ── */

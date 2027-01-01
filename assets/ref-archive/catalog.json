@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "schools": [
     {
       "id": "sangmyung-2027",
@@ -20,7 +20,7 @@
       "mode": "흑백",
       "type": "A·B·C그룹 공개 주제어",
       "items": 30,
-      "combos": 0,
+      "combos": 15,
       "href": "ref-hanyang-erica-20261231.html",
       "thumb": "assets/ref-hanyang-erica-20261231/A-1-scissors.jpg"
     },
