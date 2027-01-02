@@ -1,0 +1,30 @@
+{
+  "name": "청라예일미술학원 통합 출석부",
+  "short_name": "출석부",
+  "lang": "ko",
+  "start_url": "attendance.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0e1b33",
+  "background_color": "#0e1b33",
+  "icons": [
+    {
+      "src": "assets/icons/icon-attendance-192.png?v=20270102",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-attendance-512.png?v=20270102",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-attendance-512.png?v=20270102",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
