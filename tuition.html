@@ -141,6 +141,9 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .tag-receipt.pending{background:#fff4e5;border:1px solid #efb765;color:#a85b00}
 .tag-receipt.done{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok)}
 .tag-inactive{display:inline-block;background:#eef0f3;color:#5b6472;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800}
+.sp-tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap;line-height:1.35;background:var(--violet-bg);color:var(--violet);border:1px solid #d8cbf2}
+.bulk-btn{flex:0 0 auto;background:#fffaf0;border:1.5px solid var(--gold);color:#6b4b0c;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:900;cursor:pointer;min-height:50px;font-family:inherit;white-space:nowrap;line-height:1.2}
+.bulk-btn:active{transform:translateY(1px)}
 .c-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;min-width:0}
 .m{min-width:0}
 .m .k{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
@@ -269,6 +272,26 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .inc-tag.freeze{background:#eef0f3;color:#5b6472}
 .inc-tag.unknown{background:var(--bad-bg);color:var(--bad)}
 .inc-tag.na{background:#eef0f3;color:#5b6472}
+.bks-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bks-list{margin-top:8px;max-height:36vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.bks-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-top:1px solid var(--line2);cursor:pointer;font-size:15px}
+.bks-item:first-child{border-top:0}
+.bks-item input[type=checkbox]{width:22px;height:22px;accent-color:var(--navy);flex:0 0 auto;margin:0}
+.bks-item .bk-name{font-weight:900;font-size:16px}
+.bks-item .bk-cur{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.bks-item .bk-cur.has{color:var(--violet)}
+.bks-item.off{opacity:.5;cursor:default}
+.bks-empty{padding:18px;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+.bk-preview{margin-top:10px;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55}
+.bk-preview .warnline{color:var(--warn);font-weight:800}
+.dup-back{position:fixed;inset:0;z-index:9500;background:rgba(13,27,51,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.dup-card{width:min(94vw,430px);background:#fff;border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.dup-card .dup-ico{font-size:34px;line-height:1}
+.dup-card h3{margin:6px 0 8px;font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.dup-card .dup-msg{font-size:14.5px;font-weight:700;line-height:1.65;color:#3a4658;word-break:keep-all}
+.dup-card .dup-msg b{color:var(--navy)}
+.dup-card .dup-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.dup-card .dup-actions .btn{width:100%}
 .roster-row{display:flex;align-items:center;gap:8px;padding:10px 2px;border-top:1px solid var(--line2);flex-wrap:wrap}
 .roster-row .rr-main{flex:1 1 150px;min-width:0}
 .roster-row .rr-name{font-size:16px;font-weight:900}
@@ -332,6 +355,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
   .searchbox input{font-size:16px}
   .tabs{flex-wrap:wrap;overflow-x:visible;gap:6px}
   .tab{padding:8px 11px;font-size:13.5px;min-height:38px}
+  .bulk-btn{width:100%;font-size:16px;min-height:52px;padding:12px 14px}
   .row{grid-template-columns:1fr;gap:10px;padding:13px 13px 12px;border-radius:16px}
   .c-main{gap:5px}
   .nm{font-size:23px}
@@ -411,6 +435,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
         <input id="q" type="text" autocomplete="off" placeholder="학생명 또는 입금자명 검색 (예: 박하준, 임민영)" aria-label="학생명 또는 입금자명 검색">
         <button type="button" id="qClear" class="qclear hidden" aria-label="검색어 지우기">✕</button>
       </div>
+      <button type="button" class="bulk-btn" id="btnBulkSpecial" title="중등·입시 재원생에게 이번 달 특강비를 한 번에 추가">＋ 특강비 추가</button>
     </div>
     <div class="filter-lines">
       <div class="tabs-row">
@@ -472,7 +497,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
   var S = {
     roster: [], bills: [], today: '', ym: '2027-01',
     q: '', gubun: '', status: '', showInactive: false,
-    loadedAt: '', busy: false, rosterById: {}
+    loadedAt: '', busy: false, bulkApplying: false, rosterById: {}
   };
 
   function $(id){ return document.getElementById(id); }
@@ -737,7 +762,8 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     var gcount = { '': rows.length, '초등':0, '중등':0, '입시':0, '특강':0 };
     var scount = { '': rows.length, '미납':0, '부분납':0, '완납':0, '영수증미발행':0 };
     rows.forEach(function(r){
-      if(gcount[r.gubun] != null) gcount[r.gubun]++;
+      if(r.gubun === '특강' || num(r.bill.special) > 0) gcount['특강']++;
+      if(r.gubun !== '특강' && gcount[r.gubun] != null) gcount[r.gubun]++;
       if(scount[r.bill.status] != null) scount[r.bill.status]++;
       if(r.bill.cashReceipt === '미발행') scount['영수증미발행']++;
     });
@@ -756,7 +782,11 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     var rows = sortedMonthRows(S.ym);
     var q = norm(S.q);
     return rows.filter(function(r){
-      if(S.gubun && r.gubun !== S.gubun) return false;
+      if(S.gubun){
+        if(S.gubun === '특강'){
+          if(r.gubun !== '특강' && !(num(r.bill.special) > 0)) return false;
+        } else if(r.gubun !== S.gubun) return false;
+      }
       if(S.status === '영수증미발행'){ if(r.bill.cashReceipt !== '미발행') return false; }
       else if(S.status && r.bill.status !== S.status) return false;
       if(!S.showInactive && r.studentStatus !== '재원') return false;
@@ -781,10 +811,11 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     var memoHtml = r.memo ? esc(r.memo) : '＋ 메모 추가';
     var memoClass = r.memo ? 'memo-cell' : 'memo-cell empty';
     var isElem = r.gubun === '초등';
+    var spTag = (r.gubun !== '특강' && num(b.special) > 0) ? ' <span class="sp-tag" title="이번 달 특강비가 포함된 학생">특강</span>' : '';
     return '<article class="row st-' + statusClass(b.status) + '" data-bid="' + esc(b.id) + '" data-sid="' + esc(r.sid) + '">' +
       '<div class="c-main">' +
         '<div class="c-topline">' +
-          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban || r.gubun) + '</span>' +
+          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban || r.gubun) + '</span>' + spTag +
           '<span class="nm" data-act="card" title="학생 카드 보기">' + esc(r.name) + '</span>' +
           '<span class="stbadge ' + statusClass(b.status) + '">' + esc(b.status) + '</span>' +
         '</div>' +
@@ -917,9 +948,15 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 30);
   }
   function closeModal(){
+    if(S.bulkApplying) return;
     var back = $('modalBack');
     back.classList.add('hidden'); back.innerHTML = '';
     document.body.style.overflow = '';
+  }
+  function replaceStoreBill(saved){
+    if(!saved || !saved.id) return;
+    for(var i=0;i<S.bills.length;i++) if(S.bills[i].id === saved.id){ S.bills[i] = saved; return; }
+    S.bills.push(saved);
   }
   function modalHead(title, sub){
     return '<div class="modal-head"><div class="mt"><h2>' + esc(title) + '</h2>' + (sub ? '<div class="ms">' + esc(sub) + '</div>' : '') + '</div>' +
@@ -1078,6 +1115,220 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
       var memo = $('spMemo').value || '';
       saveBill(bill, {special: v, memo: memo}, r.name + ' 특강비 저장 완료 · ' + fmt(v) + '원')
         .then(function(saved){ if(saved) closeModal(); });
+    });
+  }
+
+  /* ---------- ＋ 특강비 한 번에 추가 ---------- */
+  function bulkSpecialTargets(){
+    var ym = S.ym, out = [];
+    S.roster.forEach(function(r){
+      if((r.gubun === '중등' || r.gubun === '입시') && r.status === '재원'){
+        var bill = null;
+        for(var i=0;i<S.bills.length;i++) if(S.bills[i].ym === ym && S.bills[i].sid === r.id){ bill = S.bills[i]; break; }
+        out.push({ roster: r, bill: bill });
+      }
+    });
+    return out;
+  }
+
+  function openBulkSpecialModal(){
+    var ym = S.ym;
+    var targets = bulkSpecialTargets();
+    if(!targets.length){ toast('이 달에 특강비를 추가할 중등·입시 재원생이 없습니다.'); return; }
+    var PRESETS = [
+      {v:750000, label:'750,000원', sub:'일반 1월'},
+      {v:630000, label:'630,000원', sub:'가정고 1월'},
+      {v:670000, label:'670,000원', sub:'2월'}
+    ];
+    var st = { amount: 750000, mode: 'replace', sel: {}, applying: false };
+    var html = modalHead('＋ 특강비 한 번에 추가', ymKorean(ym) + ' · 중등·입시 재원생 ' + targets.length + '명 · 퇴원·보류 제외') +
+      '<div class="bks-quick" id="bkQuick">' +
+        '<button type="button" class="mini-action" data-bk-sel="입시">입시 전체</button>' +
+        '<button type="button" class="mini-action" data-bk-sel="중등">중등 전체</button>' +
+        '<button type="button" class="mini-action" data-bk-sel="none">선택 해제</button>' +
+        '<span class="sub" id="bkSelCount" style="margin-left:auto;font-weight:800"></span>' +
+      '</div>' +
+      '<div class="searchbox" style="min-height:44px"><span>🔍</span><input id="bkSearch" type="text" autocomplete="off" placeholder="학생 이름 검색"></div>' +
+      '<div class="bks-list" id="bkList"></div>' +
+      '<div class="subhead">금액</div>' +
+      '<div class="quickchips" id="bkPresets">' + PRESETS.map(function(p){
+        return '<button type="button" class="qchip' + (p.v === st.amount ? ' on' : '') + '" data-bk-amt="' + p.v + '">' + p.label + ' <span style="font-weight:700;font-size:12px">(' + p.sub + ')</span></button>';
+      }).join('') + '<button type="button" class="qchip" data-bk-amt="custom">직접 입력</button></div>' +
+      '<input id="bkAmt" type="number" inputmode="numeric" min="0" step="10000" value="' + st.amount + '" aria-label="특강비 금액">' +
+      '<div class="subhead">적용 방식</div>' +
+      '<div class="methods" id="bkModes">' +
+        '<button type="button" class="mchip" data-bk-mode="add">기존 특강비에 더하기</button>' +
+        '<button type="button" class="mchip on" data-bk-mode="replace">입력 금액으로 교체</button>' +
+      '</div>' +
+      '<div class="receipt-note" id="bkModeNote"></div>' +
+      '<div class="bk-preview" id="bkPreview"></div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
+        '<button type="button" class="btn primary big" id="bkApply" disabled>선택한 0명에 특강비 반영</button>' +
+      '</div>';
+    showModal(html, 'wide bks-modal');
+
+    function setActiveChip(key){
+      Array.prototype.forEach.call($('bkPresets').querySelectorAll('.qchip'), function(c){
+        c.classList.toggle('on', c.getAttribute('data-bk-amt') === key);
+      });
+    }
+    function drawList(){
+      var q = norm($('bkSearch').value);
+      var list = targets.filter(function(t){ return !q || norm(t.roster.name).indexOf(q) >= 0; });
+      var box = $('bkList');
+      if(!list.length){ box.innerHTML = '<div class="bks-empty">검색 결과가 없습니다.</div>'; return; }
+      box.innerHTML = list.map(function(t){
+        var r = t.roster, b = t.bill;
+        var cur = b ? num(b.special) : 0;
+        var off = !b;
+        return '<label class="bks-item' + (off ? ' off' : '') + '" data-bk-row="' + esc(r.id) + '">' +
+          '<input type="checkbox" class="bk-chk" data-bk-sid="' + esc(r.id) + '"' + (st.sel[r.id] ? ' checked' : '') + (off ? ' disabled' : '') + '>' +
+          '<span class="ban b-' + gubunClass(r.gubun) + '">' + esc(r.ban) + '</span>' +
+          '<span class="bk-name">' + esc(r.name) + '</span>' +
+          (off ? '<span class="bk-cur">이 달 장부 없음</span>' : '<span class="bk-cur' + (cur > 0 ? ' has' : '') + '">' + (cur > 0 ? ('현재 ' + fmt(cur) + '원') : '특강비 없음') + '</span>') +
+          '</label>';
+      }).join('');
+    }
+    function selectedTargets(){
+      return targets.filter(function(t){ return !!st.sel[t.roster.id] && t.bill; });
+    }
+    function updateSummary(){
+      var sel = selectedTargets();
+      var n = sel.length;
+      var btn = $('bkApply');
+      if(!st.applying){
+        btn.textContent = '선택한 ' + n + '명에 특강비 반영';
+        btn.disabled = n === 0;
+      }
+      var cnt = $('bkSelCount'); if(cnt) cnt.textContent = n ? (n + '명 선택') : '';
+      $('bkModeNote').innerHTML = st.mode === 'add'
+        ? '선택한 학생의 <b>기존 특강비에 입력 금액을 더합니다</b>. (예: 기존 750,000원 + 750,000원 = 1,500,000원)'
+        : '선택한 학생의 특강비를 <b>입력 금액으로 바꿉니다</b>. 이미 특강비가 있는 학생도 입력 금액으로 교체됩니다.';
+      var totalNew = 0, conflict = [];
+      sel.forEach(function(t){
+        var cur = num(t.bill.special);
+        var nv = st.mode === 'add' ? (cur + st.amount) : st.amount;
+        totalNew += nv;
+        if(cur > 0) conflict.push(t.roster.name + ' ' + fmt(cur) + '→' + fmt(nv));
+      });
+      var pv = $('bkPreview');
+      if(!n){ pv.innerHTML = '학생을 선택하면 반영될 특강비를 미리 보여 드립니다.'; return; }
+      pv.innerHTML = '선택 <b>' + n + '명</b> · 반영 후 특강비 합계 <b>' + fmt(totalNew) + '원</b>' +
+        (conflict.length ? '<div class="warnline">기존 특강비가 있던 학생 ' + conflict.length + '명: ' + esc(conflict.join(', ')) + '</div>' : '');
+    }
+    $('bkSearch').addEventListener('input', drawList);
+    $('bkList').addEventListener('change', function(e){
+      var c = e.target.closest('.bk-chk'); if(!c) return;
+      var sid = c.getAttribute('data-bk-sid');
+      if(c.checked) st.sel[sid] = true; else delete st.sel[sid];
+      updateSummary();
+    });
+    $('bkQuick').addEventListener('click', function(e){
+      var b = e.target.closest('[data-bk-sel]'); if(!b) return;
+      var v = b.getAttribute('data-bk-sel');
+      if(v === 'none'){ st.sel = {}; }
+      else {
+        targets.forEach(function(t){ if(t.roster.gubun === v && t.bill) st.sel[t.roster.id] = true; });
+      }
+      drawList(); updateSummary();
+    });
+    $('bkPresets').addEventListener('click', function(e){
+      var b = e.target.closest('[data-bk-amt]'); if(!b) return;
+      var v = b.getAttribute('data-bk-amt');
+      if(v === 'custom'){
+        setActiveChip('custom');
+        var inp = $('bkAmt'); inp.focus(); try{ inp.select(); }catch(err){}
+        return;
+      }
+      st.amount = num(v);
+      $('bkAmt').value = st.amount;
+      setActiveChip(String(st.amount));
+      updateSummary();
+    });
+    $('bkAmt').addEventListener('input', function(){
+      st.amount = num($('bkAmt').value);
+      var match = PRESETS.filter(function(p){ return p.v === st.amount; })[0];
+      setActiveChip(match ? String(match.v) : 'custom');
+      updateSummary();
+    });
+    $('bkModes').addEventListener('click', function(e){
+      var b = e.target.closest('[data-bk-mode]'); if(!b) return;
+      st.mode = b.getAttribute('data-bk-mode');
+      Array.prototype.forEach.call($('bkModes').querySelectorAll('.mchip'), function(x){ x.classList.toggle('on', x === b); });
+      updateSummary();
+    });
+    $('bkApply').addEventListener('click', function(){
+      var sel = selectedTargets();
+      if(!sel.length || st.applying) return;
+      var n = sel.length;
+      var amt = st.amount;
+      if(amt <= 0){ toast('특강비 금액을 입력해 주세요.'); return; }
+      var verb = st.mode === 'add' ? '기존 특강비에 더할까요?' : '입력 금액으로 교체할까요?';
+      if(!confirm('선택한 ' + n + '명에게 특강비 ' + fmt(amt) + '원을 ' + verb + '\n\n' + sel.slice(0,6).map(function(t){ return t.roster.ban + ' ' + t.roster.name; }).join(', ') + (n > 6 ? ' 외 ' + (n-6) + '명' : ''))) return;
+      st.applying = true;
+      S.bulkApplying = true;
+      S.busy = true;
+      var btn = $('bkApply'); btn.disabled = true;
+      Array.prototype.forEach.call(document.querySelectorAll('#modalBack [data-close]'), function(x){ x.disabled = true; });
+      var okCount = 0, fails = [], i = 0;
+      function finish(){
+        st.applying = false; S.bulkApplying = false; S.busy = false;
+        loadData().then(function(){
+          S.gubun = '특강'; S.status = ''; S.q = '';
+          var qEl = $('q'); if(qEl) qEl.value = '';
+          var qc = $('qClear'); if(qc) qc.classList.add('hidden');
+          closeModal();
+          renderAll();
+          toast('특강비 반영 완료 · ' + okCount + '명' + (fails.length ? ' (실패 ' + fails.length + '명: ' + fails.join(', ') + ')' : ' · 특강 탭으로 이동했습니다'));
+        }).catch(function(){
+          closeModal();
+          renderAll();
+          toast('특강비 ' + okCount + '명 반영 · 새로고침은 잠시 후 다시 시도해 주세요.');
+        });
+      }
+      function step(){
+        if(i >= sel.length){ finish(); return; }
+        var t = sel[i], b = t.bill, cur = num(b.special);
+        var val = st.mode === 'add' ? (cur + amt) : amt;
+        btn.textContent = (i+1) + '/' + sel.length + ' 반영 중…';
+        postJSON({action:'led27_save_bill', bill: billPayload(b, {special: val})}).then(function(res){
+          if(res && res.ok){ okCount++; if(res.bill) replaceStoreBill(res.bill); }
+          else fails.push(t.roster.name);
+          i++; step();
+        }).catch(function(){ fails.push(t.roster.name); i++; step(); });
+      }
+      step();
+    });
+
+    drawList();
+    updateSummary();
+  }
+
+  /* ---------- 동명이인 신규 등록 경고 ---------- */
+  function confirmDuplicateStudent(match){
+    return new Promise(function(resolve){
+      var ov = document.createElement('div');
+      ov.className = 'dup-back';
+      ov.innerHTML = '<div class="dup-card" role="alertdialog" aria-modal="true" aria-labelledby="dupTitle">' +
+        '<div class="dup-ico">⚠️</div>' +
+        '<h3 id="dupTitle">이미 등록된 학생이 있어요</h3>' +
+        '<div class="dup-msg">이미 <b>[' + esc(match.ban) + ']</b> 반에 등록된 <b>\'' + esc(match.name) + '\'</b> 학생이 있어요!<br>' +
+        '특강비 추가는 기존 학생 줄의 <b>\'특강비 추가/수정\'</b>이나 <b>\'＋ 특강비 추가\'</b> 버튼을 사용해 주세요.<br>' +
+        '그래도 신규 학생으로 추가하시겠어요?</div>' +
+        '<div class="dup-actions">' +
+          '<button type="button" class="btn primary big" data-dup="cancel">취소 (기존 학생 이용)</button>' +
+          '<button type="button" class="btn ghost" data-dup="ok">그래도 신규 학생으로 추가</button>' +
+        '</div></div>';
+      document.body.appendChild(ov);
+      function fin(v){ if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener('keydown', onKey, true); resolve(v); }
+      function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); fin(false); } }
+      ov.addEventListener('click', function(e){
+        var b = e.target.closest('[data-dup]'); if(!b) return;
+        fin(b.getAttribute('data-dup') === 'ok');
+      });
+      document.addEventListener('keydown', onKey, true);
+      setTimeout(function(){ var c = ov.querySelector('[data-dup="cancel"]'); if(c){ try{ c.focus(); }catch(err){} } }, 40);
     });
   }
 
@@ -1369,16 +1620,30 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
         status: $('seStatus').value, memo: $('seMemo').value.trim()
       };
       var addYm = (isNew && $('seAddYm') && $('seAddYm').checked) ? S.ym : '';
-      if(S.busy) return;
-      S.busy = true;
-      postJSON({action:'led27_save_roster', student: student, syncYm: S.ym, addYm: addYm}).then(function(res){
-        S.busy = false;
-        if(!res || !res.ok){ toast('저장 실패: ' + ((res && res.error) || '오류')); return; }
-        return loadData().then(function(){
-          closeModal();
-          toast(name + ' 학생 ' + (isNew ? '추가' : '정보') + ' 저장 완료');
-        });
-      }).catch(function(){ S.busy = false; toast('저장 실패: 연결을 확인해 주세요.'); });
+      function doSave(){
+        if(S.busy) return;
+        S.busy = true;
+        postJSON({action:'led27_save_roster', student: student, syncYm: S.ym, addYm: addYm}).then(function(res){
+          S.busy = false;
+          if(!res || !res.ok){ toast('저장 실패: ' + ((res && res.error) || '오류')); return; }
+          return loadData().then(function(){
+            closeModal();
+            toast(name + ' 학생 ' + (isNew ? '추가' : '정보') + ' 저장 완료');
+          });
+        }).catch(function(){ S.busy = false; toast('저장 실패: 연결을 확인해 주세요.'); });
+      }
+      if(isNew){
+        var dup = null;
+        for(var di=0; di<S.roster.length; di++){
+          var rr = S.roster[di];
+          if(rr.status === '재원' && norm(rr.name) === norm(name)){ dup = rr; break; }
+        }
+        if(dup){
+          confirmDuplicateStudent(dup).then(function(go){ if(go) doSave(); });
+          return;
+        }
+      }
+      doSave();
     });
   }
 
@@ -1533,6 +1798,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modalBack').classList.contains('hidden')) closeModal(); });
 
     $('btnAddStudent').addEventListener('click', function(){ openStudentEdit(null, false); });
+    $('btnBulkSpecial').addEventListener('click', openBulkSpecialModal);
     $('btnRosterManage').addEventListener('click', openRosterManage);
     $('btnCopyNext').addEventListener('click', function(){ var n = nextYm(S.ym); if(MONTHS.indexOf(n) >= 0) copyMonthTo(n, S.ym); });
     $('btnIncrease').addEventListener('click', openIncreaseModal);
