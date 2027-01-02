@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "schools": [
     {
       "id": "sangmyung-2027",
@@ -53,7 +53,7 @@
       "mode": "컬러",
       "type": "공개 주제어 6종",
       "items": 6,
-      "combos": 0,
+      "combos": 6,
       "href": "ref-hanyang-w-20261231.html",
       "thumb": "assets/ref-hanyang-w-20261231/01-pan.jpg"
     }
