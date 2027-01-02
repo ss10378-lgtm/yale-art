@@ -106,7 +106,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
 .rlink:hover,.rlink:active{background:#F1F5FB}
 .sempty{margin:22px 0 8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.6}
 .sempty[hidden]{display:none}
-/* 공통 빈출 소재 104종 배너 */
+/* 공통 빈출 소재 120종 배너 */
 .cbwrap{margin:0 0 14px}
 .cbwrap[hidden]{display:none!important}
 .common-banner{display:flex;align-items:stretch;max-width:100%;background:linear-gradient(135deg,#13294A 0%,var(--navy) 58%,var(--navy2) 100%);border:1px solid rgba(201,164,92,.55);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 5px 16px rgba(15,33,58,.18)}
@@ -169,8 +169,8 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
     <img class="lg" src="assets/logo-lockup.png" alt="예일미술학원">
     <div class="kick">청라예일미술학원</div>
     <h1>미대 실기 시점·연출 참고자료실</h1>
-    <p class="hint">대학별 공개 주제어의 실사 시점·연출 자료와 기초디자인 공통 빈출 소재 104종을 한곳에서 찾아볼 수 있습니다. 검색창에 대학명이나 소재(가위, 셔틀콕, 유리, 나사 등)를 입력하면 개체 230종(대학 126 + 공통 104)과 연출 조합 57장을 바로 찾아볼 수 있습니다.</p>
-    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>230</b>종</span><i>·</i><span>연출 조합 <b>57</b>장</span></div>
+    <p class="hint">대학별 공개 주제어의 실사 시점·연출 자료와 기초디자인 공통 빈출 소재 120종을 한곳에서 찾아볼 수 있습니다. 검색창에 대학명이나 소재(가위, 셔틀콕, 유리, 나사 등)를 입력하면 개체 246종(대학 126 + 공통 120)과 연출 조합 57장을 바로 찾아볼 수 있습니다.</p>
+    <div class="stats" id="stats" aria-live="polite"><span>대학 <b>5</b>곳</span><i>·</i><span>개체 <b>246</b>종</span><i>·</i><span>연출 조합 <b>57</b>장</span></div>
   </div>
 </header>
 
@@ -294,7 +294,7 @@ a.pill.hot:active{transform:scale(.95);background:#F0DBAB}
   function renderStats(){
     var items = 0, combos = 0;
     schools.forEach(function(s){ items += (+s.items || 0); combos += (+s.combos || 0); });
-    var commonCount = common ? (+common.count || 0) : 0;   /* 학교 126 + 공통 104 = 230종 */
+    var commonCount = common ? (+common.count || 0) : 0;   /* 학교 126 + 공통 120 = 246종 */
     statsEl.innerHTML = '<span>대학 <b>' + schools.length + '</b>곳</span><i>·</i>' +
       '<span>개체 <b>' + (items + commonCount) + '</b>종</span><i>·</i>' +
       '<span>연출 조합 <b>' + combos + '</b>장</span>';
