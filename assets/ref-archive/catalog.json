@@ -62,8 +62,8 @@
     "id": "common-80",
     "name": "공통 빈출 소재 백과사전",
     "short": "공통 빈출 소재",
-    "type": "기초디자인 공통 빈출 소재 80종 · 10개 카테고리",
-    "count": 80,
+    "type": "기초디자인 공통 빈출 소재 88종 · 11개 카테고리",
+    "count": 88,
     "href": "ref-common.html",
     "thumb": "assets/ref-common/b01-01-glass-bottle.jpg",
     "categories": [
@@ -115,6 +115,11 @@
       {
         "id": "b10",
         "name": "식품·포장·소품·기구",
+        "count": 8
+      },
+      {
+        "id": "b11",
+        "name": "생활·공구·소품 확장",
         "count": 8
       }
     ]
