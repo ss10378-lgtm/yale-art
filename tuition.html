@@ -23,7 +23,7 @@ html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
   background:var(--ivory); color:var(--ink); line-height:1.5; -webkit-text-size-adjust:100%;
-  font-size:16px;
+  font-size:16px; font-variant-numeric:tabular-nums;
 }
 button,input,select,textarea{font-family:inherit}
 .hidden{display:none !important}
@@ -70,7 +70,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .sumcard .v{font-size:26px;font-weight:900;margin-top:2px;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
 .sumcard .v small{font-size:14px;font-weight:800;color:var(--muted);margin-left:2px}
 .sumcard .v.ok{color:var(--ok)} .sumcard .v.bad{color:var(--bad)} .sumcard .v.navy{color:var(--navy)}
-.sumcard .s{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.sumcard .s{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;word-break:keep-all;overflow-wrap:break-word}
 .sumcard.hot{border-color:var(--bad-line);background:#fffbfa}
 .pbar{height:7px;background:#eef0f3;border-radius:999px;margin-top:8px;overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
@@ -84,9 +84,8 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .searchbox input{flex:1;border:0;outline:none;font-size:17px;padding:12px 0;background:transparent;min-width:0;color:var(--ink)}
 .qclear{border:0;background:#eef0f3;color:#5b6472;width:30px;height:30px;border-radius:50%;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
 .filter-lines{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.tabs-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;-ms-overflow-style:none;max-width:100%}
-.tabs::-webkit-scrollbar{display:none}
+.tabs-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0;max-width:100%;min-width:0}
 .tab{
   border:1.5px solid var(--line);background:#fff;color:#4d5768;border-radius:999px;padding:9px 14px;
   font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:42px;
@@ -109,8 +108,8 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .list-head{display:none}
 #list{display:flex;flex-direction:column;gap:10px}
 .row{
-  display:grid;grid-template-columns:minmax(220px,1.08fr) minmax(250px,1.05fr) minmax(180px,.92fr) 206px;
-  gap:14px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;
+  display:grid;grid-template-columns:minmax(180px,1.05fr) minmax(414px,1.8fr) minmax(160px,.85fr) 208px;
+  gap:16px;align-items:stretch;background:#fff;border:1px solid var(--line);border-left:5px solid transparent;border-radius:18px;
   padding:14px 16px;box-shadow:var(--shadow);
 }
 .row.st-미납{border-left:5px solid var(--bad)}
@@ -144,16 +143,23 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .sp-tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap;line-height:1.35;background:var(--violet-bg);color:var(--violet);border:1px solid #d8cbf2}
 .bulk-btn{flex:0 0 auto;background:#fffaf0;border:1.5px solid var(--gold);color:#6b4b0c;border-radius:13px;padding:10px 16px;font-size:15px;font-weight:900;cursor:pointer;min-height:50px;font-family:inherit;white-space:nowrap;line-height:1.2}
 .bulk-btn:active{transform:translateY(1px)}
-.c-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;min-width:0}
-.m{min-width:0}
-.m .k{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
-.m .v{font-size:20px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;line-height:1.3}
+.c-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0;align-items:start;min-width:0}
+.m{min-width:0;display:flex;flex-direction:column}
+.m .k{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap;line-height:1.35}
+.m .v{font-size:20px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--navy)}
 .m .v.paid{color:var(--ok)}
 .m .v.bal{color:var(--bad)}
-.row.st-완납 .m .v.bal{color:var(--ok)}
-.m .sub2{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+.m .v.bal.zero{color:#9aa3b0}
+.m .sub2{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3;margin-top:1px;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m .sub2.over{color:var(--blue)}
-.money-break{font-size:11px;color:var(--muted2);font-weight:700;line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+.m-break{grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line2);font-size:12.5px;font-weight:800;line-height:1.35;min-height:25px;min-width:0}
+.mb{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;min-width:0}
+.mb .mbk{font-weight:800;color:var(--muted);font-size:11.5px}
+.mb .mbv{font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-sp .mbv{color:var(--violet)}
+.mb.zero .mbk{color:#a7aeb9}
+.mb.zero .mbv{color:#a7aeb9;font-weight:800}
+.mb-sep{color:#c3c9d2;font-weight:800;flex:0 0 auto}
 .memo-cell{
   width:100%;min-width:0;border:1.5px dashed #d8d2c4;background:var(--cream);border-radius:13px;padding:10px 11px;
   text-align:left;cursor:pointer;color:var(--ink);font-size:14px;font-weight:700;line-height:1.45;
@@ -170,8 +176,9 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
   min-height:44px;line-height:1.2;font-family:inherit;white-space:nowrap;
 }
 .btn:active{transform:translateY(1px)}
-.btn.pay{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(13,27,51,.18)}
-.btn.pay.done{background:var(--ok);box-shadow:none}
+.btn.pay{background:#0e1b33;color:#fff;box-shadow:0 4px 12px rgba(13,27,51,.18)}
+.btn.pay.done{background:#15803d;color:#fff;box-shadow:0 4px 12px rgba(21,128,61,.22)}
+.btn.pay.part{background:#b45309;color:#fff;box-shadow:0 4px 12px rgba(180,83,9,.22)}
 .btn.sp{background:#fffaf0;border:1.5px solid var(--gold);color:#6b4b0c}
 .btn.primary{background:linear-gradient(180deg,#d4ae59,#b98f36);color:#231a06;box-shadow:0 4px 12px rgba(185,143,54,.22)}
 .btn.green{background:var(--ok);color:#fff}
@@ -180,7 +187,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .btn:disabled{opacity:.45;cursor:default}
 .btn.big{font-size:17px;padding:15px 14px;min-height:54px;border-radius:15px}
 .btn.jumbo{font-size:19px;padding:18px 14px;min-height:64px;border-radius:16px;white-space:normal}
-.mini-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1px}
+.mini-links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:1px}
 .linkbtn{border:0;background:transparent;padding:5px 2px;color:var(--blue);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .linkbtn:hover{text-decoration:underline}
 .list-empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--muted);font-weight:700}
@@ -272,18 +279,39 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 .inc-tag.freeze{background:#eef0f3;color:#5b6472}
 .inc-tag.unknown{background:var(--bad-bg);color:var(--bad)}
 .inc-tag.na{background:#eef0f3;color:#5b6472}
-.bks-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.bks-list{margin-top:8px;max-height:36vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
-.bks-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-top:1px solid var(--line2);cursor:pointer;font-size:15px}
+.bks-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.bks-list{margin-top:6px;max-height:24vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.bks-item{display:flex;align-items:center;gap:9px;padding:7px 12px;border-top:1px solid var(--line2);cursor:pointer;font-size:15px}
 .bks-item:first-child{border-top:0}
-.bks-item input[type=checkbox]{width:22px;height:22px;accent-color:var(--navy);flex:0 0 auto;margin:0}
-.bks-item .bk-name{font-weight:900;font-size:16px}
+.bks-item input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy);flex:0 0 auto;margin:0}
+.bks-item .bk-name{font-weight:900;font-size:15.5px}
 .bks-item .bk-cur{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 .bks-item .bk-cur.has{color:var(--violet)}
 .bks-item.off{opacity:.5;cursor:default}
-.bks-empty{padding:18px;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
-.bk-preview{margin-top:10px;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55}
+.bks-empty{padding:16px;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+.bk-preview{margin-top:8px;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:8px 12px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.5}
 .bk-preview .warnline{color:var(--warn);font-weight:800}
+/* ＋ 특강비 한 번에 추가: 1280x720·800 에서도 스크롤 없이 하단 반영 버튼까지 한 화면 */
+.modal.bks-modal{padding:16px 18px 14px}
+.bks-modal .modal-head{margin-bottom:8px}
+.bks-modal .modal-head h2{font-size:20px}
+.bks-modal .modal-head .ms{font-size:12.5px;margin-top:1px}
+.bks-modal .mini-action{padding:5px 10px;font-size:12.5px}
+.bks-modal .searchbox{min-height:40px;padding:0 11px}
+.bks-modal .searchbox span{font-size:16px}
+.bks-modal .searchbox input{padding:8px 0;font-size:15.5px}
+.bks-modal .subhead{margin:8px 0 4px;padding-top:8px;font-size:12.5px}
+.bks-modal .quickchips{margin:0 0 6px;gap:6px}
+.bks-modal .qchip{padding:6px 10px;min-height:34px;font-size:13.5px}
+.bks-modal input#bkAmt{min-height:42px;padding:9px 12px;font-size:15px}
+.bks-modal .mchip{padding:8px 13px;min-height:38px;font-size:14.5px}
+.bks-modal .receipt-note{margin-top:5px;font-size:12px;line-height:1.45}
+.bks-modal .bk-preview{margin-top:8px;padding:8px 11px}
+.bks-modal .modal-actions{margin-top:10px}
+.bks-modal .modal-actions .btn.big{min-height:46px;padding:11px 12px;font-size:16px;border-radius:13px}
+@media(max-height:780px){
+  .bks-list{max-height:15vh}
+}
 .dup-back{position:fixed;inset:0;z-index:9500;background:rgba(13,27,51,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 .dup-card{width:min(94vw,430px);background:#fff;border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .dup-card .dup-ico{font-size:34px;line-height:1}
@@ -310,25 +338,32 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 @media(min-width:820px){
   .sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .sumcard .v{font-size:29px}
-  .filter-lines{flex-direction:row;align-items:center;justify-content:space-between}
-  .tabs-row{flex-wrap:nowrap}
+  .filter-lines{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 }
-@media(min-width:1040px){
+@media(min-width:1200px){
   .list-head{
-    display:grid;grid-template-columns:minmax(220px,1.08fr) minmax(250px,1.05fr) minmax(180px,.92fr) 206px;
-    gap:14px;padding:0 22px 0 21px;margin:2px 0 4px;font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.02em;
+    display:grid;grid-template-columns:minmax(180px,1.05fr) minmax(414px,1.8fr) minmax(160px,.85fr) 208px;
+    gap:16px;padding:0 17px 0 21px;margin:2px 0 4px;font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.02em;align-items:start;
   }
-  .list-head span{white-space:nowrap}
+  .list-head > span{white-space:nowrap;line-height:1.45}
+  .list-head .lh-money{display:flex;flex-direction:column;gap:3px;white-space:normal;min-width:0}
+  .list-head .lh-m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+  .list-head .lh-m3 span{white-space:nowrap}
+  .list-head .lh-break{font-size:11px;font-weight:800;color:var(--muted2);letter-spacing:.01em;white-space:nowrap}
   .list-head .lh-memo small{font-weight:700;color:var(--muted2);letter-spacing:0}
 }
-@media(max-width:1039px) and (min-width:761px){
-  .row{grid-template-columns:1fr 1fr}
-  .c-main{grid-column:1 / -1}
-  .c-money{grid-column:1 / 2}
-  .memo-cell{grid-column:2 / 3}
-  .c-acts{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center}
-  .c-acts .btn{flex:1 1 180px}
-  .mini-links{flex:1 1 100%;justify-content:flex-start}
+@media(max-width:1199px) and (min-width:761px){
+  .row{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+    grid-template-areas:"main money" "memo acts";
+    gap:10px 16px;
+  }
+  .c-main{grid-area:main}
+  .c-money{grid-area:money}
+  .memo-cell{grid-area:memo}
+  .c-acts{grid-area:acts;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+  .c-acts .btn{flex:0 1 auto;padding-left:14px;padding-right:14px}
+  .c-acts .mini-links{flex:0 0 auto;margin-top:0;justify-content:flex-end;gap:10px}
 }
 @media(max-width:760px){
   body{font-size:15px}
@@ -353,15 +388,17 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
   .tools{padding:11px;border-radius:15px}
   .searchbox{min-height:48px}
   .searchbox input{font-size:16px}
-  .tabs{flex-wrap:wrap;overflow-x:visible;gap:6px}
+  .tabs{flex-wrap:wrap;gap:6px}
   .tab{padding:8px 11px;font-size:13.5px;min-height:38px}
   .bulk-btn{width:100%;font-size:16px;min-height:52px;padding:12px 14px}
   .row{grid-template-columns:1fr;gap:10px;padding:13px 13px 12px;border-radius:16px}
   .c-main{gap:5px}
   .nm{font-size:23px}
-  .c-money{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--cream);border-radius:12px;padding:9px 10px}
-  .m .v{font-size:18px}
+  .c-money{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;row-gap:0;background:var(--cream);border-radius:12px;padding:9px 10px}
+  .m .v{font-size:clamp(14px,4vw,17.5px)}
   .m .k{font-size:11px}
+  .m-break{font-size:12px;margin-top:5px;padding-top:5px;gap:2px 6px}
+  .mb .mbk{font-size:11px}
   .memo-cell{min-height:48px;padding:10px 11px;font-size:14.5px}
   .c-acts{flex-direction:row;flex-wrap:wrap;gap:7px}
   .c-acts .btn.pay{flex:1.15 1 150px}
@@ -378,7 +415,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 }
 @media(max-width:370px){
   .sumcard .v{font-size:19px}
-  .m .v{font-size:16.5px}
+  .m .v{font-size:14px}
   header.top .t2{font-size:16px}
 }
 </style>
@@ -450,7 +487,10 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
 
   <div class="list-head" id="listHead">
     <span>학생 · 반 · 납입일</span>
-    <span>청구액 / 납입액 / 잔액</span>
+    <span class="lh-money">
+      <span class="lh-m3"><span>청구액</span><span>납입액</span><span>잔액</span></span>
+      <span class="lh-break">정규수업비 · 특강비 구성</span>
+    </span>
     <span class="lh-memo">메모 <small>(눌러서 바로 수정)</small></span>
     <span>납부 · 관리</span>
   </div>
@@ -747,7 +787,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
   function renderSummary(){
     var t = monthTotals(S.ym);
     var pct = t.n ? Math.round(t.paidCount / t.n * 100) : 0;
-    var breakdown = t.special > 0 ? ('수강료 ' + fmt(t.base) + ' + 특강 ' + fmt(t.special)) : '수강료 합계';
+    var breakdown = t.special > 0 ? ('정규수업비 ' + fmt(t.base) + ' + 특강비 ' + fmt(t.special)) : '정규수업비 합계';
     var paidNote = '완납 ' + t.paidCount + '명 · 부분납 ' + t.partialCount + '명';
     var outNote = '미납 ' + t.unpaidCount + '명 · 부분납 ' + t.partialCount + '명' + (t.over > 0 ? ' · 초과 ' + fmt(t.over) + '원' : '');
     $('summary').innerHTML =
@@ -803,11 +843,11 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     var depTag = (r.depositor && r.depositor !== r.name) ? '<span class="tag-dep">입금자 ' + esc(r.depositor) + '</span>' : '';
     var inactTag = r.studentStatus !== '재원' ? '<span class="tag-inactive">' + esc(r.studentStatus) + '</span>' : '';
     var rcptTag = receiptBadge(b);
-    var moneyBreak = '';
-    if(b.special > 0){
-      moneyBreak = b.base > 0 ? ('수강료 ' + fmt(b.base) + ' + 특강 ' + fmt(b.special)) : ('특강비 ' + fmt(b.special));
-    }
+    var spAmt = num(b.special);
+    var baseAmt = (b.base != null && b.base !== '') ? num(b.base) : Math.max(0, num(b.total) - spAmt);
     var paidSub = b.paid > 0 && b.payDate ? (shortMd(b.payDate) + (b.method ? ' · ' + b.method : '')) : '';
+    var payCls = b.status === '완납' ? ' done' : (b.status === '부분납' ? ' part' : '');
+    var payTxt = b.status === '완납' ? '✓ 납부완료' : (b.status === '부분납' ? '◐ 부분납 · 추가납부' : '✓ 납부 체크');
     var memoHtml = r.memo ? esc(r.memo) : '＋ 메모 추가';
     var memoClass = r.memo ? 'memo-cell' : 'memo-cell empty';
     var isElem = r.gubun === '초등';
@@ -826,16 +866,21 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
         '</div>' +
       '</div>' +
       '<div class="c-money">' +
-        '<div class="m"><div class="k">청구액</div><div class="v">' + fmt(b.total) + '원</div>' + (moneyBreak ? '<div class="money-break">' + esc(moneyBreak) + '</div>' : '') + '</div>' +
-        '<div class="m"><div class="k">납입액</div><div class="v paid">' + fmt(b.paid) + '원</div>' + (paidSub ? '<div class="sub2">' + esc(paidSub) + '</div>' : '') + '</div>' +
-        '<div class="m"><div class="k">잔액</div><div class="v bal">' + fmt(b.balance) + '원</div>' + (b.over > 0 ? '<div class="sub2 over">초과 ' + fmt(b.over) + '원</div>' : '') + '</div>' +
+        '<div class="m m-total"><div class="k">청구액</div><div class="v">' + fmt(b.total) + '원</div><div class="sub2"></div></div>' +
+        '<div class="m m-paid"><div class="k">납입액</div><div class="v paid">' + fmt(b.paid) + '원</div><div class="sub2">' + (paidSub ? esc(paidSub) : '') + '</div></div>' +
+        '<div class="m m-bal"><div class="k">잔액</div><div class="v bal' + (num(b.balance) === 0 ? ' zero' : '') + '">' + fmt(b.balance) + '원</div><div class="sub2' + (b.over > 0 ? ' over' : '') + '">' + (b.over > 0 ? ('초과 ' + fmt(b.over) + '원') : '') + '</div></div>' +
+        '<div class="m-break">' +
+          '<span class="mb mb-base' + (baseAmt === 0 ? ' zero' : '') + '"><span class="mbk">정규수업비</span><span class="mbv">' + fmt(baseAmt) + '원</span></span>' +
+          '<span class="mb-sep" aria-hidden="true">·</span>' +
+          '<span class="mb mb-sp' + (spAmt === 0 ? ' zero' : '') + '"><span class="mbk">특강비</span><span class="mbv">' + fmt(spAmt) + '원</span></span>' +
+        '</div>' +
       '</div>' +
       '<button type="button" class="' + memoClass + '" data-act="memo" title="눌러서 메모 수정" aria-label="메모 수정">' +
         '<span class="memo-icon">✎</span>' +
         '<span class="memo-text">' + memoHtml + '<span class="memo-edit-hint">' + (r.memo ? '눌러서 메모 수정' : '') + '</span></span>' +
       '</button>' +
       '<div class="c-acts">' +
-        '<button type="button" class="btn pay' + (b.status === '완납' ? ' done' : '') + '" data-act="pay">✓ 납부 체크</button>' +
+        '<button type="button" class="btn pay' + payCls + '" data-act="pay" title="' + (b.status === '미납' ? '납부 내역 입력' : '납부 내역 확인·수정') + '">' + payTxt + '</button>' +
         (isElem ? '' : '<button type="button" class="btn sp" data-act="sp">특강비 추가/수정</button>') +
         '<div class="mini-links">' +
           '<button type="button" class="linkbtn" data-act="card">학생 카드</button>' +
@@ -1407,7 +1452,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
         '<div class="parent-grid">' +
           '<div class="pg"><div class="pk">매월 납입일</div><div class="pv">' + (r.dueDay > 0 ? ('매월 ' + r.dueDay + '일') : '미지정') + (dday ? ' <span class="dday ' + dday.cls + '">' + esc(dday.text) + '</span>' : '') + '</div></div>' +
           '<div class="pg"><div class="pk">입금자명</div><div class="pv">' + esc(r.depositor || (r.name + ' (학생명)')) + '</div></div>' +
-          '<div class="pg"><div class="pk">이번 달 청구액</div><div class="pv">' + fmt(bill.total) + '원' + (bill.special > 0 ? '<div style="font-size:12px;color:var(--muted);font-weight:700">수강료 ' + fmt(bill.base) + ' + 특강 ' + fmt(bill.special) + '</div>' : '') + '</div></div>' +
+          '<div class="pg"><div class="pk">이번 달 청구액</div><div class="pv">' + fmt(bill.total) + '원' + (bill.special > 0 ? '<div style="font-size:12px;color:var(--muted);font-weight:700">정규수업비 ' + fmt(bill.base) + ' + 특강비 ' + fmt(bill.special) + '</div>' : '') + '</div></div>' +
           '<div class="pg"><div class="pk">납입액</div><div class="pv ok">' + fmt(bill.paid) + '원' + (bill.payDate ? '<div style="font-size:12px;color:var(--muted);font-weight:700">' + esc(bill.payDate) + (bill.method ? ' · ' + esc(bill.method) : '') + '</div>' : '') + '</div></div>' +
           '<div class="pg"><div class="pk">남은 금액 (잔액)</div><div class="pv ' + (bill.balance > 0 ? 'bad' : 'ok') + '">' + fmt(bill.balance) + '원' + (bill.over > 0 ? '<div style="font-size:12px;color:var(--blue);font-weight:700">초과 ' + fmt(bill.over) + '원</div>' : '') + '</div></div>' +
           '<div class="pg"><div class="pk">납부일</div><div class="pv" style="font-size:16px">' + (bill.paid > 0 ? esc(bill.payDate || '-') : '-') + '</div></div>' +
@@ -1419,7 +1464,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
       '<div class="modal-actions">' +
         '<button type="button" class="btn ghost big" data-close="1">닫기</button>' +
         '<button type="button" class="btn ghost big" id="btnCardCopyGuide">안내 복사</button>' +
-        '<button type="button" class="btn pay big" id="btnCardPay">✓ 납부 체크</button>' +
+        '<button type="button" class="btn pay big' + (bill.status === '완납' ? ' done' : (bill.status === '부분납' ? ' part' : '')) + '" id="btnCardPay">' + (bill.status === '완납' ? '✓ 납부완료' : (bill.status === '부분납' ? '◐ 부분납 · 추가납부' : '✓ 납부 체크')) + '</button>' +
       '</div>';
     showModal(html, 'parentcard');
     $('btnCardPay').addEventListener('click', function(){ openPayModal(bill.id); });
@@ -1476,7 +1521,7 @@ header.top .t2{font-size:21px;font-weight:900;margin-top:1px;letter-spacing:-.01
     lines.push(r.name + ' 학생 ' + ym + (done ? ' 교육비 납부 내역 안내드립니다.' : ' 교육비 안내드립니다.'));
     lines.push('');
     lines.push('· 이번 달 교육비: ' + fmt(bill.total) + '원');
-    if(bill.special > 0 && bill.base > 0) lines.push('  (수강료 ' + fmt(bill.base) + '원 + 특강비 ' + fmt(bill.special) + '원)');
+    if(bill.special > 0 && bill.base > 0) lines.push('  (정규수업비 ' + fmt(bill.base) + '원 + 특강비 ' + fmt(bill.special) + '원)');
     if(done){
       lines.push('· 납부 금액: ' + fmt(bill.paid) + '원 (납부 완료' + (bill.payDate ? ', ' + bill.payDate : '') + ')');
       if(bill.method) lines.push('· 결제수단: ' + bill.method);
